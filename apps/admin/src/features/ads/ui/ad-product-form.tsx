@@ -1,6 +1,6 @@
 import type { v2AdminModel } from "@packages/api/model";
-import { DatePicker } from "@packages/jds/ui";
-import { useState } from "react";
+import { DatePicker, MultiSelect } from "@packages/jds/ui";
+import { useId, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import {
   useUpdateAdProduct,
 } from "../api";
 import { parseCoupangHtml } from "../lib/parse-coupang-html";
+import { type AdPlacement, PLACEMENT_OPTIONS } from "../model/placements";
 
 type AdProduct = v2AdminModel.AdminAdProduct;
 
@@ -30,18 +31,12 @@ const CATEGORY_LABELS: Record<AdProduct["category"], string> = {
  */
 const AD_LAUNCH_DATE = "2026-12-01";
 
-/** 서버의 `AD_PLACEMENTS` 와 같은 값. */
-const PLACEMENT_LABELS: Record<AdProduct["placement"], string> = {
-  "article-end": "글 상세 하단 (지호지·훈련일지)",
-  "waza-end": "유도 기술 페이지 하단 (/waza)",
-};
-
 type FormState = {
   name: string;
   linkUrl: string;
   imageUrl: string;
   category: AdProduct["category"];
-  placement: AdProduct["placement"];
+  placements: AdPlacement[];
   priority: string;
   startsAt: string;
   endsAt: string;
@@ -52,7 +47,7 @@ const emptyForm: FormState = {
   linkUrl: "",
   imageUrl: "",
   category: "training-gear",
-  placement: "article-end",
+  placements: ["article-end"],
   priority: "0",
   startsAt: "",
   endsAt: "",
@@ -63,7 +58,7 @@ const toFormState = (product: AdProduct): FormState => ({
   linkUrl: product.linkUrl,
   imageUrl: product.imageUrl ?? "",
   category: product.category,
-  placement: product.placement,
+  placements: product.placements,
   priority: String(product.priority),
   startsAt: toLocalInput(product.startsAt),
   endsAt: toLocalInput(product.endsAt),
@@ -151,15 +146,25 @@ export const AdProductForm = ({ product, onDone }: AdProductFormProps) => {
     }
   };
 
+  const placementsLabelId = useId();
+  const placementsHintId = useId();
+  // 한 번 제출을 시도한 뒤부터 빈 구좌를 오류로 보인다 — 처음부터 빨간 글씨면 거슬린다
+  const [submitted, setSubmitted] = useState(false);
+  const placementsMissing = submitted && form.placements.length === 0;
+
   const handleSubmit = async (formEvent: React.FormEvent) => {
     formEvent.preventDefault();
+    setSubmitted(true);
+
+    // 서버도 거부하지만, 어느 칸이 문제인지 바로 보이게 여기서 먼저 막는다
+    if (form.placements.length === 0) return;
 
     const body = {
       name: form.name.trim(),
       linkUrl: form.linkUrl.trim(),
       imageUrl: form.imageUrl.trim() || null,
       category: form.category,
-      placement: form.placement,
+      placements: form.placements,
       priority: Number(form.priority) || 0,
       startsAt: toIsoOrNull(form.startsAt),
       endsAt: toIsoOrNull(form.endsAt),
@@ -249,15 +254,33 @@ export const AdProductForm = ({ product, onDone }: AdProductFormProps) => {
           />
         </Field>
 
-        <Field label="구좌">
-          <Select
-            value={form.placement}
-            onChange={(value) =>
-              set("placement", value as AdProduct["placement"])
-            }
-            options={PLACEMENT_LABELS}
+        {/* <label> 로 감싸지 않는다 — 라벨을 누르면 안쪽 첫 버튼(칩의 ✕)이 눌린다 */}
+        <div className="flex flex-col gap-1.5">
+          <span id={placementsLabelId} className="text-sm font-medium">
+            구좌
+          </span>
+          <MultiSelect
+            aria-labelledby={placementsLabelId}
+            aria-describedby={placementsHintId}
+            aria-invalid={placementsMissing}
+            options={PLACEMENT_OPTIONS}
+            value={form.placements}
+            onChange={(placements) => set("placements", placements)}
+            placeholder="구좌 선택"
           />
-        </Field>
+          <span
+            id={placementsHintId}
+            className={
+              placementsMissing
+                ? "text-xs text-red-600"
+                : "text-xs text-neutral-500"
+            }
+          >
+            {placementsMissing
+              ? "구좌를 하나 이상 골라야 합니다."
+              : "여러 곳에 걸 수 있습니다. 성과는 구좌별로 따로 집계됩니다."}
+          </span>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">

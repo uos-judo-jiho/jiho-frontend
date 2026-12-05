@@ -6,4 +6,5 @@
  */
 export * from "./border";
 export * from "./calendar";
+export * from "./select";
 export * from "./spacing";
