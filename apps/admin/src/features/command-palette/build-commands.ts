@@ -6,6 +6,7 @@ import {
   GeneralAndAbove,
   menuItems,
   StaffAndAbove,
+  visibleChildren,
 } from "@/components/admin/Main/menu";
 import { getUserRole } from "@/features/user/utils/get-user-role";
 
@@ -30,14 +31,22 @@ export const buildAdminCommands = ({
   users?: readonly PaletteUser[];
   year?: number;
 }): Command[] => {
+  // 2단계 메뉴는 자식 하나하나가 명령이 된다 ("지호지 · 갤러리").
+  // 부모 경로는 첫 자식과 같으므로 따로 넣지 않는다.
+  const menuCommands: Command[] = menuItems
+    .filter((item) => canSee(item, role))
+    .flatMap((item) =>
+      item.children
+        ? visibleChildren(item, role).map((child) => ({
+            id: child.path,
+            label: `${item.label} · ${child.label}`,
+            group: "이동",
+          }))
+        : [{ id: item.path, label: item.label, group: "이동" }],
+    );
+
   const go: Command[] = [
-    ...menuItems
-      .filter((item) => canSee(item, role))
-      .map((item) => ({
-        id: item.path,
-        label: item.label,
-        group: "이동",
-      })),
+    ...menuCommands,
     { id: RouterUrl.마이페이지.루트, label: "마이페이지", group: "이동" },
     {
       id: RouterUrl.마이페이지.비밀번호변경,
@@ -90,5 +99,13 @@ export const buildAdminCommands = ({
       })
     : [];
 
-  return [...go, ...write, ...members];
+  // 메뉴의 "작성" 자식과 작성 명령이 같은 경로를 가리킨다. 팔레트 id 는 겹치면
+  // 안 되므로, 검색어(keywords)가 붙은 작성 명령 쪽을 남긴다.
+  const writeIds = new Set(write.map((command) => command.id));
+
+  return [
+    ...go.filter((command) => !writeIds.has(command.id)),
+    ...write,
+    ...members,
+  ];
 };

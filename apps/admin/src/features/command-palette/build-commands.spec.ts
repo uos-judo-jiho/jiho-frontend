@@ -33,8 +33,26 @@ describe("buildAdminCommands", () => {
     );
   });
 
+  it("2단계 메뉴의 자식도 찾고, id 는 겹치지 않는다", () => {
+    const commands = buildAdminCommands({ role: "root", users, year: 2026 });
+    const list = commands.map((c) => c.id);
+
+    expect(list).toEqual(
+      expect.arrayContaining([
+        "/news/gallery",
+        "/videos/fullpage",
+        "/ads/stats",
+      ]),
+    );
+    expect(new Set(list).size).toBe(list.length);
+    expect(commands.find((c) => c.id === "/news/gallery")?.label).toBe(
+      "지호지 · 갤러리",
+    );
+  });
+
   it("제휴 광고는 root 만 찾는다", () => {
     expect(ids("root")).toContain("/ads");
+    expect(ids("root")).toContain("/ads/stats");
 
     for (const role of [
       "president",
@@ -44,6 +62,7 @@ describe("buildAdminCommands", () => {
       "graduate",
     ]) {
       expect(ids(role)).not.toContain("/ads");
+      expect(ids(role)).not.toContain("/ads/stats");
     }
   });
 

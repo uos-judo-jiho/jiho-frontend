@@ -1,5 +1,6 @@
 import { v2Admin } from "@packages/api";
-import { useQueryClient } from "@tanstack/react-query";
+import type { v2AdminModel } from "@packages/api/model";
+import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
 
 /**
  * 제휴 광고 상품 관리.
@@ -84,3 +85,23 @@ export const getAdMutationErrorMessage = (error: unknown): string => {
 
   return response?.data?.message ?? "광고 상품을 저장하지 못했습니다.";
 };
+
+/**
+ * 광고 성과 (기간 합계·상품별·일별). root 전용.
+ *
+ * 오늘 발생한 노출·클릭까지 들어가므로 짧게 캐시한다. 기간을 바꾸는 동안
+ * 이전 결과를 남겨 두어 표가 깜빡이며 비지 않게 한다.
+ */
+export const useAdStats = (
+  params: v2AdminModel.GetAdminAdStatsParams,
+  { enabled = true }: { enabled?: boolean } = {},
+) =>
+  v2Admin.useGetAdminAdStats(params, {
+    ...withCredentials,
+    query: {
+      enabled,
+      staleTime: 30 * 1000,
+      placeholderData: keepPreviousData,
+      select: (response) => response.data,
+    },
+  });
