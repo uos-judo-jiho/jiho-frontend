@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   AdStatsView,
-  PLACEMENT_NAMES,
+  PLACEMENT_OPTIONS,
   presetRange,
   STATS_PRESET_LABELS,
   type StatsPreset,
@@ -101,7 +101,7 @@ export const AdsStatsPage = () => {
               className="border-input h-9 rounded-md border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <option value="">전체</option>
-              {Object.entries(PLACEMENT_NAMES).map(([value, label]) => (
+              {PLACEMENT_OPTIONS.map(({ value, label }) => (
                 <option key={value} value={value}>
                   {label}
                 </option>

@@ -17,6 +17,7 @@ import {
   useDeleteAdProduct,
   useUpdateAdProduct,
 } from "../api";
+import { placementLabel } from "../model/placements";
 
 type AdProduct = v2AdminModel.AdminAdProduct;
 
@@ -113,7 +114,7 @@ export const AdProductTable = ({ products, onEdit }: AdProductTableProps) => {
               </div>
             </TableCell>
             <TableCell className="text-xs">
-              {product.placement}
+              {product.placements.map(placementLabel).join(", ")}
               <br />
               {product.category}
             </TableCell>

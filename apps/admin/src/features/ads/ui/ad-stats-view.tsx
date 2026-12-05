@@ -9,21 +9,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { placementLabel } from "../model/placements";
 import { formatCount, formatCtr } from "../model/stats-range";
 
 type AdStats = v2AdminModel.AdminAdStats;
-
-/**
- * 구좌 이름. 서버가 새 구좌를 더했는데 여기 이름이 없으면 값을 그대로 보인다
- * — 숫자가 사라지는 것보다 영문 키가 보이는 편이 낫다.
- */
-export const PLACEMENT_NAMES: Record<string, string> = {
-  "article-end": "글 상세 하단",
-  "waza-end": "유도 기술 페이지 하단",
-};
-
-const placementName = (placement: string) =>
-  PLACEMENT_NAMES[placement] ?? placement;
 
 /** 기간 합계 · 상품/구좌별 · 일별 추이를 한 화면에 */
 export const AdStatsView = ({ stats }: { stats: AdStats }) => (
@@ -80,7 +69,7 @@ const ItemsTable = ({ items }: { items: AdStats["items"] }) => (
                   </span>
                 )}
               </TableCell>
-              <TableCell>{placementName(item.placement)}</TableCell>
+              <TableCell>{placementLabel(item.placement)}</TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatCount(item.impressions)}
               </TableCell>

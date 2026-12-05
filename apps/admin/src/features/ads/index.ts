@@ -17,4 +17,10 @@ export {
   type StatsRange,
   validateRange,
 } from "./model/stats-range";
-export { AdStatsView, PLACEMENT_NAMES } from "./ui/ad-stats-view";
+export { AdStatsView } from "./ui/ad-stats-view";
+export {
+  type AdPlacement,
+  PLACEMENT_LABELS,
+  PLACEMENT_OPTIONS,
+  placementLabel,
+} from "./model/placements";

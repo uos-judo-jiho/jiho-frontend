@@ -244,3 +244,161 @@
   font-size: 0.75rem;
   cursor: pointer;
 }
+
+/* ------------------------------------------------------------ MultiSelect */
+
+.jds-multiselect {
+  --jds-multiselect-accent: var(--jd-accent-strong, var(--primary, #2563eb));
+  --jds-multiselect-on-accent: var(
+    --jd-on-accent,
+    var(--primary-foreground, #fff)
+  );
+  --jds-multiselect-line: var(--jd-line, var(--input, #e5e5e5));
+  --jds-multiselect-hover: var(--jd-surface-subtle, var(--accent, #f5f5f5));
+
+  position: relative;
+}
+
+.jds-multiselect-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.5rem;
+  padding-block: 0.25rem;
+  border: 1px solid var(--jds-multiselect-line);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.jds-multiselect-control[data-open],
+.jds-multiselect-control:focus-within {
+  border-color: var(--jds-multiselect-accent);
+}
+
+.jds-multiselect-control[data-invalid] {
+  border-color: var(--jd-danger, var(--destructive, #dc2626));
+}
+
+.jds-multiselect[data-disabled] .jds-multiselect-control {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jds-multiselect-chips {
+  display: contents;
+  list-style: none;
+}
+
+.jds-multiselect-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.625rem 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--jds-multiselect-accent);
+  color: var(--jds-multiselect-on-accent);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.jds-multiselect-chip-remove,
+.jds-multiselect-clear {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  color: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.jds-multiselect-chip-remove:hover {
+  background-color: rgb(255 255 255 / 20%);
+}
+
+.jds-multiselect-clear {
+  margin-inline-start: auto;
+  color: var(--jd-ink-subtle, var(--muted-foreground, #737373));
+}
+
+.jds-multiselect-clear:hover {
+  background-color: var(--jds-multiselect-hover);
+}
+
+/* 칩 뒤 남은 자리를 채워 어디를 눌러도 열리게 한다 */
+.jds-multiselect-trigger {
+  flex: 1 1 2rem;
+  min-inline-size: 2rem;
+  min-block-size: 1.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.jds-multiselect-trigger [data-placeholder] {
+  color: var(--jd-ink-subtle, var(--muted-foreground, #737373));
+}
+
+.jds-multiselect-caret {
+  flex-shrink: 0;
+  opacity: 0.6;
+  font-size: 0.875rem;
+  transition: transform 150ms;
+}
+
+.jds-multiselect-caret[data-open] {
+  transform: rotate(180deg);
+}
+
+.jds-multiselect-list {
+  position: absolute;
+  z-index: 50;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline: 0;
+  max-block-size: 15rem;
+  overflow-y: auto;
+  padding-block: 0.25rem;
+  border: 1px solid var(--jd-line, var(--border, #e5e5e5));
+  border-radius: 0.5rem;
+  background-color: var(--jd-surface, var(--popover, #fff));
+  color: var(--jd-ink, var(--popover-foreground, inherit));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  list-style: none;
+}
+
+.jds-multiselect-option {
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.jds-multiselect-option[data-active] {
+  background-color: var(--jds-multiselect-hover);
+}
+
+/* 고른 항목은 강조색 + 굵게 */
+.jds-multiselect-option[aria-selected="true"] {
+  color: var(--jds-multiselect-accent);
+  font-weight: 600;
+}
+
+/* 화면에는 안 보이고 스크린 리더만 읽는 글자 */
+.jds-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
