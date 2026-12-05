@@ -1,5 +1,5 @@
 import type { AdPlacement, AdProduct } from "../model/types";
-import { buildAdHref } from "../model/slots";
+import { buildAdHref, getAdImageShape } from "../model/slots";
 import { useAdClickLog, useAdImpression } from "../model/use-ad-log";
 
 import { cn } from "@/shared/lib/utils";
@@ -36,6 +36,8 @@ export const AffiliateCard = ({
   const target = { placement, productId: product.id, boardId };
   const ref = useAdImpression(target);
   const logClick = useAdClickLog(target);
+  const isBanner =
+    !!product.imageUrl && getAdImageShape(product.imageUrl) === "banner";
 
   return (
     <a
@@ -55,15 +57,27 @@ export const AffiliateCard = ({
         공통 Image 컴포넌트를 쓰지 않는 이유는 외부 도메인 이미지가 실패했을 때
         깨진 그림 대신 자리만 비우는 쪽이 광고에서는 덜 거슬리기 때문이다.
         크기를 고정해 두어 이미지가 늦게 와도 카드가 밀리지 않는다.
+
+        1:2 배너는 그림 안에 상품명·버튼까지 들어 있어 잘라내면 글자가 걸리므로
+        같은 비율의 칸에 통째로(`object-contain`) 넣는다. 자세한 구분은
+        `getAdImageShape` 참고.
       */}
-      <div className="size-16 shrink-0 overflow-hidden rounded-xs bg-surface-subtle">
+      <div
+        className={cn(
+          "shrink-0 overflow-hidden bg-surface-subtle",
+          isBanner ? "aspect-[1/2] w-20" : "size-16",
+        )}
+      >
         {product.imageUrl && (
           <img
             src={product.imageUrl}
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-full object-cover"
+            className={cn(
+              "size-full",
+              isBanner ? "object-contain" : "object-cover",
+            )}
           />
         )}
       </div>

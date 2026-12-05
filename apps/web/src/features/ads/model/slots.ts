@@ -49,3 +49,27 @@ export const buildAdHref = (linkUrl: string, placement: AdPlacement) => {
 
   return url.toString();
 };
+
+/**
+ * 상품 이미지의 모양.
+ *
+ * 쿠팡 파트너스가 주는 이미지는 두 종류다.
+ * - `banner` — "이미지+텍스트" 배너(`/image/affiliate/banner/…`). 120×240,
+ *   즉 **1:2 세로형**이고 로고·상품명·"쇼핑하기" 버튼까지 그림 안에 들어 있다.
+ *   정사각형 칸에 `object-cover` 로 넣으면 가운데만 잘려 상품명이 반쯤 걸린다.
+ * - `square` — 그 밖의 상품 썸네일. 정사각형으로 온다.
+ *
+ * 그림 크기를 받아 본 뒤 칸을 정하면 SSR 과 첫 그림이 달라지고 카드가 밀리므로,
+ * 주소만 보고 미리 정한다.
+ */
+export type AdImageShape = "banner" | "square";
+
+export const getAdImageShape = (imageUrl: string): AdImageShape => {
+  try {
+    return new URL(imageUrl).pathname.startsWith("/image/affiliate/banner/")
+      ? "banner"
+      : "square";
+  } catch {
+    return "square";
+  }
+};

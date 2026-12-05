@@ -15,10 +15,13 @@
  * 클래스를 `cn()` 에 통과시키지 않는 이유: tailwind-merge 는 커스텀 토큰인
  * `text-micro`(글자 크기)와 `text-ink-subtle`(색)을 같은 그룹으로 보고 둘 중
  * 하나를 떨어뜨린다. 섞을 일이 없는 고정 문구이므로 문자열 그대로 쓴다.
+ *
+ * 문구는 쿠팡 파트너스 운영정책이 정한 **고정 문구**라 한 글자도 바꾸면 안 된다.
+ * JSX 안에 줄바꿈해 적으면 포매터가 줄을 옮길 때 공백이 달라질 수 있어 상수로 둔다.
  */
+export const AD_DISCLOSURE_TEXT =
+  "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+
 export const AdDisclosure = () => (
-  <p className="text-micro text-ink-subtle">
-    쿠팡 파트너스 활동의 일환으로, 아래 링크를 통해 구매가 발생하면 동아리가
-    일정액의 수수료를 받습니다.
-  </p>
+  <p className="text-micro text-ink-subtle">{AD_DISCLOSURE_TEXT}</p>
 );
