@@ -1,3 +1,4 @@
+import { AdSlot } from "@/features/ads";
 import { PageHeader } from "@/shared/ui";
 import { PageShell } from "@/widgets/page-shell";
 import {
@@ -83,6 +84,8 @@ export const WazaPage = () => {
           </a>
           )으로 부탁드립니다.
         </footer>
+        {/* 게재할 상품이 없으면 AdSlot 이 아무것도 그리지 않는다 */}
+        <AdSlot placement="waza-end" className="mt-8" />
       </div>
     </PageShell>
   );
