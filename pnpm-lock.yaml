@@ -480,8 +480,8 @@ importers:
         specifier: 'catalog:'
         version: 1.169.7(@types/react@19.3.0)(esbuild@0.28.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rolldown@1.2.11)(rollup@4.62.2)(supports-color@10.2.2)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(tsx@4.23.15)(yaml@2.9.0))
       '@uos-judo-jiho/judo-motion':
-        specifier: ^0.1.1
-        version: 0.1.1(react@19.3.0)
+        specifier: ^0.2.0
+        version: 0.2.0(react@19.3.0)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.1.1(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(tsx@4.23.15)(yaml@2.9.0))
@@ -3231,8 +3231,8 @@ packages:
     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
     deprecated: Potential CWE-502 - Update to 1.3.1 or higher
 
-  '@uos-judo-jiho/judo-motion@0.1.1':
-    resolution: {integrity: sha512-R5zxUDcTfOoycGmodH6jbcsBImhutRswtEVZaLTAbqjcfJQ6/fw60FiC6UdDC59LoNxueUEnQ0in/njMfGdf9A==}
+  '@uos-judo-jiho/judo-motion@0.2.0':
+    resolution: {integrity: sha512-CUdetZBfW+vDY6IyideHgtfZcmOlIA2bUR/IJ5H7kGnnVgrTu/0azmYvU6IzpHzxEJJ6jJUNp3B3F9yUaMXhrA==}
     peerDependencies:
       react: '>=19'
     peerDependenciesMeta:
@@ -9624,7 +9624,7 @@ snapshots:
 
   '@ungap/structured-clone@1.3.0': {}
 
-  '@uos-judo-jiho/judo-motion@0.1.1(react@19.3.0)':
+  '@uos-judo-jiho/judo-motion@0.2.0(react@19.3.0)':
     optionalDependencies:
       react: 19.3.0
 
