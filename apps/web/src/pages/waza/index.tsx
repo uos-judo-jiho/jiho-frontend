@@ -6,6 +6,7 @@ import {
   TECHNIQUES,
   TECHNIQUE_CATEGORIES,
 } from "@uos-judo-jiho/judo-motion/react";
+import { Fragment } from "react";
 
 export const WazaPage = () => {
   const groupbyCategory = Object.values(TECHNIQUES).reduce(
@@ -30,39 +31,42 @@ export const WazaPage = () => {
         <section className="flex-1 mt-8">
           <div className="">
             {Object.entries(groupbyCategory).map(([category, techniques]) => (
-              <div key={category} className="flex flex-col gap-4 mb-8">
-                <h2 className="text-xl font-semibold">{category}</h2>
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {techniques.map((technique) => (
-                    <div
-                      key={technique.id}
-                      className="flex flex-col items-start gap-4"
-                    >
-                      <JudoMotion
-                        technique={technique.id}
-                        className="w-48"
-                        mat
-                        tori="cat"
-                        uke="cat"
-                      />
-                      <div className="flex flex-col gap-1">
-                        <h3 className="text-lg font-semibold">
-                          {technique.ko}{" "}
-                          {technique.variant
-                            ? `(${technique.variant.label})`
-                            : ""}
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          {technique.ja} ({technique.romaji})
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {technique.note}
-                        </p>
+              <Fragment key={category}>
+                <div className="flex flex-col gap-4 mb-4">
+                  <h2 className="text-xl font-semibold">{category}</h2>
+                  <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    {techniques.map((technique) => (
+                      <div
+                        key={technique.id}
+                        className="flex flex-col items-start gap-4"
+                      >
+                        <JudoMotion
+                          technique={technique.id}
+                          className="w-48"
+                          mat
+                          tori="cat"
+                          uke="cat"
+                        />
+                        <div className="flex flex-col gap-1">
+                          <h3 className="text-lg font-semibold">
+                            {technique.ko}{" "}
+                            {technique.variant
+                              ? `(${technique.variant.label})`
+                              : ""}
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            {technique.ja} ({technique.romaji})
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {technique.note}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+                <hr className="mb-8" />
+              </Fragment>
             ))}
           </div>
         </section>

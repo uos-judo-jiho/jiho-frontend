@@ -11,7 +11,7 @@ import { PageShell } from "@/widgets/page-shell";
  * "더 보기"로 이어 붙인다.
  */
 export const TrainingIndexPage = () => {
-  const { items, total, hasMore, isLoadingMore, loadMore } = useBoardList({
+  const { items, hasMore, isLoadingMore, loadMore } = useBoardList({
     type: "training",
   });
 
@@ -22,14 +22,6 @@ export const TrainingIndexPage = () => {
           eyebrow="Training"
           title="훈련일지"
           description="정규 운동과 교류전 등 훈련기록을 남깁니다."
-          action={
-            <span
-              data-numeric
-              className="text-caption text-ink-subtle tabular-nums"
-            >
-              총 {total}건
-            </span>
-          }
         />
         <TrainingGrid trainings={items} />
         {hasMore && (

@@ -84,4 +84,4 @@ catalog:
 
 # TODO: 안정화 이후 제거
 minimumReleaseAgeExclude:
-  - "@uos-judo-jiho/judo-motion@0.2.0"
+  - "@uos-judo-jiho/judo-motion@0.2.0 || 0.3.0"
