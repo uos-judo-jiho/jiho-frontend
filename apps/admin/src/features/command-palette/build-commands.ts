@@ -33,15 +33,23 @@ export const buildAdminCommands = ({
 }): Command[] => {
   // 2단계 메뉴는 자식 하나하나가 명령이 된다 ("지호지 · 갤러리").
   // 부모 경로는 첫 자식과 같으므로 따로 넣지 않는다.
+  // 3단계(지호지 · 연도별 목록 · 2026년)는 중간 단계와 끝 단계 모두 명령이 된다.
   const menuCommands: Command[] = menuItems
     .filter((item) => canSee(item, role))
     .flatMap((item) =>
       item.children
-        ? visibleChildren(item, role).map((child) => ({
-            id: child.path,
-            label: `${item.label} · ${child.label}`,
-            group: "이동",
-          }))
+        ? visibleChildren(item, role).flatMap((child) => [
+            {
+              id: child.path,
+              label: `${item.label} · ${child.label}`,
+              group: "이동",
+            },
+            ...visibleChildren(child, role).map((leaf) => ({
+              id: leaf.path,
+              label: `${item.label} · ${leaf.label}`,
+              group: "이동",
+            })),
+          ])
         : [{ id: item.path, label: item.label, group: "이동" }],
     );
 

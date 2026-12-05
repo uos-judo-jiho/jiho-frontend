@@ -1,4 +1,7 @@
 import type { v2AdminModel } from "@packages/api/model";
+import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
 
 import {
   Table,
@@ -19,7 +22,8 @@ export const AdStatsView = ({ stats }: { stats: AdStats }) => (
   <div className="flex flex-col gap-8">
     <SummaryCards totals={stats.totals} />
     <ItemsTable items={stats.items} />
-    <DailyTable daily={stats.daily} />
+    {/* 기간이 바뀌면 "더보기" 로 연 줄 수를 처음으로 되돌린다 */}
+    <DailyTable key={`${stats.from}:${stats.to}`} daily={stats.daily} />
   </div>
 );
 
@@ -87,52 +91,73 @@ const ItemsTable = ({ items }: { items: AdStats["items"] }) => (
   </section>
 );
 
+/** 일별 추이를 보여 주기 시작하는 날. 광고 기록을 제대로 쌓기 시작한 날이다 */
+export const DAILY_STATS_FIRST_DATE = "2026-12-05";
+
+/** 일별 추이를 처음에 몇 줄 보일지, "더보기" 한 번에 몇 줄 더 보일지 */
+const DAILY_PAGE_SIZE = 5;
+
 /**
- * 일별 추이. 차트 라이브러리를 들이지 않고 노출 수를 막대 폭으로만 보인다 —
- * 운영진이 보는 것은 "어느 날 튀었나" 정도라 표와 막대로 충분하다.
- * 최근 날짜가 위로 오게 뒤집는다.
+ * 일별 추이. 최근 날짜가 위로 오고, 처음에는 최근 5일만 보인다.
+ *
+ * 기간을 길게 잡으면 줄이 수백 개가 되어 아래 내용을 찾기 어렵다. 운영진이 보는
+ * 것은 대부분 최근 며칠이라 나머지는 "더보기" 로 다섯 줄씩 연다.
  */
 const DailyTable = ({ daily }: { daily: AdStats["daily"] }) => {
-  const max = Math.max(1, ...daily.map((day) => day.impressions));
+  const rows = daily
+    .filter((day) => day.date >= DAILY_STATS_FIRST_DATE)
+    .reverse();
+  const [visible, setVisible] = useState(DAILY_PAGE_SIZE);
+  const remaining = rows.length - visible;
 
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-lg font-semibold">일별 추이</h2>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>날짜</TableHead>
-            <TableHead className="w-1/2">노출</TableHead>
-            <TableHead className="text-right">클릭</TableHead>
-            <TableHead className="text-right">클릭률</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {[...daily].reverse().map((day) => (
-            <TableRow key={day.date}>
-              <TableCell className="tabular-nums">{day.date}</TableCell>
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  <div
-                    className="h-2 rounded-full bg-neutral-800"
-                    style={{ width: `${(day.impressions / max) * 100}%` }}
-                    aria-hidden
-                  />
-                  <span className="shrink-0 text-xs tabular-nums text-neutral-600">
+      {rows.length === 0 ? (
+        <p className="text-sm text-neutral-500">
+          {DAILY_STATS_FIRST_DATE} 이후의 날짜가 기간에 없습니다.
+        </p>
+      ) : (
+        <>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>날짜</TableHead>
+                <TableHead className="text-right">노출</TableHead>
+                <TableHead className="text-right">클릭</TableHead>
+                <TableHead className="text-right">클릭률</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {rows.slice(0, visible).map((day) => (
+                <TableRow key={day.date}>
+                  <TableCell className="tabular-nums">{day.date}</TableCell>
+                  <TableCell className="text-right tabular-nums">
                     {formatCount(day.impressions)}
-                  </span>
-                </div>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatCount(day.clicks)}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatCtr(day.ctr)}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {formatCount(day.clicks)}
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {formatCtr(day.ctr)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          {remaining > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="self-center"
+              onClick={() => setVisible((count) => count + DAILY_PAGE_SIZE)}
+            >
+              더보기 ({remaining}일 남음)
+            </Button>
+          )}
+        </>
+      )}
     </section>
   );
 };

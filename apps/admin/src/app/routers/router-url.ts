@@ -19,6 +19,8 @@ export const RouterUrl = {
   수상내역: "/awards",
   제휴광고: {
     상품: "/ads",
+    등록: "/ads/new",
+    수정: ({ id }: { id: number }) => `/ads/${id}`,
     성과: "/ads/stats",
   },
   영상: {
@@ -55,6 +57,7 @@ export const RouteLabels: Record<string, string> = {
   awards: "수상내역",
   ads: "제휴 광고",
   stats: "성과",
+  new: "새 상품 등록",
   videos: "영상 라벨링",
   fullpage: "하이라이트 전체화면",
   write: "작성",
