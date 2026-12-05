@@ -16,6 +16,8 @@ import { Route as AuthAwardsRouteImport } from './routes/_auth/awards'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicRegisterRouteImport } from './routes/_public/register'
 import { Route as AuthAdsIndexRouteImport } from './routes/_auth/ads/index'
+import { Route as AuthAdsAdProductIdRouteImport } from './routes/_auth/ads/$adProductId'
+import { Route as AuthAdsNewRouteImport } from './routes/_auth/ads/new'
 import { Route as AuthAdsStatsRouteImport } from './routes/_auth/ads/stats'
 import { Route as AuthMypageIndexRouteImport } from './routes/_auth/mypage/index'
 import { Route as AuthMypageEditRouteImport } from './routes/_auth/mypage/edit'
@@ -71,6 +73,16 @@ const PublicRegisterRoute = PublicRegisterRouteImport.update({
 const AuthAdsIndexRoute = AuthAdsIndexRouteImport.update({
   id: '/ads/',
   path: '/ads/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAdsAdProductIdRoute = AuthAdsAdProductIdRouteImport.update({
+  id: '/ads/$adProductId',
+  path: '/ads/$adProductId',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAdsNewRoute = AuthAdsNewRouteImport.update({
+  id: '/ads/new',
+  path: '/ads/new',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthAdsStatsRoute = AuthAdsStatsRouteImport.update({
@@ -197,6 +209,8 @@ export interface FileRoutesByFullPath {
   '/awards': typeof AuthAwardsRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/ads/$adProductId': typeof AuthAdsAdProductIdRoute
+  '/ads/new': typeof AuthAdsNewRoute
   '/ads/stats': typeof AuthAdsStatsRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
@@ -227,6 +241,8 @@ export interface FileRoutesByTo {
   '/awards': typeof AuthAwardsRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/ads/$adProductId': typeof AuthAdsAdProductIdRoute
+  '/ads/new': typeof AuthAdsNewRoute
   '/ads/stats': typeof AuthAdsStatsRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
@@ -260,6 +276,8 @@ export interface FileRoutesById {
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
   '/_auth/': typeof AuthIndexRoute
+  '/_auth/ads/$adProductId': typeof AuthAdsAdProductIdRoute
+  '/_auth/ads/new': typeof AuthAdsNewRoute
   '/_auth/ads/stats': typeof AuthAdsStatsRoute
   '/_auth/mypage/edit': typeof AuthMypageEditRoute
   '/_auth/mypage/password-change': typeof AuthMypagePasswordChangeRoute
@@ -292,6 +310,8 @@ export interface FileRouteTypes {
     | '/awards'
     | '/login'
     | '/register'
+    | '/ads/$adProductId'
+    | '/ads/new'
     | '/ads/stats'
     | '/mypage/edit'
     | '/mypage/password-change'
@@ -322,6 +342,8 @@ export interface FileRouteTypes {
     | '/awards'
     | '/login'
     | '/register'
+    | '/ads/$adProductId'
+    | '/ads/new'
     | '/ads/stats'
     | '/mypage/edit'
     | '/mypage/password-change'
@@ -354,6 +376,8 @@ export interface FileRouteTypes {
     | '/_public/login'
     | '/_public/register'
     | '/_auth/'
+    | '/_auth/ads/$adProductId'
+    | '/_auth/ads/new'
     | '/_auth/ads/stats'
     | '/_auth/mypage/edit'
     | '/_auth/mypage/password-change'
@@ -434,6 +458,20 @@ declare module '@tanstack/react-router' {
       path: '/ads'
       fullPath: '/ads/'
       preLoaderRoute: typeof AuthAdsIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/ads/$adProductId': {
+      id: '/_auth/ads/$adProductId'
+      path: '/ads/$adProductId'
+      fullPath: '/ads/$adProductId'
+      preLoaderRoute: typeof AuthAdsAdProductIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/ads/new': {
+      id: '/_auth/ads/new'
+      path: '/ads/new'
+      fullPath: '/ads/new'
+      preLoaderRoute: typeof AuthAdsNewRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/ads/stats': {
@@ -603,6 +641,8 @@ declare module '@tanstack/react-router' {
 interface AuthRouteChildren {
   AuthAwardsRoute: typeof AuthAwardsRoute
   AuthIndexRoute: typeof AuthIndexRoute
+  AuthAdsAdProductIdRoute: typeof AuthAdsAdProductIdRoute
+  AuthAdsNewRoute: typeof AuthAdsNewRoute
   AuthAdsStatsRoute: typeof AuthAdsStatsRoute
   AuthMypageEditRoute: typeof AuthMypageEditRoute
   AuthMypagePasswordChangeRoute: typeof AuthMypagePasswordChangeRoute
@@ -632,6 +672,8 @@ interface AuthRouteChildren {
 const AuthRouteChildren: AuthRouteChildren = {
   AuthAwardsRoute: AuthAwardsRoute,
   AuthIndexRoute: AuthIndexRoute,
+  AuthAdsAdProductIdRoute: AuthAdsAdProductIdRoute,
+  AuthAdsNewRoute: AuthAdsNewRoute,
   AuthAdsStatsRoute: AuthAdsStatsRoute,
   AuthMypageEditRoute: AuthMypageEditRoute,
   AuthMypagePasswordChangeRoute: AuthMypagePasswordChangeRoute,

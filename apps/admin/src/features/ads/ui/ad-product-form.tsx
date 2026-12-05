@@ -82,6 +82,8 @@ type AdProductFormProps = {
   /** 주면 수정, 없으면 등록 */
   product?: AdProduct;
   onDone?: () => void;
+  /** 주면 "취소" 버튼이 보인다 */
+  onCancel?: () => void;
 };
 
 /**
@@ -91,7 +93,11 @@ type AdProductFormProps = {
  * 두 곳이 갈라지므로, 실패하면 서버가 필드별로 돌려준 사유를 그대로 띄운다.
  * 대신 운영자가 규칙을 미리 알 수 있도록 각 입력 아래에 설명을 붙였다.
  */
-export const AdProductForm = ({ product, onDone }: AdProductFormProps) => {
+export const AdProductForm = ({
+  product,
+  onDone,
+  onCancel,
+}: AdProductFormProps) => {
   const [form, setForm] = useState<FormState>(
     product ? toFormState(product) : emptyForm,
   );
@@ -322,8 +328,8 @@ export const AdProductForm = ({ product, onDone }: AdProductFormProps) => {
         <Button type="submit" disabled={saving}>
           {saving ? "저장 중…" : product ? "수정" : "등록"}
         </Button>
-        {product && onDone && (
-          <Button type="button" variant="outline" onClick={onDone}>
+        {onCancel && (
+          <Button type="button" variant="outline" onClick={onCancel}>
             취소
           </Button>
         )}
