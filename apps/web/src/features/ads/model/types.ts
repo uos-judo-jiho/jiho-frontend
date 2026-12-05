@@ -21,8 +21,9 @@ export type AdProduct = v2ApiModel.AdProduct;
  *   한 개로 양쪽이 덮인다. 공지 상세(`pages/notice/notice-detail-page.tsx`)는
  *   레이아웃이 따로이고, 부 운영·행사 안내라는 공적 성격 때문에 광고를
  *   붙이지 않기로 했다.
+ * - `waza-end`: 유도 기술 소개 페이지(`/waza`)의 기술 목록과 제보 안내 아래.
  */
-export type AdPlacement = "article-end";
+export type AdPlacement = "article-end" | "waza-end";
 
 export type AdSlotConfig = {
   placement: AdPlacement;

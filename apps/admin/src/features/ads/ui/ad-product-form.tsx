@@ -5,12 +5,14 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 import {
   getAdMutationErrorMessage,
   useCreateAdProduct,
   useUpdateAdProduct,
 } from "../api";
+import { parseCoupangHtml } from "../lib/parse-coupang-html";
 
 type AdProduct = v2AdminModel.AdminAdProduct;
 
@@ -31,6 +33,7 @@ const AD_LAUNCH_DATE = "2026-12-01";
 /** 서버의 `AD_PLACEMENTS` 와 같은 값. */
 const PLACEMENT_LABELS: Record<AdProduct["placement"], string> = {
   "article-end": "글 상세 하단 (지호지·훈련일지)",
+  "waza-end": "유도 기술 페이지 하단 (/waza)",
 };
 
 type FormState = {
@@ -106,6 +109,48 @@ export const AdProductForm = ({ product, onDone }: AdProductFormProps) => {
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((previous) => ({ ...previous, [key]: value }));
 
+  const [pastedHtml, setPastedHtml] = useState("");
+
+  /**
+   * 파트너스 HTML 을 붙여넣으면 상품명·링크·이미지 칸을 채운다.
+   *
+   * 뽑지 못한 칸은 **비운다** — 이전 상품 값이 남아 있으면 다른 상품의 링크와
+   * 이미지가 섞인 채 저장될 수 있다. 셋 다 못 뽑았다면 파트너스 코드가 아닌
+   * 것이므로 폼을 건드리지 않는다.
+   */
+  const applyPastedHtml = (html: string) => {
+    const parsed = parseCoupangHtml(html);
+    const fields = [
+      ["name", "상품명"],
+      ["linkUrl", "상품 링크"],
+      ["imageUrl", "이미지 주소"],
+    ] as const;
+
+    if (fields.every(([key]) => parsed[key] === undefined)) {
+      toast.error("쿠팡 파트너스 HTML 에서 상품 정보를 찾지 못했습니다.");
+      return;
+    }
+
+    setForm((previous) => ({
+      ...previous,
+      name: parsed.name ?? "",
+      linkUrl: parsed.linkUrl ?? "",
+      imageUrl: parsed.imageUrl ?? "",
+    }));
+
+    const missing = fields
+      .filter(([key]) => parsed[key] === undefined)
+      .map(([, label]) => label);
+
+    if (missing.length > 0) {
+      toast.warning(
+        `${missing.join(", ")}을(를) 찾지 못해 비웠습니다. 직접 입력해 주세요.`,
+      );
+    } else {
+      toast.success("붙여넣은 HTML 로 상품 정보를 채웠습니다.");
+    }
+  };
+
   const handleSubmit = async (formEvent: React.FormEvent) => {
     formEvent.preventDefault();
 
@@ -138,6 +183,23 @@ export const AdProductForm = ({ product, onDone }: AdProductFormProps) => {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <Field
+        label="쿠팡 HTML 붙여넣기 (선택)"
+        hint="파트너스에서 복사한 HTML 코드를 붙여넣으면 상품명·상품 링크·이미지 주소가 채워집니다. 찾지 못한 칸은 비워집니다."
+      >
+        <Textarea
+          value={pastedHtml}
+          onChange={(event) => setPastedHtml(event.target.value)}
+          onPaste={(event) => {
+            const html = event.clipboardData.getData("text/plain");
+            if (html) applyPastedHtml(html);
+          }}
+          placeholder='<a href="https://link.coupang.com/a/..."><img src="https://...coupangcdn.com/..." alt="상품명"></a>'
+          rows={3}
+          className="font-mono text-xs"
+        />
+      </Field>
+
       <Field
         label="상품명"
         hint="가격·할인율·'특가'·'쿠폰' 표기는 등록되지 않습니다. 쿠팡 가격은 실시간으로 바뀌어서 적어 두는 것 자체가 파트너스 정책 위반 소지가 있습니다."
