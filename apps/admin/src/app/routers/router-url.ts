@@ -4,6 +4,7 @@ export const RouterUrl = {
   회원가입: "/register",
   뉴스: {
     목록: "/news",
+    갤러리목록: "/news/gallery",
     년도별: ({ year }: { year: number }) => `/news/${year}`,
     갤러리: ({ year }: { year: number }) => `/news/${year}/gallery`,
     갤러리작성: ({ year }: { year: number }) => `/news/${year}/gallery/write`,
@@ -16,7 +17,10 @@ export const RouterUrl = {
     작성: "/notice/write",
   },
   수상내역: "/awards",
-  제휴광고: "/ads",
+  제휴광고: {
+    상품: "/ads",
+    성과: "/ads/stats",
+  },
   영상: {
     목록: "/videos",
     상세: ({ id }: { id: number }) => `/videos/${id}`,
@@ -50,6 +54,7 @@ export const RouteLabels: Record<string, string> = {
   gallery: "갤러리",
   awards: "수상내역",
   ads: "제휴 광고",
+  stats: "성과",
   videos: "영상 라벨링",
   fullpage: "하이라이트 전체화면",
   write: "작성",

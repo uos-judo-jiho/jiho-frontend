@@ -12,10 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthIndexRouteImport } from './routes/_auth/index'
-import { Route as AuthAdsRouteImport } from './routes/_auth/ads'
 import { Route as AuthAwardsRouteImport } from './routes/_auth/awards'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicRegisterRouteImport } from './routes/_public/register'
+import { Route as AuthAdsIndexRouteImport } from './routes/_auth/ads/index'
+import { Route as AuthAdsStatsRouteImport } from './routes/_auth/ads/stats'
 import { Route as AuthMypageIndexRouteImport } from './routes/_auth/mypage/index'
 import { Route as AuthMypageEditRouteImport } from './routes/_auth/mypage/edit'
 import { Route as AuthMypagePasswordChangeRouteImport } from './routes/_auth/mypage/password-change'
@@ -52,11 +53,6 @@ const AuthIndexRoute = AuthIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthAdsRoute = AuthAdsRouteImport.update({
-  id: '/ads',
-  path: '/ads',
-  getParentRoute: () => AuthRoute,
-} as any)
 const AuthAwardsRoute = AuthAwardsRouteImport.update({
   id: '/awards',
   path: '/awards',
@@ -71,6 +67,16 @@ const PublicRegisterRoute = PublicRegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => PublicRoute,
+} as any)
+const AuthAdsIndexRoute = AuthAdsIndexRouteImport.update({
+  id: '/ads/',
+  path: '/ads/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAdsStatsRoute = AuthAdsStatsRouteImport.update({
+  id: '/ads/stats',
+  path: '/ads/stats',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthMypageIndexRoute = AuthMypageIndexRouteImport.update({
   id: '/mypage/',
@@ -188,10 +194,10 @@ const AuthNewsYearGalleryWriteRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
-  '/ads': typeof AuthAdsRoute
   '/awards': typeof AuthAwardsRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/ads/stats': typeof AuthAdsStatsRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
   '/news/gallery': typeof AuthNewsGalleryRoute
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/training/write': typeof AuthTrainingWriteRoute
   '/users/$id': typeof AuthUsersIdRoute
   '/videos/$id': typeof AuthVideosIdRoute
+  '/ads/': typeof AuthAdsIndexRoute
   '/mypage/': typeof AuthMypageIndexRoute
   '/news/': typeof AuthNewsIndexRoute
   '/notice/': typeof AuthNoticeIndexRoute
@@ -217,10 +224,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute
-  '/ads': typeof AuthAdsRoute
   '/awards': typeof AuthAwardsRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/ads/stats': typeof AuthAdsStatsRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
   '/news/gallery': typeof AuthNewsGalleryRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/training/write': typeof AuthTrainingWriteRoute
   '/users/$id': typeof AuthUsersIdRoute
   '/videos/$id': typeof AuthVideosIdRoute
+  '/ads': typeof AuthAdsIndexRoute
   '/mypage': typeof AuthMypageIndexRoute
   '/news': typeof AuthNewsIndexRoute
   '/notice': typeof AuthNoticeIndexRoute
@@ -248,11 +256,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_auth': typeof AuthRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
-  '/_auth/ads': typeof AuthAdsRoute
   '/_auth/awards': typeof AuthAwardsRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
   '/_auth/': typeof AuthIndexRoute
+  '/_auth/ads/stats': typeof AuthAdsStatsRoute
   '/_auth/mypage/edit': typeof AuthMypageEditRoute
   '/_auth/mypage/password-change': typeof AuthMypagePasswordChangeRoute
   '/_auth/news/gallery': typeof AuthNewsGalleryRoute
@@ -262,6 +270,7 @@ export interface FileRoutesById {
   '/_auth/training/write': typeof AuthTrainingWriteRoute
   '/_auth/users/$id': typeof AuthUsersIdRoute
   '/_auth/videos/$id': typeof AuthVideosIdRoute
+  '/_auth/ads/': typeof AuthAdsIndexRoute
   '/_auth/mypage/': typeof AuthMypageIndexRoute
   '/_auth/news/': typeof AuthNewsIndexRoute
   '/_auth/notice/': typeof AuthNoticeIndexRoute
@@ -280,10 +289,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/ads'
     | '/awards'
     | '/login'
     | '/register'
+    | '/ads/stats'
     | '/mypage/edit'
     | '/mypage/password-change'
     | '/news/gallery'
@@ -293,6 +302,7 @@ export interface FileRouteTypes {
     | '/training/write'
     | '/users/$id'
     | '/videos/$id'
+    | '/ads/'
     | '/mypage/'
     | '/news/'
     | '/notice/'
@@ -309,10 +319,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/ads'
     | '/awards'
     | '/login'
     | '/register'
+    | '/ads/stats'
     | '/mypage/edit'
     | '/mypage/password-change'
     | '/news/gallery'
@@ -322,6 +332,7 @@ export interface FileRouteTypes {
     | '/training/write'
     | '/users/$id'
     | '/videos/$id'
+    | '/ads'
     | '/mypage'
     | '/news'
     | '/notice'
@@ -339,11 +350,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_auth'
     | '/_public'
-    | '/_auth/ads'
     | '/_auth/awards'
     | '/_public/login'
     | '/_public/register'
     | '/_auth/'
+    | '/_auth/ads/stats'
     | '/_auth/mypage/edit'
     | '/_auth/mypage/password-change'
     | '/_auth/news/gallery'
@@ -353,6 +364,7 @@ export interface FileRouteTypes {
     | '/_auth/training/write'
     | '/_auth/users/$id'
     | '/_auth/videos/$id'
+    | '/_auth/ads/'
     | '/_auth/mypage/'
     | '/_auth/news/'
     | '/_auth/notice/'
@@ -396,13 +408,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthIndexRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_auth/ads': {
-      id: '/_auth/ads'
-      path: '/ads'
-      fullPath: '/ads'
-      preLoaderRoute: typeof AuthAdsRouteImport
-      parentRoute: typeof AuthRoute
-    }
     '/_auth/awards': {
       id: '/_auth/awards'
       path: '/awards'
@@ -423,6 +428,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/register'
       preLoaderRoute: typeof PublicRegisterRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/_auth/ads/': {
+      id: '/_auth/ads/'
+      path: '/ads'
+      fullPath: '/ads/'
+      preLoaderRoute: typeof AuthAdsIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/ads/stats': {
+      id: '/_auth/ads/stats'
+      path: '/ads/stats'
+      fullPath: '/ads/stats'
+      preLoaderRoute: typeof AuthAdsStatsRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/_auth/mypage/': {
       id: '/_auth/mypage/'
@@ -582,9 +601,9 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthRouteChildren {
-  AuthAdsRoute: typeof AuthAdsRoute
   AuthAwardsRoute: typeof AuthAwardsRoute
   AuthIndexRoute: typeof AuthIndexRoute
+  AuthAdsStatsRoute: typeof AuthAdsStatsRoute
   AuthMypageEditRoute: typeof AuthMypageEditRoute
   AuthMypagePasswordChangeRoute: typeof AuthMypagePasswordChangeRoute
   AuthNewsGalleryRoute: typeof AuthNewsGalleryRoute
@@ -594,6 +613,7 @@ interface AuthRouteChildren {
   AuthTrainingWriteRoute: typeof AuthTrainingWriteRoute
   AuthUsersIdRoute: typeof AuthUsersIdRoute
   AuthVideosIdRoute: typeof AuthVideosIdRoute
+  AuthAdsIndexRoute: typeof AuthAdsIndexRoute
   AuthMypageIndexRoute: typeof AuthMypageIndexRoute
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
   AuthNoticeIndexRoute: typeof AuthNoticeIndexRoute
@@ -610,9 +630,9 @@ interface AuthRouteChildren {
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
-  AuthAdsRoute: AuthAdsRoute,
   AuthAwardsRoute: AuthAwardsRoute,
   AuthIndexRoute: AuthIndexRoute,
+  AuthAdsStatsRoute: AuthAdsStatsRoute,
   AuthMypageEditRoute: AuthMypageEditRoute,
   AuthMypagePasswordChangeRoute: AuthMypagePasswordChangeRoute,
   AuthNewsGalleryRoute: AuthNewsGalleryRoute,
@@ -622,6 +642,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthTrainingWriteRoute: AuthTrainingWriteRoute,
   AuthUsersIdRoute: AuthUsersIdRoute,
   AuthVideosIdRoute: AuthVideosIdRoute,
+  AuthAdsIndexRoute: AuthAdsIndexRoute,
   AuthMypageIndexRoute: AuthMypageIndexRoute,
   AuthNewsIndexRoute: AuthNewsIndexRoute,
   AuthNoticeIndexRoute: AuthNoticeIndexRoute,

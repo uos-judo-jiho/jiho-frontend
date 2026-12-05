@@ -4,11 +4,18 @@ import { cn } from "@/shared/lib/utils";
 import { v2Admin } from "@packages/api";
 import { Border } from "@packages/jds";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ChevronLeft, LogOut, Menu } from "lucide-react";
+import { ChevronDown, ChevronLeft, LogOut, Menu } from "lucide-react";
 import { Suspense, useCallback, useState } from "react";
 import { match, P } from "ts-pattern";
 
-import { canSee, menuItems } from "./menu";
+import {
+  canSee,
+  containsPath,
+  findActivePath,
+  type MenuItem,
+  menuItems,
+  visibleChildren,
+} from "./menu";
 
 export const LNB = () => {
   const [isCollapsed, setIsCollapsed] = useState(() => {
@@ -27,14 +34,9 @@ export const LNB = () => {
     },
   });
 
-  const isActive = (path: string) => {
-    if (path === "/") {
-      return location.pathname === "/";
-    }
-    return location.pathname.startsWith(path);
-  };
-
   const userRole = meData.user.role;
+  const items = menuItems.filter((item) => canSee(item, userRole));
+  const activePath = findActivePath(location.pathname, items);
 
   return (
     <aside
@@ -74,35 +76,15 @@ export const LNB = () => {
       <nav className="flex-1 p-4 space-y-2 overflow-y-auto overflow-x-hidden">
         <AdminCommandPalette role={userRole} collapsed={isCollapsed} />
         <Border className="my-2" />
-        {menuItems
-          .filter((item) => canSee(item, userRole))
-          .map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              title={isCollapsed ? item.label : ""}
-              className={cn(
-                "flex items-center px-4 py-3 rounded-lg transition-colors group text-sm",
-                isCollapsed ? "justify-center px-2" : "justify-start",
-                isActive(item.path)
-                  ? "bg-neutral-100 text-neutral-900 font-semibold"
-                  : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700",
-              )}
-            >
-              <item.icon
-                className={cn(
-                  "w-5 h-5 shrink-0",
-                  isActive(item.path)
-                    ? "text-neutral-900"
-                    : "text-neutral-500 group-hover:text-neutral-700",
-                  isCollapsed ? "mr-0" : "mr-3",
-                )}
-              />
-              <span className={cn("truncate", isCollapsed ? "w-0" : "w-auto")}>
-                {item.label}
-              </span>
-            </Link>
-          ))}
+        {items.map((item) => (
+          <MenuGroup
+            key={item.path}
+            item={item}
+            role={userRole}
+            activePath={activePath}
+            isCollapsed={isCollapsed}
+          />
+        ))}
       </nav>
 
       <div className="p-4 border-t border-gray-100">
@@ -111,6 +93,129 @@ export const LNB = () => {
         </Suspense>
       </div>
     </aside>
+  );
+};
+
+const itemClassName = (active: boolean, isCollapsed: boolean) =>
+  cn(
+    "flex w-full items-center px-4 py-3 rounded-lg transition-colors group text-sm",
+    isCollapsed ? "justify-center px-2" : "justify-start",
+    active
+      ? "bg-neutral-100 text-neutral-900 font-semibold"
+      : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700",
+  );
+
+const ItemIcon = ({
+  item,
+  active,
+  isCollapsed,
+}: {
+  item: MenuItem;
+  active: boolean;
+  isCollapsed: boolean;
+}) => (
+  <item.icon
+    className={cn(
+      "w-5 h-5 shrink-0",
+      active
+        ? "text-neutral-900"
+        : "text-neutral-500 group-hover:text-neutral-700",
+      isCollapsed ? "mr-0" : "mr-3",
+    )}
+  />
+);
+
+/**
+ * 사이드바 한 줄.
+ *
+ * 자식이 없으면 바로 이동하는 링크, 자식이 있으면 펼치고 접는 그룹이다.
+ * 그룹은 지금 보고 있는 화면이 그 안에 있으면 펼친 채로 시작하고, 이후로는
+ * 사용자가 연 대로 둔다. 사이드바를 접었을 때는 펼칠 자리가 없으므로 그룹도
+ * 아이콘 하나짜리 링크(첫 화면으로 이동)가 된다.
+ */
+const MenuGroup = ({
+  item,
+  role,
+  activePath,
+  isCollapsed,
+}: {
+  item: MenuItem;
+  role: string | null | undefined;
+  activePath: string | null;
+  isCollapsed: boolean;
+}) => {
+  const children = visibleChildren(item, role);
+  const inGroup = containsPath(item, activePath);
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const isOpen = toggled ?? inGroup;
+
+  if (children.length === 0 || isCollapsed) {
+    return (
+      <Link
+        to={item.path}
+        title={isCollapsed ? item.label : ""}
+        aria-current={inGroup ? "page" : undefined}
+        className={itemClassName(inGroup, isCollapsed)}
+      >
+        <ItemIcon item={item} active={inGroup} isCollapsed={isCollapsed} />
+        <span className={cn("truncate", isCollapsed ? "w-0" : "w-auto")}>
+          {item.label}
+        </span>
+      </Link>
+    );
+  }
+
+  const listId = `lnb-group-${item.path.replace(/\W+/g, "-")}`;
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setToggled(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={listId}
+        className={cn(
+          itemClassName(false, false),
+          inGroup && "text-neutral-900 font-semibold",
+        )}
+      >
+        <ItemIcon item={item} active={inGroup} isCollapsed={false} />
+        <span className="truncate">{item.label}</span>
+        <ChevronDown
+          className={cn(
+            "ml-auto w-4 h-4 shrink-0 transition-transform",
+            isOpen ? "rotate-180" : "rotate-0",
+          )}
+        />
+      </button>
+
+      {isOpen && (
+        <ul
+          id={listId}
+          className="mt-1 mb-2 ml-6 space-y-1 border-l border-gray-100 pl-3"
+        >
+          {children.map((child) => {
+            const active = child.path === activePath;
+            return (
+              <li key={child.path}>
+                <Link
+                  to={child.path}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "block truncate px-3 py-2 rounded-md text-sm transition-colors",
+                    active
+                      ? "bg-neutral-100 text-neutral-900 font-semibold"
+                      : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700",
+                  )}
+                >
+                  {child.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 };
 
