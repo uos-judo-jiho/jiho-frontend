@@ -26,6 +26,16 @@ export const AD_SLOTS: Record<AdPlacement, AdSlotConfig> = {
     label: "함께 보면 좋은 용품",
     count: 2,
   },
+  /**
+   * 유도 기술 소개 페이지 맨 아래, 기술 목록과 제보 안내를 다 본 뒤의 자리.
+   * 기술을 익히려는 사람에게 훈련 용품이 자연스러운 다음 선택지이고, 목록
+   * 사이에 끼우지 않아 기술을 훑어보는 흐름을 끊지 않는다.
+   */
+  "waza-end": {
+    placement: "waza-end",
+    label: "함께 보면 좋은 용품",
+    count: 2,
+  },
 };
 
 /**
