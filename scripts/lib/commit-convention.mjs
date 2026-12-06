@@ -7,6 +7,8 @@
  *   - apps/*     디렉토리명  →  web, admin, internal, shorts   (풀 경로 apps/web 도 허용)
  *   - packages/* 디렉토리명  →  api, auth, jds                 (풀 경로 packages/api 도 허용)
  *   - `*`                    →  저장소 전체 공통 (CI, 루트 설정, 의존성 등)
+ *   - `deps`, `deps-dev`     →  `*` 의 별칭. Dependabot 이 붙이는 기본 제목
+ *                               (`build(deps): bump ...`)을 그대로 통과시키려고 둔다.
  *
  * 새 앱/패키지를 추가해도 이 파일을 고칠 필요가 없다.
  *
@@ -43,6 +45,13 @@ export const HEADER_RE = /^(\w+)(?:\(([^)]*)\))?(!)?:\s*(.+)$/;
 /** 전체 스코프를 뜻하는 값. */
 export const ALL_SCOPE = "*";
 
+/**
+ * `*` 와 같은 뜻으로 받는 별칭.
+ * Dependabot 보안 업데이트 PR 은 dependabot.yml 없이도 `build(deps): bump ...`
+ * 제목으로 열리므로, 이를 저장소 전체 공통 변경으로 취급한다.
+ */
+export const ALL_SCOPE_ALIASES = new Set(["deps", "deps-dev"]);
+
 /* ---------------------------------------------------------- 스코프 목록 */
 
 const workspaceDirs = (group) => {
@@ -69,7 +78,9 @@ export function resolveScope(raw, targets = listScopeTargets()) {
     .trim()
     .toLowerCase();
   if (!value) return null;
-  if (value === ALL_SCOPE) return { kind: "all", name: ALL_SCOPE };
+  if (value === ALL_SCOPE || ALL_SCOPE_ALIASES.has(value)) {
+    return { kind: "all", name: ALL_SCOPE };
+  }
 
   const [prefix, ...rest] = value.split("/");
   const name = rest.length ? rest.join("/") : value;
@@ -95,6 +106,7 @@ export function describeScopes(targets = listScopeTargets()) {
     ...targets.apps.map((name) => `${name} (= apps/${name})`),
     ...targets.packages.map((name) => `${name} (= packages/${name})`),
     `${ALL_SCOPE} (저장소 전체 공통)`,
+    ...[...ALL_SCOPE_ALIASES].map((alias) => `${alias} (= ${ALL_SCOPE})`),
   ];
 }
 

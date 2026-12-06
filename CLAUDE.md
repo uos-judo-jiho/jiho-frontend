@@ -237,6 +237,8 @@ release notes. Titles must be `type(scope[,scope...])[!]: subject` with a
 **required** scope: an `apps/*` or `packages/*` directory name (`web`, `admin`,
 `internal`, `shorts`, `api`, `auth`, `jds`; full paths like `apps/web` also work,
 comma-separate multiple targets) or `*` for repo-wide changes.
+`deps` / `deps-dev` are accepted as aliases of `*` so Dependabot's default
+`build(deps): bump ...` titles pass without a `dependabot.yml`.
 
 - Types and allowed scopes live in `scripts/lib/commit-convention.mjs` — scopes
   are derived from the directory listing, so adding an app needs no rule change.
