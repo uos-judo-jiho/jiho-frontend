@@ -20,8 +20,8 @@ type Placement = v2AdminModel.GetAdminAdStatsPlacement;
  * 제휴 광고 성과. root 전용 화면이다.
  *
  * 노출은 카드가 절반 이상 1초 넘게 보인 경우만 센다(web `use-ad-log.ts`).
- * 실제 구매(전환)는 우리가 알 수 없으므로 쿠팡 파트너스 리포트에서 본다 —
- * 링크에 `subId=<구좌>` 를 실어 보내므로 리포트에서 구좌별로 나눠 볼 수 있다.
+ * 실제 구매(전환)는 우리가 알 수 없으므로 쿠팡 파트너스 리포트에서 본다.
+ * 그 리포트는 구좌를 모르므로, 구좌별 성과는 이 화면의 노출·클릭으로 판단한다.
  */
 export const AdsStatsPage = () => {
   const [range, setRange] = useState<StatsRange>(() => presetRange("30d"));
@@ -48,8 +48,8 @@ export const AdsStatsPage = () => {
             수 있습니다.
           </li>
           <li>
-            실제 구매(수수료)는 쿠팡 파트너스 리포트에서 확인하세요. 구좌별로
-            보려면 리포트의 subId 를 봅니다.
+            실제 구매(수수료)는 쿠팡 파트너스 리포트에서 확인하세요. 그 리포트는
+            구좌를 구분하지 않으므로, 구좌별 비교는 이 화면의 클릭으로 합니다.
           </li>
         </ul>
       </section>
