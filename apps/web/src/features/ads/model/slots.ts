@@ -39,28 +39,6 @@ export const AD_SLOTS: Record<AdPlacement, AdSlotConfig> = {
 };
 
 /**
- * 파트너스 리포트에 구좌를 되돌려 주기 위한 `subId`.
- *
- * 파트너스 정산 리포트는 전환(주문)만 주고 우리 구좌를 모르므로, 링크에
- * `subId` 를 실어 보내면 "어느 구좌가 돈이 되는지"를 역추적할 수 있다.
- * 처음부터 붙여 두지 않으면 나중에 소급할 방법이 없다.
- *
- * 파라미터 이름·허용 길이는 파트너스 운영정책에 따라 달라질 수 있으므로,
- * 리포트에 값이 들어오지 않으면 이 상수를 `false` 로 내려 링크를 원본
- * 그대로 쓰면 된다.
- */
-const AD_SUB_ID_ENABLED = true;
-
-export const buildAdHref = (linkUrl: string, placement: AdPlacement) => {
-  if (!AD_SUB_ID_ENABLED) return linkUrl;
-
-  const url = new URL(linkUrl);
-  url.searchParams.set("subId", placement);
-
-  return url.toString();
-};
-
-/**
  * 상품 이미지의 모양.
  *
  * 쿠팡 파트너스가 주는 이미지는 두 종류다.

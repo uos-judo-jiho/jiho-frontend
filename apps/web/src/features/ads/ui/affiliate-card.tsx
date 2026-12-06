@@ -1,5 +1,5 @@
 import type { AdPlacement, AdProduct } from "../model/types";
-import { buildAdHref, getAdImageShape } from "../model/slots";
+import { getAdImageShape } from "../model/slots";
 import { useAdClickLog, useAdImpression } from "../model/use-ad-log";
 
 import { cn } from "@/shared/lib/utils";
@@ -42,7 +42,10 @@ export const AffiliateCard = ({
   return (
     <a
       ref={ref}
-      href={buildAdHref(product.linkUrl, placement)}
+      // 파트너스가 발급한 링크를 손대지 않고 그대로 쓴다. 구좌별 클릭은 우리
+      // 로그(use-ad-log)가 센다 — 발급된 짧은 링크에 subId 를 덧붙이는 방식은
+      // 쿠팡 리포트에 반영된다는 근거가 없어 뺐다.
+      href={product.linkUrl}
       target="_blank"
       rel="noopener noreferrer nofollow sponsored"
       onClick={logClick}
