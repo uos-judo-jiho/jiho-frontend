@@ -73,7 +73,7 @@ catalog:
   "react-hook-form": "^7.89.0"
   "react-simplikit": "^0.4.1"
   "@hookform/resolvers": "^5.9.1"
-  "zod": "^4.6.5"
+  "zod": "^4.6.6"
 
   # routing (shorts, packages/auth)
   "react-router-dom": "^7.18.4"
