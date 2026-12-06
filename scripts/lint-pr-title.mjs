@@ -74,7 +74,12 @@ function lint(title) {
         `알 수 없는 스코프: ${unknown.map((s) => `\`${s}\``).join(", ")}`,
       );
     }
-    if (parsed.scopes.length > 1 && parsed.scopes.includes(ALL_SCOPE)) {
+    if (
+      parsed.scopes.length > 1 &&
+      parsed.scopes.some(
+        (scope) => resolveScope(scope, targets)?.kind === "all",
+      )
+    ) {
       errors.push(
         `\`${ALL_SCOPE}\` 는 다른 스코프와 함께 쓸 수 없습니다. (이미 전체를 뜻함)`,
       );
