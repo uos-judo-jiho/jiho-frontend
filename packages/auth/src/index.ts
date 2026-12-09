@@ -6,7 +6,8 @@
  * 앱은 `AUTH_PATHS` 의 경로("/login" · "/register")에 라우트를 두고,
  * 로그인 라우트는 `redirectTo` 를 search 에서 읽어 `<LoginPage redirectTo />` 로 넘긴다.
  *
- * 스타일은 Tailwind 클래스라 앱의 CSS 에서 이 패키지 소스를 `@source` 로 스캔해야 한다.
+ * 스타일은 Tailwind 클래스라 앱 CSS 에서 `@import "@packages/auth/style.css";` 로
+ * 가져온다. (그 파일의 `@source` 가 패키지 소스를 스캔한다)
  */
 export { LoginPage } from "./features/login";
 export { Register } from "./features/register";

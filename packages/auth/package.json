@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "files": [
-    "dist"
+    "dist",
+    "src/style.css"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -26,7 +27,8 @@
       "development": "./src/features/register/index.ts",
       "types": "./dist/register.d.ts",
       "default": "./dist/register.js"
-    }
+    },
+    "./style.css": "./src/style.css"
   },
   "scripts": {
     "build": "tsdown",

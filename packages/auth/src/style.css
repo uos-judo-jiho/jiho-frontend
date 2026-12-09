@@ -1,0 +1,10 @@
+/**
+ * @packages/auth 의 화면(로그인 · 회원가입)이 쓰는 Tailwind 유틸리티를 앱 빌드에 포함시킨다.
+ *
+ * 앱 CSS 에서 `@import "tailwindcss";` 다음에 한 줄로 가져온다.
+ *   @import "@packages/auth/style.css";
+ *
+ * 패키지 소스는 node_modules 심볼릭 링크라 Tailwind 자동 감지에서 빠진다.
+ * @source 는 이 파일 기준으로 해석되므로, 앱은 저장소 안 상대 경로를 몰라도 된다.
+ */
+@source "./";
