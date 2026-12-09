@@ -5,6 +5,8 @@ import { toast } from "sonner";
 
 import { AUTH_PATHS } from "#shared/config/paths";
 import { extractMessage } from "#shared/lib/extract-message";
+import { getRateLimit } from "#shared/lib/rate-limit";
+import { useCooldown } from "#shared/lib/use-cooldown";
 import {
   additionalSchema,
   EMPTY_ADDITIONAL,
@@ -33,16 +35,21 @@ export const SignupProfileForm = ({
     defaultValues: { ...EMPTY_ADDITIONAL, ...initialValues },
   });
 
+  const cooldown = useCooldown();
+
   const profileMutation = useSignupProfileMutation(pendingToken, {
     mutation: {
       onSuccess: () => toast.success("추가 정보를 저장했어요."),
-      onError: (error: unknown) =>
+      onError: (error: unknown) => {
+        const rateLimit = getRateLimit(error);
+        if (rateLimit) cooldown.start(rateLimit.retryAfter);
         toast.error(
           extractMessage(
             error,
             "추가 정보 저장에 실패했어요. 토큰이 만료되었을 수 있어요.",
           ),
-        ),
+        );
+      },
     },
   });
 
@@ -62,6 +69,7 @@ export const SignupProfileForm = ({
         <SubmitButton
           pending={profileMutation.isPending}
           pendingLabel="저장 중..."
+          cooldown={cooldown.remaining}
         >
           추가 정보 저장
         </SubmitButton>

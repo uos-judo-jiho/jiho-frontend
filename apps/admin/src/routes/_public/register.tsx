@@ -12,7 +12,8 @@ export const Route = createFileRoute("/_public/register")({
   validateSearch: (search: Record<string, unknown>) =>
     registerSearchSchema.parse(search),
   beforeLoad: async ({ context, search }) => {
-    const me = await ensureMe(context.queryClient);
+    // refresh 가 429 로 막혀도(RateLimitedError) 로그인 화면은 그대로 보여준다.
+    const me = await ensureMe(context.queryClient).catch(() => null);
 
     if (me) {
       throw redirect({ href: resolveRedirectUrl(search.redirectTo) });
