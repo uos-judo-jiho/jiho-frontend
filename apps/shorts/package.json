@@ -10,7 +10,7 @@
     "build:deps": "pnpm --filter \"@apps/shorts^...\" --no-fail-if-no-match run --if-present build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc -p tsconfig.app.json --noEmit",
     "lint": "oxlint src -c ../../.oxlintrc.json --max-warnings=0",
     "format": "oxfmt . -c ../../.oxfmtrc.json",
     "format:check": "oxfmt . -c ../../.oxfmtrc.json --check",
@@ -21,6 +21,7 @@
     "@packages/auth": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "catalog:",
     "@use-gesture/react": "^10.3.1",
     "axios": "catalog:",
     "clsx": "catalog:",
@@ -28,7 +29,6 @@
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "catalog:",
     "rxjs": "^7.8.2",
     "sonner": "catalog:",
     "tailwind-merge": "catalog:",
@@ -36,6 +36,7 @@
     "tailwindcss-animate": "catalog:"
   },
   "devDependencies": {
+    "@tanstack/router-plugin": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
