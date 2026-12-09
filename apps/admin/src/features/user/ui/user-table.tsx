@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/table";
 import { v2Admin } from "@packages/api";
 import { Link } from "@tanstack/react-router";
+import { getUserLabel } from "../utils/get-user-label";
 import { getUserRole } from "../utils/get-user-role";
 
 export const UserTable = () => {
@@ -46,9 +47,7 @@ export const UserTable = () => {
                     >
                       {getUserRole(user.role)}
                     </Badge>
-                    {user.additionalInfo?.name
-                      ? `${user.additionalInfo.name}${user.additionalInfo.generation ? ` (${user.additionalInfo.generation}기)` : ""}`
-                      : user.email}
+                    {getUserLabel(user)}
                   </div>
                 </Link>
               </TableCell>
