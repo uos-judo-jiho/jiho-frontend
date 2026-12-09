@@ -1,17 +1,22 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { AUTH_PATHS } from "#shared/config/paths";
+import { resolveRedirectUrl } from "#shared/lib/redirect-url";
 import { loginSchema, type LoginFormValues } from "../lib/schema";
 import { useLoginMutation } from "../remote/use-login";
 
-export const LoginPage = () => {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirectTo");
+type LoginPageProps = {
+  /**
+   * 로그인 후 돌아갈 경로. 라우트가 `validateSearch` 로 읽어 넘겨준다.
+   * 같은 origin 의 경로만 따르고, 그 밖의 값은 홈으로 바꾼다. (resolveRedirectUrl)
+   */
+  redirectTo?: string;
+};
 
+export const LoginPage = ({ redirectTo }: LoginPageProps) => {
   const {
     register,
     handleSubmit,
@@ -28,15 +33,10 @@ export const LoginPage = () => {
     mutation: {
       onSuccess: () => {
         toast.success("로그인에 성공했습니다.");
-        const destination = redirectTo
-          ? decodeURIComponent(redirectTo)
-          : AUTH_PATHS.home;
-        if (destination.startsWith("http")) {
-          window.location.href = destination;
-        } else {
-          navigate(destination, { replace: true });
-          window.location.reload();
-        }
+        // 세션 쿠키가 바뀌었으므로 라우터 이동이 아니라 문서를 새로 읽어
+        // 앱 상태(쿼리 캐시 · 가드)를 처음부터 다시 맞춘다.
+        // 외부 URL 은 resolveRedirectUrl 이 홈으로 바꾼다. (오픈 리다이렉트 방지)
+        window.location.replace(resolveRedirectUrl(redirectTo));
       },
       onError: (error) => {
         const message =

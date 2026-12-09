@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* @packages/auth 의 로그인 · 회원가입 화면 — 패키지 소스는 node_modules 심볼릭 링크라
+   자동 감지에서 빠지므로 직접 스캔한다 */
+@source "../../../../packages/auth/src";
+
 /* 인터랙션(@packages/jds/interactions)의 구조 스타일 — components 레이어에 넣어
    className 으로 넘긴 Tailwind 유틸리티가 언제나 이기게 한다 */
 @import "@packages/jds/interactions/style.css" layer(components);

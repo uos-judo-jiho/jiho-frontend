@@ -9,8 +9,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "imports": {
-    "#shared/*": "./src/shared/*",
-    "#features/*": "./src/features/*"
+    "#shared/*": "./src/shared/*.ts"
   },
   "exports": {
     ".": {
@@ -43,15 +42,16 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@tanstack/react-router": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "tsdown": "catalog:"
   },
   "peerDependencies": {
     "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "catalog:",
     "sonner": "catalog:"
   }
 }

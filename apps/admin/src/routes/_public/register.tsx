@@ -1,9 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { Register } from "@/features/auth/register";
+import { Register, resolveRedirectUrl } from "@packages/auth";
 import { ensureMe } from "@/shared/auth/ensure-me";
-import { resolveRedirectUrl } from "@/shared/auth/redirect-url";
 
 const registerSearchSchema = z.object({
   redirectTo: z.string().optional(),
