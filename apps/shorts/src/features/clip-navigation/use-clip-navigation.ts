@@ -1,7 +1,7 @@
 import { useHighlightsFeed } from "@/entities/video";
 import type { FeedHighlight } from "@/entities/video";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 
 /**
  * 쇼츠 라벨링 피드의 위치 네비게이션을 담당하는 훅.
@@ -11,10 +11,14 @@ import { useSearchParams } from "react-router-dom";
  * - 끝에서 3개 이내로 접근하면 다음 페이지를 미리 로드한다.
  */
 export const useClipNavigation = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  // 피드는 "/" 라우트에서만 쓰인다. (routes/index.tsx 의 validateSearch)
+  const { highlightId } = useSearch({ from: "/" });
+  const navigate = useNavigate({ from: "/" });
 
   // 최초 URL의 highlightId를 한 번만 캡처(복원용) — ref는 렌더 간 안정적.
-  const initialHighlightId = useRef(searchParams.get("highlightId"));
+  const initialHighlightId = useRef(
+    highlightId === undefined ? null : String(highlightId),
+  );
   const [urlInitialized, setUrlInitialized] = useState(
     !initialHighlightId.current,
   );
@@ -71,9 +75,12 @@ export const useClipNavigation = () => {
     if (!urlInitialized) return;
     const highlight = activeHighlights[highlightIndex];
     if (!highlight) return;
-    setSearchParams({ highlightId: String(highlight.id) }, { replace: true });
+    void navigate({
+      search: { highlightId: highlight.id },
+      replace: true,
+    });
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- activeHighlights는 파생 배열; 인덱스가 동기화를 주도
-  }, [urlInitialized, highlightIndex, activeHighlights, setSearchParams]);
+  }, [urlInitialized, highlightIndex, activeHighlights, navigate]);
 
   // 끝에서 3개 이내로 접근하면 다음 페이지를 미리 로드(커서 페이지네이션).
   useEffect(() => {

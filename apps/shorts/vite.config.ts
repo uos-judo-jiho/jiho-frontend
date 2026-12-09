@@ -1,6 +1,7 @@
 import path from "path";
 
 import tailwindcss from "@tailwindcss/vite";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -10,6 +11,13 @@ const srcDir = path.resolve(import.meta.dirname, "src");
 export default defineConfig({
   base: "/",
   plugins: [
+    // 라우트 파일(src/routes)에서 routeTree.gen.ts 를 만든다. react 플러그인보다 먼저 둔다.
+    tanstackRouter({
+      target: "react",
+      routesDirectory: "./src/routes",
+      generatedRouteTree: "./src/routeTree.gen.ts",
+      autoCodeSplitting: true,
+    }),
     tailwindcss(),
     react(),
     VitePWA({
