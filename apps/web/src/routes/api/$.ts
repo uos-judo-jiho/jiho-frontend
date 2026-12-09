@@ -22,6 +22,11 @@ const proxyApiRequest = async (request: Request, splat: string) => {
 
     const authorization = request.headers.get("authorization");
     const cookie = request.headers.get("cookie");
+    // nginx 가 $proxy_add_x_forwarded_for 로 붙여 준 값을 손대지 않고 넘긴다.
+    // API 는 오른쪽부터 "믿지 않는 첫 주소" 를 방문자 IP 로 고르므로, 클라이언트가
+    // 앞쪽에 위조해 넣은 값은 쓰이지 않는다. 이걸 빼면 API 가 web 방문자 전체를
+    // web 서버 IP 하나로 보고 IP 당 제한(광고 이벤트 60회/분 등)을 함께 쓴다. (#214)
+    const forwardedFor = request.headers.get("x-forwarded-for");
 
     const response = await fetch(targetUrl, {
       method: request.method,
@@ -36,6 +41,7 @@ const proxyApiRequest = async (request: Request, splat: string) => {
         "User-Agent": request.headers.get("user-agent") || "proxy",
         ...(authorization && { Authorization: authorization }),
         ...(cookie && { Cookie: cookie }),
+        ...(forwardedFor && { "X-Forwarded-For": forwardedFor }),
       },
       body: hasBody ? bodyText : undefined,
     });
@@ -69,6 +75,12 @@ const proxyApiRequest = async (request: Request, splat: string) => {
     const contentDisposition = response.headers.get("content-disposition");
     if (contentDisposition) {
       headers.set("Content-Disposition", contentDisposition);
+    }
+
+    // 요청 횟수 제한(429)일 때 브라우저가 언제 다시 시도할지 알 수 있게 한다
+    const retryAfter = response.headers.get("retry-after");
+    if (retryAfter) {
+      headers.set("Retry-After", retryAfter);
     }
 
     // 401 로 바꾸지 않은 리다이렉트는 Location 이 없으면 의미가 없다
