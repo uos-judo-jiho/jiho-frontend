@@ -35,6 +35,8 @@ import {
   KNOWN_TYPES,
   REPO_ROOT,
   listScopeTargets,
+  parseHeader,
+  resolveScope,
   splitPullRequest,
 } from "./lib/commit-convention.mjs";
 
@@ -284,10 +286,19 @@ const isRootPath = (file) =>
 const isSharedForApp = (file) =>
   file.startsWith("packages/") || isRootPath(file);
 
-/** 커밋을 해당 앱 기준으로 분류한다. "app" | "shared" | null(제외) */
-function classify(files, app) {
+/**
+ * 커밋을 해당 앱 기준으로 분류한다. "app" | "shared" | null(제외)
+ *
+ * 파일 경로가 1차 기준이고, 스코프에 앱이 명시돼 있으면 그것도 앱 변경으로 본다.
+ * lockfile 만 바뀌는 의존성 PR(`build(web,admin): ...`)처럼 경로로는 공통이지만
+ * 제목이 "이 앱을 위한 변경"이라고 밝힌 경우를 앱 섹션에 보여주기 위해서다.
+ */
+function classify(files, app, scopes = []) {
   const appPathRe = new RegExp(`^apps/${app}/`);
   if (files.some((file) => appPathRe.test(file))) return "app";
+  if (scopes.some((scope) => scope.kind === "app" && scope.name === app)) {
+    return "app";
+  }
   if (files.some((file) => isSharedForApp(file))) return "shared";
   return null;
 }
@@ -305,6 +316,37 @@ const BREAKING_NOTE_RE =
 /** 릴리즈 노트 섹션 = 컨벤션 타입 + 컨벤션을 안 지킨 커밋용 폴백. */
 const TYPE_SECTIONS = [...COMMIT_TYPES, ["__uncategorized", "📌 그 외 변경"]];
 
+/**
+ * 제목의 스코프 목록을 PR 제목 린트와 같은 규칙으로 해석한다.
+ * (`*` · `deps` · `deps-dev` → kind "all", `apps/web` → web, 쉼표로 여러 개)
+ * 컨벤션 도입 전 커밋처럼 알 수 없는 스코프는 kind "unknown" 으로 원문을 남긴다.
+ */
+function resolveScopes(subject) {
+  const targets = listScopeTargets();
+  return parseHeader(subject).scopes.map(
+    (raw) => resolveScope(raw, targets) ?? { kind: "unknown", name: raw },
+  );
+}
+
+/**
+ * 릴리즈 노트 줄 앞에 붙일 스코프 라벨.
+ * 전체 스코프(`*` 등)와 지금 릴리즈 중인 앱 자신은 의미가 없어 뺀다.
+ * 스코프는 코드 스팬으로 감싸 `*` 같은 마크다운 문자가 서식으로 해석되지 않게 한다.
+ */
+function scopeLabelOf(scopes, app) {
+  const names = [
+    ...new Set(
+      scopes
+        .filter((scope) => scope.kind !== "all")
+        .filter((scope) => !(scope.kind === "app" && scope.name === app))
+        .map((scope) => scope.name.replaceAll("`", "")),
+    ),
+  ];
+  return names.length
+    ? `${names.map((name) => `\`${name}\``).join(", ")}: `
+    : "";
+}
+
 function parseCommit(commit) {
   const header = HEADER_RE.exec(commit.subject.trim());
   const type = header?.[1]?.toLowerCase();
@@ -315,7 +357,7 @@ function parseCommit(commit) {
   return {
     ...commit,
     type: type && KNOWN_TYPES.has(type) ? type : "__uncategorized",
-    scope: header?.[2] ?? null,
+    scopes: resolveScopes(commit.subject),
     subject: header?.[4] ?? commit.subject,
     breaking: header?.[3] === "!" || notes.length > 0,
     breakingNotes: notes,
@@ -343,12 +385,7 @@ function renderCommitLine(commit, { repo, app, showScope }) {
       : `\`${short}\``,
   );
 
-  // scope 가 앱 이름 자체면 중복이라 생략한다. (예: web 릴리즈의 `fix(web):`)
-  const normalizedScope = commit.scope?.replace(/^apps\//, "");
-  const scopeLabel =
-    showScope && normalizedScope && normalizedScope !== app
-      ? `**${normalizedScope}**: `
-      : "";
+  const scopeLabel = showScope ? scopeLabelOf(commit.scopes, app) : "";
 
   return `- ${scopeLabel}${text} (${links.join(", ")})`;
 }
@@ -625,7 +662,7 @@ function commandNotes(args) {
   const appCommits = [];
   const sharedCommits = [];
   for (const commit of commits) {
-    const bucket = classify(filesOf(commit.sha), app);
+    const bucket = classify(filesOf(commit.sha), app, commit.scopes);
     if (bucket === "app") appCommits.push(commit);
     else if (bucket === "shared") sharedCommits.push(commit);
   }
