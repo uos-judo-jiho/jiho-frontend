@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* 공유 인증 페이지(@packages/auth)의 Tailwind 클래스를 스캔 대상에 포함 */
-@source "../../../packages/auth/src";
+/* 로그인 · 회원가입 화면(@packages/auth)의 유틸리티 — 패키지가 자기 소스를 스캔한다 */
+@import "@packages/auth/style.css";
 
 @plugin 'tailwindcss-animate';
 

@@ -220,6 +220,7 @@ development**:
   Each app therefore runs `build:deps` (`pnpm --filter "<app>^..." run
 --if-present build`) before `vite build`; `apps/web` does it inside
   `script/build.sh`.
+- A package whose UI is drawn with Tailwind utilities ships a `style.css` entry (`"./style.css": "./src/style.css"`) containing `@source "./";`. Apps add `@import "@packages/<pkg>/style.css";` right after `@import "tailwindcss";` — never an `@source` with a repo-relative path, since `@source` resolves against the stylesheet that declares it. (`@packages/auth` does this; workspace packages are node_modules symlinks, so Tailwind's auto-detection skips them.)
 - Never deep-import a package's internals (the old
   `node_modules/@packages/api/src/...` paths). Go through the `exports` subpaths
   — `@packages/api`, `@packages/api/model` — or the built output won't be used.
