@@ -5,6 +5,8 @@ import { toast } from "sonner";
 
 import { AUTH_PATHS } from "#shared/config/paths";
 import { resolveRedirectUrl } from "#shared/lib/redirect-url";
+import { getRateLimit } from "#shared/lib/rate-limit";
+import { useCooldown } from "#shared/lib/use-cooldown";
 import { loginSchema, type LoginFormValues } from "../lib/schema";
 import { useLoginMutation } from "../remote/use-login";
 
@@ -29,6 +31,9 @@ export const LoginPage = ({ redirectTo }: LoginPageProps) => {
     },
   });
 
+  // 로그인은 IP 당 20회/분 · 같은 계정 10회/15분 제한이 있다. (api#95)
+  const cooldown = useCooldown();
+
   const loginMutation = useLoginMutation({
     mutation: {
       onSuccess: () => {
@@ -39,6 +44,8 @@ export const LoginPage = ({ redirectTo }: LoginPageProps) => {
         window.location.replace(resolveRedirectUrl(redirectTo));
       },
       onError: (error) => {
+        const rateLimit = getRateLimit(error);
+        if (rateLimit) cooldown.start(rateLimit.retryAfter);
         const message =
           error.response?.data?.message ||
           "로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요.";
@@ -105,9 +112,13 @@ export const LoginPage = ({ redirectTo }: LoginPageProps) => {
             <button
               className="h-11 w-full rounded-lg bg-slate-900 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
               type="submit"
-              disabled={loginMutation.isPending}
+              disabled={loginMutation.isPending || cooldown.remaining > 0}
             >
-              {loginMutation.isPending ? "로그인 중..." : "로그인"}
+              {loginMutation.isPending
+                ? "로그인 중..."
+                : cooldown.remaining > 0
+                  ? `${cooldown.remaining}초 후 다시 시도할 수 있어요`
+                  : "로그인"}
             </button>
           </form>
         </div>

@@ -15,7 +15,8 @@ export const Route = createFileRoute("/_public/login")({
     loginSearchSchema.parse(search),
   beforeLoad: async ({ context, search }) => {
     // 이미 로그인한 유저가 /login 으로 오면 redirectTo (없으면 홈) 로 돌려보낸다.
-    const me = await ensureMe(context.queryClient);
+    // refresh 가 429 로 막혀도(RateLimitedError) 로그인 화면은 그대로 보여준다.
+    const me = await ensureMe(context.queryClient).catch(() => null);
 
     if (me) {
       throw redirect({ href: resolveRedirectUrl(search.redirectTo) });

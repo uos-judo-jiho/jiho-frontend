@@ -5,6 +5,8 @@ import { toast } from "sonner";
 
 import { AUTH_PATHS } from "#shared/config/paths";
 import { extractMessage } from "#shared/lib/extract-message";
+import { getRateLimit } from "#shared/lib/rate-limit";
+import { useCooldown } from "#shared/lib/use-cooldown";
 import {
   EMPTY_ADDITIONAL,
   toAdditionalPayload,
@@ -41,9 +43,13 @@ export const SignupForm = ({
     },
   });
 
+  const cooldown = useCooldown();
+
   const signupMutation = useSignupMutation({
     mutation: {
       onError: (error: unknown) => {
+        const rateLimit = getRateLimit(error);
+        if (rateLimit) cooldown.start(rateLimit.retryAfter);
         toast.error(extractMessage(error, "회원가입에 실패했습니다."));
       },
     },
@@ -129,6 +135,7 @@ export const SignupForm = ({
         <SubmitButton
           pending={signupMutation.isPending}
           pendingLabel="가입 중..."
+          cooldown={cooldown.remaining}
         >
           회원가입
         </SubmitButton>
