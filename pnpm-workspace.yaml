@@ -79,8 +79,8 @@ catalog:
   "react-router-dom": "^7.18.4"
 
   # test
-  "vitest": "^5.0.2"
-  "@vitest/ui": "^5.0.5"
+  "vitest": "^5.1.2"
+  "@vitest/ui": "^5.1.2"
 
 # TODO: 안정화 이후 제거
 minimumReleaseAgeExclude:
