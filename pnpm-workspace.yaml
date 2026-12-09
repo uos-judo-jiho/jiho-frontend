@@ -76,7 +76,7 @@ catalog:
   "zod": "^4.6.6"
 
   # routing (shorts, packages/auth)
-  "react-router-dom": "^7.18.4"
+  "react-router-dom": "^7.18.7"
 
   # test
   "vitest": "^5.1.2"
