@@ -159,9 +159,15 @@ const UserDetailContent = ({ id }: { id: number }) => {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
             <span className="text-sm font-medium text-neutral-500">이메일</span>
-            <span className="col-span-2 text-sm font-semibold">
-              {user.email}
-            </span>
+            {user.email ? (
+              <span className="col-span-2 text-sm font-semibold">
+                {user.email}
+              </span>
+            ) : (
+              <span className="col-span-2 text-sm text-neutral-400">
+                등록된 이메일 없음 (이관 회원)
+              </span>
+            )}
           </div>
           <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
             <span className="text-sm font-medium text-neutral-500">권한</span>

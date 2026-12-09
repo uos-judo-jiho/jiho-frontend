@@ -8,6 +8,7 @@ import {
   StaffAndAbove,
   visibleChildren,
 } from "@/components/admin/Main/menu";
+import { getUserLabel } from "@/features/user/utils/get-user-label";
 import { getUserRole } from "@/features/user/utils/get-user-role";
 
 /** 팔레트가 찾는 회원 — 목록 API 응답에서 쓰는 필드만 */
@@ -93,13 +94,9 @@ export const buildAdminCommands = ({
   // 회원 상세는 회원 메뉴를 볼 수 있는 역할만
   const members: Command[] = canSee({ allowedRoles: StaffAndAbove }, role)
     ? users.map((user) => {
-        const name = user.additionalInfo?.name;
-        const generation = user.additionalInfo?.generation;
         return {
           id: RouterUrl.회원.상세({ id: user.id }),
-          label: name
-            ? `${name}${generation ? ` (${generation}기)` : ""}`
-            : (user.email ?? `회원 ${user.id}`),
+          label: getUserLabel(user),
           hint: getUserRole(user.role),
           keywords: [user.email ?? "", String(user.id)],
           group: "회원",
