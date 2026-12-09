@@ -80,7 +80,7 @@ catalog:
 
   # test
   "vitest": "^5.0.2"
-  "@vitest/ui": "^5.0.2"
+  "@vitest/ui": "^5.0.5"
 
 # TODO: 안정화 이후 제거
 minimumReleaseAgeExclude:
