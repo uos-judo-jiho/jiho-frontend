@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { AUTH_PATHS } from "#shared/config/paths";
@@ -67,7 +67,7 @@ export const SignupProfileForm = ({
         </SubmitButton>
         <button
           type="button"
-          onClick={() => navigate(AUTH_PATHS.login)}
+          onClick={() => navigate({ to: AUTH_PATHS.login })}
           className="h-11 w-full rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
         >
           나중에 입력하고 로그인하기

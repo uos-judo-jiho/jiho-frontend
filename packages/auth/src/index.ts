@@ -1,13 +1,14 @@
 /**
- * NOTE: apps/admin 은 이 패키지를 쓰지 않는다. login/register 트리를
- * apps/admin/src/features/auth 로 복제해 갖고 있다 — admin 이 TanStack
- * Router 로 옮겨가면서 react-router-dom 에 묶인 이 트리를 그대로 쓸 수
- * 없게 됐기 때문이다.
+ * 로그인 · 회원가입 화면을 앱들이 함께 쓰는 패키지.
  *
- * 그래서 현재 이 패키지의 소비자는 apps/shorts 하나뿐이다.
- * 여기 로그인/회원가입 화면을 고칠 때는 admin 쪽 복제본도 함께 봐야 한다.
- * shorts 도 TanStack Router 로 옮기면 복제본을 지우고 다시 합칠 것.
+ * 라우터는 `@tanstack/react-router`(peer)에만 기대므로, TanStack Router 를
+ * 쓰는 앱(SPA · Start 모두)이면 어디서든 마운트할 수 있다.
+ * 앱은 `AUTH_PATHS` 의 경로("/login" · "/register")에 라우트를 두고,
+ * 로그인 라우트는 `redirectTo` 를 search 에서 읽어 `<LoginPage redirectTo />` 로 넘긴다.
+ *
+ * 스타일은 Tailwind 클래스라 앱의 CSS 에서 이 패키지 소스를 `@source` 로 스캔해야 한다.
  */
 export { LoginPage } from "./features/login";
 export { Register } from "./features/register";
 export { AUTH_PATHS } from "./shared/config/paths";
+export { resolveRedirectUrl } from "./shared/lib/redirect-url";
