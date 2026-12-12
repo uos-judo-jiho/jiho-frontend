@@ -36,10 +36,9 @@ export const AdSlot = ({ placement, boardId, className }: AdSlotProps) => {
 
   return (
     <aside
-      // 스크린 리더에서도 광고 영역임이 먼저 읽히도록 이름을 붙인다
       aria-label="제휴 광고"
       className={cn(
-        "flex flex-col gap-3 rounded-sm border border-line-subtle bg-paper-sunken p-4",
+        "flex flex-col gap-3 rounded-sm bg-paper-sunken p-4",
         className,
       )}
     >

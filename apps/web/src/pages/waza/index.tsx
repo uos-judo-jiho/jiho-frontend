@@ -75,16 +75,16 @@ export const WazaPage = () => {
           기술에 대한 설명은 틀릴 수 있습니다. 제보는 이메일 (
           <a
             href="mailto:uosjudojiho@gmail.com"
-            className="hover:underline hover:text-primary"
+            className="bold hover:underline hover:text-primary"
           >
             uosjudojiho@gmail.com
           </a>
           ) 혹은 인스타그램 (
           <a
             href="https://www.instagram.com/uos_judo/"
-            className="hover:underline hover:text-primary"
+            className="bold hover:underline hover:text-primary"
           >
-            @uosjudojiho
+            @uos_judo
           </a>
           )으로 부탁드립니다.
         </footer>
