@@ -10,5 +10,3 @@ export const InstagramIcon: React.FC<BaseSvgProps> = ({
     </BaseSvgComponent>
   );
 };
-
-export default InstagramIcon;

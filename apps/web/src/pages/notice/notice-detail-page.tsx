@@ -29,7 +29,7 @@ export const NoticeDetailPage = () => {
   const notice = useBoardDetail(Number(id));
 
   return (
-    <PageShell width="prose">
+    <PageShell>
       <article className="flex flex-col gap-10">
         <header className="flex flex-col gap-4 border-b border-line-strong pb-8">
           <p className="jd-eyebrow">공지사항</p>

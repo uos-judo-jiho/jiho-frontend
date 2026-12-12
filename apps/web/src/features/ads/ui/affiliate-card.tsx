@@ -1,5 +1,5 @@
-import type { AdPlacement, AdProduct } from "../model/types";
 import { getAdImageShape } from "../model/slots";
+import type { AdPlacement, AdProduct } from "../model/types";
 import { useAdClickLog, useAdImpression } from "../model/use-ad-log";
 
 import { cn } from "@/shared/lib/utils";
@@ -50,7 +50,7 @@ export const AffiliateCard = ({
       rel="noopener noreferrer nofollow sponsored"
       onClick={logClick}
       className={cn(
-        "group flex items-center gap-4 rounded-sm border border-line bg-surface p-3",
+        "group flex items-center gap-4 rounded-sm bg-surface p-3",
         "transition-colors duration-200 ease-brand hover:border-line-strong",
         className,
       )}

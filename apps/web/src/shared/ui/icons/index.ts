@@ -1,5 +1,5 @@
-export type { BaseSvgProps } from "./base-svg";
 export { BaseSvgComponent } from "./base-svg";
+export type { BaseSvgProps } from "./base-svg";
 
 export { ArrowBackIosIcon } from "./arrow-back-icon";
 export { ArrowForwardIosIcon } from "./arrow-forward-icon";
