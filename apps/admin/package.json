@@ -41,7 +41,7 @@
     "clsx": "catalog:",
     "date-fns": "^4.4.0",
     "es-hangul": "catalog:",
-    "es-toolkit": "^1.52.0",
+    "es-toolkit": "^1.53.1",
     "lucide-react": "catalog:",
     "overlay-kit": "catalog:",
     "postcss": "catalog:",
