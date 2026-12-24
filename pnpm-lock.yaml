@@ -55,8 +55,8 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
     axios:
-      specifier: ^1.20.0
-      version: 1.20.0
+      specifier: ^1.22.0
+      version: 1.23.0
     class-variance-authority:
       specifier: ^0.7.1
       version: 0.7.1
@@ -205,7 +205,7 @@ importers:
         version: 6.1.1(vite@8.4.1(@types/node@26.6.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
       axios:
         specifier: 'catalog:'
-        version: 1.20.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -326,7 +326,7 @@ importers:
         version: 8.0.0
       axios:
         specifier: 'catalog:'
-        version: 1.20.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       react:
         specifier: 'catalog:'
         version: 19.3.0
@@ -405,7 +405,7 @@ importers:
         version: 10.3.1(react@19.3.0)
       axios:
         specifier: 'catalog:'
-        version: 1.20.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -493,7 +493,7 @@ importers:
         version: 6.1.1(vite@8.4.1(@types/node@26.6.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
       axios:
         specifier: 'catalog:'
-        version: 1.20.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -563,7 +563,7 @@ importers:
         version: 5.104.0(react@19.3.0)
       axios:
         specifier: 'catalog:'
-        version: 1.20.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       react:
         specifier: 'catalog:'
         version: 19.3.0
@@ -3714,8 +3714,8 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
-  axios@1.20.0:
-    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
+  axios@1.23.0:
+    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
 
   b4a@1.8.1:
     resolution: {integrity: sha512-aiqre1Nr0B/6DgE2N5vwTc+2/oQZ4Wh1t4NznYY4E00y8LCt6NqdRv81so00oo27D8MVKTpUa/MwUUtBLXCoDw==}
@@ -4233,6 +4233,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -5817,10 +5818,6 @@ packages:
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   punycode.js@2.3.1:
     resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
@@ -10111,12 +10108,11 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  axios@1.20.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0):
+  axios@1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@11.0.0))
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@11.0.0)
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -12609,8 +12605,6 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
-
-  proxy-from-env@2.1.0: {}
 
   punycode.js@2.3.1:
     optional: true
