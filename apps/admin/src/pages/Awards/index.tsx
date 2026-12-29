@@ -39,6 +39,7 @@ import {
   type SetStateAction,
 } from "react";
 import { toast } from "sonner";
+import { isSameOrder, toReorderItems } from "./reorder";
 
 const emptyForm = {
   title: "",
@@ -170,6 +171,25 @@ export const Awards = () => {
     },
   });
 
+  const reorderAwardsMutation = v2Admin.useReorderAwards({
+    mutation: {
+      onSuccess: () => {
+        invalidateAwards();
+        setIsReorderMode(false);
+        toast.success("수상이력 순서를 저장했습니다.");
+      },
+      onError: (error) => {
+        console.error("award reorder failed:", error);
+        // 저장에 실패하면 순서 변경 모드를 유지한다 — 끌어다 놓은 결과를
+        // 화면에서 지워 버리면 무엇을 다시 해야 하는지 알 수 없다.
+        toast.error("순서 저장에 실패했습니다.");
+      },
+    },
+    axios: {
+      withCredentials: true,
+    },
+  });
+
   const handleNumberChange = (
     setter: Dispatch<SetStateAction<AwardFormState>>,
     key: keyof AwardFormState,
@@ -261,6 +281,31 @@ export const Awards = () => {
     deleteAwardMutation.mutate({ awardId });
   };
 
+  const startReorder = () => {
+    setOrderedAwards(awards);
+    setIsReorderMode(true);
+  };
+
+  const cancelReorder = () => {
+    setOrderedAwards([]);
+    setIsReorderMode(false);
+  };
+
+  /**
+   * 순서 변경을 서버에 저장한다 (`seq` 계산은 `./reorder`).
+   * 끌어다 놓은 것이 없으면 요청하지 않고 모드만 닫는다.
+   */
+  const saveReorder = () => {
+    if (isSameOrder(orderedAwards, awards)) {
+      cancelReorder();
+      return;
+    }
+
+    reorderAwardsMutation.mutate({
+      data: { items: toReorderItems(orderedAwards) },
+    });
+  };
+
   useEffect(() => {
     if (!isReorderMode) {
       return;
@@ -307,8 +352,7 @@ export const Awards = () => {
                     setCreateValues(emptyForm);
                     setIsCreateOpen(false);
                     cancelEdit();
-                    setOrderedAwards(awards);
-                    setIsReorderMode(true);
+                    startReorder();
                   }}
                 >
                   순서 변경
@@ -322,12 +366,22 @@ export const Awards = () => {
               </>
             )}
             {isReorderMode && (
-              <NewArticleButton
-                className="rounded-full px-5 shadow-sm"
-                onClick={() => setIsReorderMode(false)}
-              >
-                완료
-              </NewArticleButton>
+              <>
+                <NewArticleButton
+                  className="rounded-full border border-slate-300 bg-white px-5 text-slate-700 shadow-sm hover:opacity-60 disabled:cursor-not-allowed disabled:opacity-40"
+                  onClick={cancelReorder}
+                  disabled={reorderAwardsMutation.isPending}
+                >
+                  취소
+                </NewArticleButton>
+                <NewArticleButton
+                  className="rounded-full px-5 shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
+                  onClick={saveReorder}
+                  disabled={reorderAwardsMutation.isPending}
+                >
+                  {reorderAwardsMutation.isPending ? "저장 중…" : "저장"}
+                </NewArticleButton>
+              </>
             )}
           </Row>
         </Row>
