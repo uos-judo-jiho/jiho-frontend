@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EditUserInfoForm } from "@/features/user/ui/edit-user-info-form";
+import { ResetUserPasswordForm } from "@/features/user/ui/reset-user-password-form";
 import { getUserRole } from "@/features/user/utils/get-user-role";
 import { v2Admin } from "@packages/api";
 import { v2AdminModel } from "@packages/api/model";
@@ -99,6 +100,7 @@ const UserDetailContent = ({ id }: { id: number }) => {
   const queryClient = useQueryClient();
   const [isEditingRole, setIsEditingRole] = useState(false);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
 
   const { data: me } = v2Admin.useGetMyProfileSuspense({
     axios: { withCredentials: true },
@@ -133,6 +135,9 @@ const UserDetailContent = ({ id }: { id: number }) => {
   const isStaffOrAbove = ["root", "president", "manager", "staff"].includes(
     me.role,
   );
+  // 서버가 비밀번호 초기화·회원 삭제를 운영진 이상에게만 허용한다
+  // (api `ROLES.MANAGER_AND_ABOVE`).
+  const isManagerOrAbove = ["root", "president", "manager"].includes(me.role);
   const myPriority = ROLE_PRIORITY[me.role] ?? 99;
   const userPriority = ROLE_PRIORITY[user.role] ?? 99;
 
@@ -140,6 +145,7 @@ const UserDetailContent = ({ id }: { id: number }) => {
   // 등급 변경도 정보 수정도 서버가 같은 등급 규칙으로 막는다
   // (api `adminUsersService.roleHierarchy`).
   const canManageUser = isStaffOrAbove && myPriority < userPriority;
+  const canResetPassword = isManagerOrAbove && myPriority < userPriority;
 
   const handleRoleChange = (
     newRole: v2AdminModel.ListAdminUsers200UsersItemRole,
@@ -234,6 +240,30 @@ const UserDetailContent = ({ id }: { id: number }) => {
               </div>
             </div>
           </div>
+          {canResetPassword && (
+            <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+              <span className="text-sm font-medium text-neutral-500">
+                비밀번호
+              </span>
+              <div className="col-span-2">
+                {isResettingPassword ? (
+                  <ResetUserPasswordForm
+                    userId={id}
+                    onClose={() => setIsResettingPassword(false)}
+                  />
+                ) : (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-7 text-xs"
+                    onClick={() => setIsResettingPassword(true)}
+                  >
+                    초기화
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
           <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
             <span className="text-sm font-medium text-neutral-500">가입일</span>
             <span className="col-span-2 text-sm">
