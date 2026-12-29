@@ -7,11 +7,12 @@ import {
   Newspaper,
   Trophy,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
 import { RouterUrl } from "@/app/routers/router-url";
-import { RootOnly } from "@/shared/auth/roles";
+import { ManagerAndAbove, RootOnly } from "@/shared/auth/roles";
 
 /**
  * 관리자 메뉴와 역할별 노출 규칙. 사이드바(LNB)와 커맨드 팔레트가 같이 쓴다 —
@@ -108,6 +109,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
     label: "수상내역",
     path: RouterUrl.수상내역,
     allowedRoles: StaffAndAbove,
+  },
+  {
+    icon: Wallet,
+    label: "회계",
+    path: RouterUrl.회계,
+    allowedRoles: ManagerAndAbove,
   },
   {
     icon: Film,
