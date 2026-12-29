@@ -1,4 +1,5 @@
 import { Badge } from "@/components/common/badge";
+import { openConfirmDialog } from "@/components/common/Modals";
 import SkeletonItem from "@/components/common/Skeletons/SkeletonItem";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -45,24 +46,6 @@ const ROLE_PRIORITY: Record<
 export const UserDetailPage = () => {
   const { id } = useParams({ strict: false });
 
-  const navigation = useNavigate();
-  const queryClient = useQueryClient();
-
-  const deleteMemberMutation = v2Admin.useDeleteAdminUser({
-    axios: { withCredentials: true },
-    mutation: {
-      onSuccess: async () => {
-        await queryClient.invalidateQueries({
-          queryKey: v2Admin.getListAdminUsersQueryKey(),
-        });
-        toast.success("회원을 성공적으로 삭제했습니다.");
-      },
-      onError: () => {
-        toast.error("회원 삭제에 실패했습니다.");
-      },
-    },
-  });
-
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -73,30 +56,12 @@ export const UserDetailPage = () => {
       <Suspense fallback={<UserDetailSkeleton />}>
         <UserDetailContent id={Number(id)} />
       </Suspense>
-      <div>
-        <Button
-          variant="destructive"
-          onClick={() => {
-            if (window.confirm("정말로 이 회원을 삭제하시겠습니까?")) {
-              deleteMemberMutation.mutate(
-                { adminId: Number(id) },
-                {
-                  onSuccess: () => {
-                    navigation({ to: "/users", replace: true });
-                  },
-                },
-              );
-            }
-          }}
-        >
-          회원 삭제
-        </Button>
-      </div>
     </div>
   );
 };
 
 const UserDetailContent = ({ id }: { id: number }) => {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [isEditingRole, setIsEditingRole] = useState(false);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
@@ -110,6 +75,22 @@ const UserDetailContent = ({ id }: { id: number }) => {
   const { data: user } = v2Admin.useGetAdminUser(id, {
     axios: { withCredentials: true },
     query: { select: (data) => data.data.user },
+  });
+
+  const deleteMemberMutation = v2Admin.useDeleteAdminUser({
+    axios: { withCredentials: true },
+    mutation: {
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: v2Admin.getListAdminUsersQueryKey(),
+        });
+        toast.success("회원을 성공적으로 삭제했습니다.");
+        navigate({ to: "/users", replace: true });
+      },
+      onError: () => {
+        toast.error("회원 삭제에 실패했습니다.");
+      },
+    },
   });
 
   const updateRoleMutation = v2Admin.useChangeAdminUserRole({
@@ -146,6 +127,21 @@ const UserDetailContent = ({ id }: { id: number }) => {
   // (api `adminUsersService.roleHierarchy`).
   const canManageUser = isStaffOrAbove && myPriority < userPriority;
   const canResetPassword = isManagerOrAbove && myPriority < userPriority;
+  const canDeleteUser = isManagerOrAbove && myPriority < userPriority;
+
+  const handleDelete = async () => {
+    const confirmed = await openConfirmDialog({
+      title: "회원 삭제",
+      description:
+        "이메일·비밀번호·연락처·학번·학과가 즉시 파기됩니다. 작성자 표기를 위해 이름과 기수, 직책 이력은 남습니다. 되돌릴 수 없습니다.",
+      confirmText: "삭제",
+      destructive: true,
+    });
+
+    if (!confirmed) return;
+
+    deleteMemberMutation.mutate({ adminId: id });
+  };
 
   const handleRoleChange = (
     newRole: v2AdminModel.ListAdminUsers200UsersItemRole,
@@ -356,6 +352,18 @@ const UserDetailContent = ({ id }: { id: number }) => {
           </CardContent>
         )}
       </Card>
+
+      {canDeleteUser && (
+        <div>
+          <Button
+            variant="destructive"
+            onClick={handleDelete}
+            disabled={deleteMemberMutation.isPending}
+          >
+            {deleteMemberMutation.isPending ? "삭제 중..." : "회원 삭제"}
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
