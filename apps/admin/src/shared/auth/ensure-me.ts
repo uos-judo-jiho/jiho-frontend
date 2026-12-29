@@ -37,26 +37,9 @@ const wait = (seconds: number) =>
 const isUnauthorized = (error: unknown) =>
   isAxiosError(error) && error.response?.status === 401;
 
-/**
- * orval 설정이 `shouldExportHttpClient: false` 라 refresh 요청 함수가 직접
- * 노출되지 않는다. mutation options 안에 들어 있는 mutationFn 을 꺼내 쓴다.
- */
-const refreshToken = async (queryClient: QueryClient) => {
-  const { mutationFn, mutationKey } =
-    v2Admin.getAdminRefreshTokenMutationOptions({
-      axios: { withCredentials: true },
-    });
-
-  if (!mutationFn) {
-    throw new Error("refresh mutationFn 을 찾을 수 없습니다.");
-  }
-
-  // 훅 밖에서 직접 호출하므로 mutation 컨텍스트를 직접 만들어 넘긴다.
-  await mutationFn(undefined, {
-    client: queryClient,
-    meta: undefined,
-    mutationKey,
-  });
+/** 훅 밖(라우트 beforeLoad)에서 쓰므로 요청 함수를 직접 부른다. */
+const refreshToken = async () => {
+  await v2Admin.adminRefreshToken({ withCredentials: true });
 };
 
 /**
@@ -81,7 +64,7 @@ export const ensureMe = async (
   }
 
   try {
-    await refreshToken(queryClient);
+    await refreshToken();
   } catch (error) {
     // 429 는 세션이 살아 있는데 잠깐 막힌 것이다 — 로그아웃으로 처리하지 않는다.
     // (여러 탭에서 토큰이 동시에 만료되면 refresh 60회/분 한도에 걸릴 수 있다)
@@ -92,7 +75,7 @@ export const ensureMe = async (
     }
     await wait(rateLimit.retryAfter);
     try {
-      await refreshToken(queryClient);
+      await refreshToken();
     } catch (retryError) {
       const again = getRateLimit(retryError);
       if (again) throw new RateLimitedError(again.retryAfter);
