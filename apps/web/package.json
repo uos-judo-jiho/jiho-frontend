@@ -24,6 +24,7 @@
     "start": "node .output/server/index.mjs",
     "start:prod": "node .output/server/index.mjs",
     "start:docker": "sh script/docker-run-local.sh",
+    "test": "vitest",
     "type-check": "tsc -p tsconfig.app.json --noEmit",
     "dev": "vite dev",
     "dev:server": "vite dev"
@@ -58,11 +59,15 @@
   "devDependencies": {
     "@tailwindcss/postcss": "catalog:",
     "@tanstack/nitro-v2-vite-plugin": "^1.155.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "autoprefixer": "^10.6.1",
-    "vite": "catalog:"
+    "happy-dom": "^21.0.4",
+    "vite": "catalog:",
+    "vitest": "catalog:"
   },
   "browserslist": {
     "production": [
