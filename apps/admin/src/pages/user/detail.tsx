@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EditUserInfoForm } from "@/features/user/ui/edit-user-info-form";
 import { ResetUserPasswordForm } from "@/features/user/ui/reset-user-password-form";
+import { UserPositionsCard } from "@/features/user/ui/user-positions-card";
 import { getUserRole } from "@/features/user/utils/get-user-role";
 import { v2Admin } from "@packages/api";
 import { v2AdminModel } from "@packages/api/model";
@@ -352,6 +353,12 @@ const UserDetailContent = ({ id }: { id: number }) => {
           </CardContent>
         )}
       </Card>
+
+      <UserPositionsCard
+        userId={id}
+        positions={user.positions ?? []}
+        canManage={canManageUser}
+      />
 
       {canDeleteUser && (
         <div>
