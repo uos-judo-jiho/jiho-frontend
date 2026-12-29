@@ -3,6 +3,7 @@ import SkeletonItem from "@/components/common/Skeletons/SkeletonItem";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EditUserInfoForm } from "@/features/user/ui/edit-user-info-form";
 import { getUserRole } from "@/features/user/utils/get-user-role";
 import { v2Admin } from "@packages/api";
 import { v2AdminModel } from "@packages/api/model";
@@ -97,6 +98,7 @@ export const UserDetailPage = () => {
 const UserDetailContent = ({ id }: { id: number }) => {
   const queryClient = useQueryClient();
   const [isEditingRole, setIsEditingRole] = useState(false);
+  const [isEditingInfo, setIsEditingInfo] = useState(false);
 
   const { data: me } = v2Admin.useGetMyProfileSuspense({
     axios: { withCredentials: true },
@@ -135,7 +137,9 @@ const UserDetailContent = ({ id }: { id: number }) => {
   const userPriority = ROLE_PRIORITY[user.role] ?? 99;
 
   // 자기를 포함하여 자기보다 높은 권한의 유저는 수정 불가 (동일 권한도 수정 불가하게 설정)
-  const canManageRole = isStaffOrAbove && myPriority < userPriority;
+  // 등급 변경도 정보 수정도 서버가 같은 등급 규칙으로 막는다
+  // (api `adminUsersService.roleHierarchy`).
+  const canManageUser = isStaffOrAbove && myPriority < userPriority;
 
   const handleRoleChange = (
     newRole: v2AdminModel.ListAdminUsers200UsersItemRole,
@@ -215,7 +219,7 @@ const UserDetailContent = ({ id }: { id: number }) => {
                     >
                       {getUserRole(user.role)}
                     </Badge>
-                    {canManageRole && (
+                    {canManageUser && (
                       <Button
                         variant="outline"
                         size="sm"
@@ -246,59 +250,81 @@ const UserDetailContent = ({ id }: { id: number }) => {
           </div>
         </CardContent>
 
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">추가 정보</CardTitle>
+          {canManageUser && !isEditingInfo && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-7 text-xs"
+              onClick={() => setIsEditingInfo(true)}
+            >
+              수정
+            </Button>
+          )}
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
-            <span className="text-sm font-medium text-neutral-500">이름</span>
-            <span className="col-span-2 text-sm font-semibold">
-              {user.additionalInfo?.name ?? "-"}
-            </span>
-          </div>
-          <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
-            <span className="text-sm font-medium text-neutral-500">기수</span>
-            <span className="col-span-2 text-sm">
-              {user.additionalInfo?.generation
-                ? `${user.additionalInfo?.generation}기`
-                : "-"}
-            </span>
-          </div>
-          <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
-            <span className="text-sm font-medium text-neutral-500">학번</span>
-            <span className="col-span-2 text-sm">
-              {user.additionalInfo?.studentId ?? "-"}
-            </span>
-          </div>
-          <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
-            <span className="text-sm font-medium text-neutral-500">학과</span>
-            <span className="col-span-2 text-sm">
-              {user.additionalInfo?.major ?? "-"}
-            </span>
-          </div>
-          <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
-            <span className="text-sm font-medium text-neutral-500">연락처</span>
-            <span className="col-span-2 text-sm">
-              {user.additionalInfo?.phoneNumber
-                ? user.additionalInfo.phoneNumber.replace(
-                    /(\d{3})(\d{4})(\d{4})/,
-                    "$1-$2-$3",
-                  )
-                : "-"}
-            </span>
-          </div>
-          <div className="grid grid-cols-3">
-            <span className="text-sm font-medium text-neutral-500">
-              졸업 여부
-            </span>
-            <span className="col-span-2 text-sm">
-              {match(isGraduated)
-                .with(true, () => <Badge>졸업생</Badge>)
-                .with(false, () => <Badge theme="green">재학생</Badge>)
-                .otherwise(() => "-")}
-            </span>
-          </div>
-        </CardContent>
+        {isEditingInfo ? (
+          <CardContent>
+            <EditUserInfoForm
+              userId={id}
+              additionalInfo={user.additionalInfo}
+              onClose={() => setIsEditingInfo(false)}
+            />
+          </CardContent>
+        ) : (
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+              <span className="text-sm font-medium text-neutral-500">이름</span>
+              <span className="col-span-2 text-sm font-semibold">
+                {user.additionalInfo?.name ?? "-"}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+              <span className="text-sm font-medium text-neutral-500">기수</span>
+              <span className="col-span-2 text-sm">
+                {user.additionalInfo?.generation
+                  ? `${user.additionalInfo?.generation}기`
+                  : "-"}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+              <span className="text-sm font-medium text-neutral-500">학번</span>
+              <span className="col-span-2 text-sm">
+                {user.additionalInfo?.studentId ?? "-"}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+              <span className="text-sm font-medium text-neutral-500">학과</span>
+              <span className="col-span-2 text-sm">
+                {user.additionalInfo?.major ?? "-"}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+              <span className="text-sm font-medium text-neutral-500">
+                연락처
+              </span>
+              <span className="col-span-2 text-sm">
+                {user.additionalInfo?.phoneNumber
+                  ? user.additionalInfo.phoneNumber.replace(
+                      /(\d{3})(\d{4})(\d{4})/,
+                      "$1-$2-$3",
+                    )
+                  : "-"}
+              </span>
+            </div>
+            <div className="grid grid-cols-3">
+              <span className="text-sm font-medium text-neutral-500">
+                졸업 여부
+              </span>
+              <span className="col-span-2 text-sm">
+                {match(isGraduated)
+                  .with(true, () => <Badge>졸업생</Badge>)
+                  .with(false, () => <Badge theme="green">재학생</Badge>)
+                  .otherwise(() => "-")}
+              </span>
+            </div>
+          </CardContent>
+        )}
       </Card>
     </div>
   );
