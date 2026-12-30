@@ -8,12 +8,15 @@ type SheetWrapperProps = {
   children: React.ReactNode;
   className?: string;
   paddingTop?: number;
+  /** 좁은 화면에서는 경로와 푸터를 숨기고 위 여백을 줄인다 */
+  mobileFullPage?: boolean;
 };
 
 function SheetWrapper({
   children,
   paddingTop = 40,
   className,
+  mobileFullPage = false,
 }: SheetWrapperProps) {
   const location = useLocation();
   const rawSegments = location.pathname
@@ -45,12 +48,18 @@ function SheetWrapper({
         "relative mx-auto",
         "w-full px-4 md:px-6 max-w-8xl",
         "flex flex-col min-h-screen",
+        mobileFullPage && "max-md:pt-4!",
         className,
       )}
       style={{ paddingTop: `${paddingTop}px` }}
     >
       <div className="flex-1">
-        <nav className="pb-4 text-md text-neutral-500">
+        <nav
+          className={cn(
+            "pb-4 text-md text-neutral-500",
+            mobileFullPage && "max-md:hidden",
+          )}
+        >
           <ol className="flex flex-wrap items-center gap-2">
             {crumbs.map((segment, index) => {
               const path =
@@ -80,7 +89,9 @@ function SheetWrapper({
         </nav>
         {children}
       </div>
-      <Footer />
+      <div className={cn(mobileFullPage && "max-md:hidden")}>
+        <Footer />
+      </div>
     </div>
   );
 }
