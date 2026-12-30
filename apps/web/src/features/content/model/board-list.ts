@@ -21,6 +21,8 @@ export type BoardListParams = {
   type: v2ApiModel.ListBoardsType;
   /** 지호지처럼 연도로 나눠 보는 목록에서만 쓴다 */
   year?: number;
+  /** 제목·본문 검색어. 있으면 관련도순으로 온다 */
+  q?: string;
   limit?: number;
 };
 
