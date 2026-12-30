@@ -118,7 +118,9 @@ jobs:
             fi
 
             # 새 컨테이너가 이 커밋으로 페이지를 그리는지 최대 60초 확인한다.
+            # --restart: 프로세스가 죽거나 서버가 재부팅되면 다시 뜬다.
             if docker run -d --name uos-judo-web \
+                 --restart unless-stopped \
                  -p 3000:3000 \
                  --env-file /opt/uos-jiho-judo/web/.env \
                  "$IMAGE" \
