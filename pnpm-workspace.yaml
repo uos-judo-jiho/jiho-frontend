@@ -83,3 +83,16 @@ catalog:
 overrides:
   # @scalar/json-magic(orval) 이 undici 7.29.0 을 고정한다. (GHSA: TLS 검증 우회 · DoS 등)
   "undici@<7.30.1": "^7.30.1"
+  # workbox-build 최신(7.4.1)도 glob 11 을 쓴다. globSync 만 쓰며 14 에도 그대로 있다.
+  "workbox-build>glob": "^14.0.7"
+  # readdir-glob 3(nitropack → archiver) · typedoc(orval) 이 minimatch 10 을 쓴다.
+  "minimatch@>=7 <11.0.8": "^11.0.8"
+  # node-pre-gyp 최신(2.0.3)도 tar 7 을 쓴다. 빌드에서 tar 코드는 실행되지 않는다 (#206).
+  "@mapbox/node-pre-gyp>tar": "^8.1.3"
+  # hast-util-from-html · hast-util-raw(@uiw 마크다운 편집기) 가 parse5 7 을 쓴다.
+  "parse5@>=7 <8.1.1": "^8.1.1"
+  # @babel/core(workbox-build) 가 semver 6 을 쓴다.
+  "semver@>=6 <6.3.2": "^6.3.2"
+  "semver@>=7 <7.8.6": "^7.8.6"
+  # @tanstack/nitro-v2-vite-plugin 이 ^2.13.4 를 허용한다. 2.14 부터 glob 10 · 13 을 쓰지 않는다.
+  "nitropack@<2.14.0": "^2.14.0"
