@@ -54,6 +54,8 @@ RUN addgroup -g 1001 -S nodejs && \
 
 # Copy the self-contained Nitro server build
 COPY --from=builder /repo/apps/web/.output ./apps/web/.output
+# 배포와 CI 가 이 이미지를 확인할 때 쓴다
+COPY apps/web/script/smoke.mjs ./apps/web/script/smoke.mjs
 
 # Change ownership to non-root user
 RUN chown -R nodejs:nodejs /repo
@@ -63,6 +65,10 @@ USER nodejs
 ENV NODE_ENV=production
 ENV PORT=$PORT
 ENV INTERNAL_API_TOKEN=$INTERNAL_API_TOKEN
+
+# /healthz 가 알려 주는 커밋. 커밋마다 바뀌므로 캐시를 깨지 않게 끝에 둔다
+ARG GIT_SHA
+ENV GIT_SHA=$GIT_SHA
 
 # Expose port
 EXPOSE 3000

@@ -15,6 +15,11 @@ permissions:
   contents: read
   packages: write
 
+# 두 배포가 같은 컨테이너를 동시에 바꾸지 않게 한다
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
 jobs:
   wait-for-admin:
     runs-on: ubuntu-latest
@@ -73,6 +78,7 @@ jobs:
             VITE_VOYAGE_BASE_URL=https://api.zerovoyage.com
             VITE_VOYAGE_API_KEY=${{ secrets.VOYAGE_API_KEY }}
             VITE_VOYAGE_APP=uos-jiho-judo-client
+            GIT_SHA=${{ github.sha }}
           tags: |
             ghcr.io/${{ github.repository }}:latest
             ghcr.io/${{ github.repository }}:${{ github.sha }}
@@ -85,15 +91,53 @@ jobs:
           key: ${{ secrets.LIGHTSAIL_SSH_KEY }}
           port: 22
           script: |
+            set -e
             if [ ! -f /opt/uos-jiho-judo/web/.env ]; then
               echo "Missing /opt/uos-jiho-judo/web/.env on server" >&2
               exit 1
             fi
             docker login ghcr.io -u ${{ secrets.GHCR_USERNAME }} -p ${{ secrets.GHCR_TOKEN }}
-            docker pull ghcr.io/${{ github.repository }}:latest
-            docker stop uos-judo-web || true
-            docker rm uos-judo-web || true
-            docker run -d --name uos-judo-web \
-              -p 3000:3000 \
-              --env-file /opt/uos-jiho-judo/web/.env \
-              ghcr.io/${{ github.repository }}:latest
+
+            # :latest 가 아니라 이 커밋의 이미지를 받는다. 받지 못하면(디스크 부족 등)
+            # set -e 로 여기서 멈추고, 떠 있는 컨테이너는 그대로 둔다.
+            IMAGE=ghcr.io/${{ github.repository }}:${{ github.sha }}
+            docker pull "$IMAGE"
+
+            # 지금 컨테이너는 지우지 않고 이름만 바꿔 멈춰 둔다. 되돌릴 때 그대로 다시 켠다.
+            # -prev 가 이미 있으면 지난 배포가 확인을 마치기 전에 끊긴 것이다. 그때는
+            # 확인된 적 없는 uos-judo-web 을 버리고 -prev 를 되돌릴 대상으로 남긴다.
+            PREV_IMAGE=
+            if docker container inspect uos-judo-web-prev >/dev/null 2>&1; then
+              docker rm -f uos-judo-web >/dev/null 2>&1 || true
+            elif docker container inspect uos-judo-web >/dev/null 2>&1; then
+              docker rename uos-judo-web uos-judo-web-prev
+            fi
+            if docker container inspect uos-judo-web-prev >/dev/null 2>&1; then
+              PREV_IMAGE=$(docker inspect --format '{{.Image}}' uos-judo-web-prev)
+              docker stop uos-judo-web-prev
+            fi
+
+            # 새 컨테이너가 이 커밋으로 페이지를 그리는지 최대 60초 확인한다.
+            if docker run -d --name uos-judo-web \
+                 -p 3000:3000 \
+                 --env-file /opt/uos-jiho-judo/web/.env \
+                 "$IMAGE" \
+               && docker exec uos-judo-web node apps/web/script/smoke.mjs ${{ github.sha }}; then
+              docker rm uos-judo-web-prev >/dev/null 2>&1 || true
+              if [ -n "$PREV_IMAGE" ]; then
+                docker image rm "$PREV_IMAGE" >/dev/null 2>&1 || true
+              fi
+              exit 0
+            fi
+
+            echo "New container is not healthy. Last logs:" >&2
+            docker logs --tail 100 uos-judo-web >&2 || true
+            docker rm -f uos-judo-web || true
+            if [ -n "$PREV_IMAGE" ]; then
+              echo "Rolling back to $PREV_IMAGE" >&2
+              docker rename uos-judo-web-prev uos-judo-web
+              docker start uos-judo-web
+            else
+              echo "No previous container to roll back to." >&2
+            fi
+            exit 1
