@@ -6,8 +6,12 @@
  */
 
 export type ContentImage = {
+  /** 상세·크게 보기용 */
   originSrc: string;
+  /** 목록 카드용 */
   smallSrc: string | null;
+  /** 사진이 도착하기 전에 까는 아주 작은 이미지 (data URL) */
+  blurDataUrl: string | null;
 };
 
 export type ContentItem = {

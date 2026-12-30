@@ -3,7 +3,7 @@ import type { v2ApiModel } from "@packages/api/model";
 import { PhotoViewer, type PhotoViewerItem } from "@packages/jds/interactions";
 import { useState } from "react";
 
-import { Image } from "@/shared/ui/image";
+import { Image, placeholderStyle } from "@/shared/ui/image";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SectionHeading } from "@/shared/ui/section-heading";
 import { PageShell } from "@/widgets/page-shell";
@@ -110,8 +110,8 @@ const AlbumYear = ({ year }: AlbumYearProps) => {
       thumbnail: (
         <>
           <Image
-            src={image.originSrc}
-            lowResSrc={image.smallSrc}
+            src={image.smallSrc ?? image.originSrc}
+            blurDataUrl={image.blurDataUrl}
             alt={alt}
             aspect="square"
             imageClassName="transition-transform duration-500 ease-brand group-hover:scale-[1.05]"
@@ -119,7 +119,14 @@ const AlbumYear = ({ year }: AlbumYearProps) => {
           <span className="sr-only">크게 보기</span>
         </>
       ),
-      content: <img src={image.originSrc} alt={alt} />,
+      content: (
+        <img
+          src={image.originSrc}
+          alt={alt}
+          // 칸에서 이미 본 사진을 깔아 두어, 커지는 동안 빈 화면이 보이지 않는다
+          style={placeholderStyle([image.smallSrc, image.blurDataUrl])}
+        />
+      ),
     };
   });
 
