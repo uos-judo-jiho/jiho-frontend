@@ -98,11 +98,11 @@ export const ReceiptField = ({
           </Button>
         )}
       </div>
-      <p role="status" className="text-xs text-neutral-500">
-        {upload.isPending
-          ? "영수증을 올리는 중… 나머지를 먼저 적어도 됩니다."
-          : "주소를 아는 사람은 누구나 볼 수 있습니다. 카드·계좌 번호는 가려 주세요."}
-      </p>
+      {upload.isPending && (
+        <p role="status" className="text-xs text-neutral-500">
+          영수증을 올리는 중… 나머지를 먼저 적어도 됩니다.
+        </p>
+      )}
     </div>
   );
 };

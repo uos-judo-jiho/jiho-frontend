@@ -1,15 +1,15 @@
 import { AxiosError, type AxiosResponse } from "axios";
 import { describe, expect, it } from "vitest";
 
-import { parseFilename, readBlobErrorMessage } from "./csv-download";
+import { parseFilename, readBlobErrorMessage } from "./file-download";
 
 describe("parseFilename", () => {
   it("파일 이름을 꺼내고, 헤더를 못 읽으면 null", () => {
     expect(
       parseFilename(
-        'attachment; filename="accounting_2026-03-01_2026-08-31.csv"',
+        'attachment; filename="accounting_2026-03-01_2026-08-31.xlsx"',
       ),
-    ).toBe("accounting_2026-03-01_2026-08-31.csv");
+    ).toBe("accounting_2026-03-01_2026-08-31.xlsx");
     expect(parseFilename("attachment")).toBeNull();
     expect(parseFilename(undefined)).toBeNull();
   });

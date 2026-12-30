@@ -106,15 +106,39 @@ export const parseAmountInput = (input: string) =>
 export const formatAmountInput = (amount: string) =>
   amount && Number(amount).toLocaleString("ko-KR");
 
-/** 저장 전에 걸러 낼 오류. 화면 위에서부터 첫 오류만. 없으면 null */
-export const validateRecordForm = (form: RecordForm): string | null => {
-  if (!form.amount) return "금액을 입력하세요.";
-  if (form.categoryId === null) return "분류를 고르세요.";
-  if (!form.transactionAt) return "거래일시를 고르세요.";
-  return null;
+/** 폼이 위에서부터 채우게 하는 필수 항목. 거래일시는 기본값이 있어 마지막에 본다 */
+export const REQUIRED_FIELDS = [
+  "amount",
+  "counterparty",
+  "categoryId",
+  "transactionAt",
+] as const;
+
+export type RequiredField = (typeof REQUIRED_FIELDS)[number];
+
+export const REQUIRED_FIELD_LABELS: Record<RequiredField, string> = {
+  amount: "금액",
+  counterparty: "내용",
+  categoryId: "분류",
+  transactionAt: "거래일시",
 };
 
-/** 저장할 본문. 먼저 `validateRecordForm` 을 통과해야 한다 */
+/**
+ * 아직 채우지 않은 첫 필수 항목. 다 채웠으면 null.
+ *
+ * `optional` 은 비어 있어도 넘어갈 항목이다. 이월처럼 내용 없이 저장된 기록을 고칠 때 쓴다.
+ */
+export const firstMissingField = (
+  form: RecordForm,
+  optional: RequiredField[] = [],
+): RequiredField | null =>
+  REQUIRED_FIELDS.find((field) => {
+    if (optional.includes(field)) return false;
+    const value = form[field];
+    return typeof value === "string" ? value.trim() === "" : value === null;
+  }) ?? null;
+
+/** 저장할 본문. 먼저 `firstMissingField` 가 null 이어야 한다 */
 export const toRecordBody = (
   form: RecordForm & { categoryId: number },
 ): v2AdminModel.CreateAccountingRecordBody => ({
