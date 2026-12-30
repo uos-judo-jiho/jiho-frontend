@@ -7,6 +7,7 @@ import {
   Newspaper,
   Trophy,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -107,6 +108,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
     icon: Trophy,
     label: "수상내역",
     path: RouterUrl.수상내역,
+    allowedRoles: StaffAndAbove,
+  },
+  {
+    icon: Wallet,
+    label: "회계",
+    path: RouterUrl.회계,
     allowedRoles: StaffAndAbove,
   },
   {
