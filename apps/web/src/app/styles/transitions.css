@@ -1,0 +1,50 @@
+/**
+ * 지호지 목록의 대표 사진이 상세의 첫 사진으로 이어지는 화면 전환.
+ * 언제, 어느 사진에 켜지는지는 app/view-transition.ts 가 정한다.
+ * 사진만 움직이고 나머지 화면은 평소처럼 바로 바뀐다.
+ */
+
+/* 움직이는 사진이 고정 헤더를 덮지 않도록 헤더를 그 위에 따로 그린다 */
+html:active-view-transition-type(article) [data-site-header] {
+  view-transition-name: site-header;
+}
+
+/* 새 화면의 사진이 다시 서서히 나타나면 전환 도중 어두워진다 */
+html:active-view-transition-type(article) [data-cover] img {
+  opacity: 1;
+  transition: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(article-cover) {
+  overflow: clip;
+  border-radius: var(--jd-radius-sm);
+  animation-duration: 320ms;
+  animation-timing-function: var(--jd-ease);
+}
+
+/* 두 사진의 비율이 달라도 같은 틀을 채워 겹쳐 보이는 정도를 줄인다 */
+::view-transition-old(article-cover),
+::view-transition-new(article-cover) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 200ms;
+}
+
+/* 이어질 사진이 한쪽 화면에만 있으면 움직이지 않는다 */
+::view-transition-old(article-cover):only-child {
+  display: none;
+}
+
+::view-transition-new(article-cover):only-child {
+  animation: none;
+}

@@ -43,6 +43,7 @@ export const SiteHeader = ({ variant = "solid" }: SiteHeaderProps) => {
   return (
     <>
       <header
+        data-site-header
         className={cn(
           "fixed inset-x-0 top-0 z-40 h-header transition-colors duration-300 ease-brand",
           transparent

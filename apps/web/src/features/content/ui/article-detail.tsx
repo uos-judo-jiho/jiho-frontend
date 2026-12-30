@@ -74,7 +74,7 @@ export const ArticleDetail = ({
     </header>
 
     {item.images.length > 0 && (
-      <MediaCarousel items={item.images} label={item.title} />
+      <MediaCarousel items={item.images} label={item.title} coverId={item.id} />
     )}
 
     <div>
