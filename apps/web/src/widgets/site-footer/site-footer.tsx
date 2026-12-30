@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { AuthLink } from "@/features/auth";
 import { useNewsYears } from "@/features/news";
+import { koreanYear } from "@/shared/lib/korean-year";
 import { SITE } from "@/shared/config/site";
 import { InstagramIcon } from "@/shared/ui/icons";
 import { Logo } from "@/shared/ui/logo";
@@ -106,7 +107,7 @@ export const SiteFooter = () => {
           </a>
           <AuthLink className="transition-colors hover:text-ink-muted" />
           <span className="ml-auto">
-            © {new Date().getFullYear()} {SITE.name}
+            © {koreanYear()} {SITE.name}
           </span>
         </div>
       </div>
