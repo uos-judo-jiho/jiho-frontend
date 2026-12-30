@@ -13,6 +13,8 @@ type MediaCarouselProps = {
   items: Media[];
   /** 각 슬라이드 대체 텍스트의 앞부분 (예: 기사 제목) */
   label: string;
+  /** 목록의 같은 글 사진에서 이어지는 화면 전환의 대상 (app/view-transition.ts) */
+  coverId?: string | number;
   className?: string;
 };
 
@@ -29,6 +31,7 @@ type MediaCarouselProps = {
 export const MediaCarousel = ({
   items,
   label,
+  coverId,
   className,
 }: MediaCarouselProps) => {
   const trackRef = useRef<HTMLUListElement>(null);
@@ -89,6 +92,7 @@ export const MediaCarousel = ({
       <ul
         ref={trackRef}
         id={groupId}
+        data-cover={coverId}
         className="scrollbar-none flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-md bg-inverse"
       >
         {items.map((item, i) => (

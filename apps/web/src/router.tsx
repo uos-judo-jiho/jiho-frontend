@@ -5,6 +5,7 @@ import axios from "axios";
 
 import { ErrorPage } from "@/pages/error-page";
 
+import { articleViewTransition } from "./app/view-transition";
 import { routeTree } from "./routeTree.gen";
 
 const API_HOSTS = ["http://localhost:4000", "https://api.uosjudo.com"];
@@ -69,6 +70,7 @@ export function getRouter() {
     defaultPreload: "intent",
     scrollRestoration: true,
     defaultStructuralSharing: true,
+    defaultViewTransition: articleViewTransition(),
     // 모든 페이지가 use*Suspense 로 데이터를 읽고, 헤더의 최신 지호지 쿼리는
     // PageShell 을 통해 전 페이지에 걸려 있다. 경계가 없으면 API 가 한 번
     // 실패하는 것만으로 SSR 이 500 을 내고 클라이언트는 백지가 된다.

@@ -44,7 +44,11 @@ export const ArticleCard = ({
       )}
     >
       {cover ? (
-        <div className="overflow-hidden rounded-sm bg-surface-subtle">
+        <div
+          // 상세의 첫 사진으로 이어지는 화면 전환의 대상 (app/view-transition.ts)
+          data-cover={item.id}
+          className="overflow-hidden rounded-sm bg-surface-subtle"
+        >
           <Image
             src={cover.originSrc}
             lowResSrc={cover.smallSrc}
