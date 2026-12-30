@@ -16,6 +16,16 @@ describe("presetPeriod", () => {
     });
   });
 
+  it("최근 N개월은 오늘까지 꼭 N개월이다", () => {
+    const today = new Date(2026, 11, 30);
+    expect(presetPeriod("last3Months", today).from).toBe("2026-10-01");
+    expect(presetPeriod("last6Months", today).from).toBe("2026-07-01");
+    // 짧은 달로 넘어가도 다음 달로 밀리지 않는다
+    expect(presetPeriod("last3Months", new Date(2027, 4, 31)).from).toBe(
+      "2027-03-01",
+    );
+  });
+
   it.each([
     [new Date(2026, 2, 1), "2026-03-01"],
     [new Date(2026, 7, 31), "2026-03-01"],

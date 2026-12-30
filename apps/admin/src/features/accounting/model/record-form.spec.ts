@@ -3,12 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   changeType,
   emptyRecordForm,
+  firstMissingField,
   formatAmountInput,
   formatTransactionAt,
   methodsFor,
   parseAmountInput,
   toRecordBody,
-  validateRecordForm,
 } from "./record-form";
 
 const CATEGORIES = [
@@ -21,6 +21,7 @@ const form = {
   ...emptyRecordForm(new Date(2026, 11, 30, 21, 5)),
   categoryId: 4,
   amount: "45000",
+  counterparty: "편의점",
 };
 
 describe("changeType", () => {
@@ -62,11 +63,18 @@ describe("금액 입력", () => {
 });
 
 describe("저장", () => {
-  it("금액·분류·거래일시가 있어야 한다", () => {
-    expect(validateRecordForm(form)).toBeNull();
-    expect(validateRecordForm({ ...form, amount: "" })).toMatch("금액");
-    expect(validateRecordForm({ ...form, categoryId: null })).toMatch("분류");
-    expect(validateRecordForm({ ...form, transactionAt: "" })).toMatch("일시");
+  it("채우지 않은 첫 필수 항목을 순서대로 알려준다", () => {
+    const empty = emptyRecordForm();
+    expect(firstMissingField(empty)).toBe("amount");
+    expect(firstMissingField({ ...empty, amount: "100" })).toBe("counterparty");
+    expect(firstMissingField({ ...form, counterparty: "  " })).toBe(
+      "counterparty",
+    );
+    expect(firstMissingField({ ...form, categoryId: null })).toBe("categoryId");
+    expect(firstMissingField({ ...form, transactionAt: "" })).toBe(
+      "transactionAt",
+    );
+    expect(firstMissingField(form)).toBeNull();
   });
 
   it("빈 글은 null 로, 시각은 고른 그대로 보낸다", () => {
@@ -76,7 +84,7 @@ describe("저장", () => {
       method: "CARD",
       amount: 45000,
       transactionDate: "2026-12-30T21:05",
-      counterparty: null,
+      counterparty: "편의점",
       description: null,
       imageUrl: null,
     });

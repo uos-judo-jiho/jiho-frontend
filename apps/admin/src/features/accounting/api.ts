@@ -6,7 +6,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
-import { parseFilename, saveBlob } from "./lib/csv-download";
+import { parseFilename, saveBlob } from "./lib/file-download";
 import type { Period } from "./model/period";
 
 export type AccountingSummary = v2AdminModel.AccountingSummary;
@@ -39,35 +39,23 @@ export const useAccountingSummary = (
     },
   });
 
-/** 내보낼 수 있는 형식. 엑셀은 은행 거래내역과 같은 모양이다 */
-export type ExportFormat = "xlsx" | "csv";
-
-const EXPORTERS = {
-  xlsx: v2Admin.exportAccountingXlsx,
-  csv: v2Admin.exportAccountingCsv,
-};
-
 /**
- * 기간 기록을 파일로 저장한다.
+ * 기간 기록을 은행 거래내역과 같은 모양의 엑셀로 저장한다.
  *
  * API 가 다른 origin 이라 `<a href>` 로는 쿠키가 안 갈 수 있어 axios 로 받는다.
- * Blob 으로 받아야 엑셀 파일이 깨지지 않고, CSV 의 UTF-8 BOM 도 그대로 남는다.
+ * Blob 으로 받아야 파일이 깨지지 않는다.
  */
 export const useExportAccounting = () =>
   useMutation({
-    mutationFn: async ({
-      from,
-      to,
-      format,
-    }: Period & { format: ExportFormat }) => {
-      const response = await EXPORTERS[format](
+    mutationFn: async ({ from, to }: Period) => {
+      const response = await v2Admin.exportAccountingXlsx(
         { from, to },
         { withCredentials: true, responseType: "blob" },
       );
       saveBlob(
         response.data as unknown as Blob,
         parseFilename(response.headers["content-disposition"]) ??
-          `accounting_${from}_${to}.${format}`,
+          `accounting_${from}_${to}.xlsx`,
       );
     },
   });

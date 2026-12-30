@@ -1,4 +1,10 @@
-import { format, startOfMonth, startOfYear } from "date-fns";
+import {
+  addDays,
+  format,
+  startOfMonth,
+  startOfYear,
+  subMonths,
+} from "date-fns";
 
 /**
  * 회계 결산 화면의 기간 계산.
@@ -8,10 +14,17 @@ import { format, startOfMonth, startOfYear } from "date-fns";
  */
 export type Period = { from: string; to: string };
 
-export type PeriodPreset = "thisMonth" | "thisSemester" | "thisYear";
+export type PeriodPreset =
+  | "thisMonth"
+  | "last3Months"
+  | "last6Months"
+  | "thisSemester"
+  | "thisYear";
 
 export const PERIOD_PRESET_LABELS: Record<PeriodPreset, string> = {
   thisMonth: "이번 달",
+  last3Months: "최근 3개월",
+  last6Months: "최근 6개월",
   thisSemester: "이번 학기",
   thisYear: "올해",
 };
@@ -26,8 +39,14 @@ const startOfSemester = (today: Date) => {
   return new Date(year, month < 8 ? 2 : 8, 1);
 };
 
+/** 오늘까지 꼭 N개월. 12월 30일의 최근 3개월은 10월 1일부터다 */
+const startOfLastMonths = (months: number) => (today: Date) =>
+  addDays(subMonths(today, months), 1);
+
 const PRESET_START: Record<PeriodPreset, (today: Date) => Date> = {
   thisMonth: startOfMonth,
+  last3Months: startOfLastMonths(3),
+  last6Months: startOfLastMonths(6),
   thisSemester: startOfSemester,
   thisYear: startOfYear,
 };
