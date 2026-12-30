@@ -12,10 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthIndexRouteImport } from './routes/_auth/index'
-import { Route as AuthAccountingRouteImport } from './routes/_auth/accounting'
 import { Route as AuthAwardsRouteImport } from './routes/_auth/awards'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicRegisterRouteImport } from './routes/_public/register'
+import { Route as AuthAccountingIndexRouteImport } from './routes/_auth/accounting/index'
+import { Route as AuthAccountingRecordIdRouteImport } from './routes/_auth/accounting/$recordId'
+import { Route as AuthAccountingImportRouteImport } from './routes/_auth/accounting/import'
+import { Route as AuthAccountingWriteRouteImport } from './routes/_auth/accounting/write'
 import { Route as AuthAdsIndexRouteImport } from './routes/_auth/ads/index'
 import { Route as AuthAdsAdProductIdRouteImport } from './routes/_auth/ads/$adProductId'
 import { Route as AuthAdsNewRouteImport } from './routes/_auth/ads/new'
@@ -56,11 +59,6 @@ const AuthIndexRoute = AuthIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthAccountingRoute = AuthAccountingRouteImport.update({
-  id: '/accounting',
-  path: '/accounting',
-  getParentRoute: () => AuthRoute,
-} as any)
 const AuthAwardsRoute = AuthAwardsRouteImport.update({
   id: '/awards',
   path: '/awards',
@@ -75,6 +73,26 @@ const PublicRegisterRoute = PublicRegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => PublicRoute,
+} as any)
+const AuthAccountingIndexRoute = AuthAccountingIndexRouteImport.update({
+  id: '/accounting/',
+  path: '/accounting/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAccountingRecordIdRoute = AuthAccountingRecordIdRouteImport.update({
+  id: '/accounting/$recordId',
+  path: '/accounting/$recordId',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAccountingImportRoute = AuthAccountingImportRouteImport.update({
+  id: '/accounting/import',
+  path: '/accounting/import',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAccountingWriteRoute = AuthAccountingWriteRouteImport.update({
+  id: '/accounting/write',
+  path: '/accounting/write',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthAdsIndexRoute = AuthAdsIndexRouteImport.update({
   id: '/ads/',
@@ -212,10 +230,12 @@ const AuthNewsYearGalleryWriteRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
-  '/accounting': typeof AuthAccountingRoute
   '/awards': typeof AuthAwardsRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/accounting/$recordId': typeof AuthAccountingRecordIdRoute
+  '/accounting/import': typeof AuthAccountingImportRoute
+  '/accounting/write': typeof AuthAccountingWriteRoute
   '/ads/$adProductId': typeof AuthAdsAdProductIdRoute
   '/ads/new': typeof AuthAdsNewRoute
   '/ads/stats': typeof AuthAdsStatsRoute
@@ -228,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/training/write': typeof AuthTrainingWriteRoute
   '/users/$id': typeof AuthUsersIdRoute
   '/videos/$id': typeof AuthVideosIdRoute
+  '/accounting/': typeof AuthAccountingIndexRoute
   '/ads/': typeof AuthAdsIndexRoute
   '/mypage/': typeof AuthMypageIndexRoute
   '/news/': typeof AuthNewsIndexRoute
@@ -245,10 +266,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute
-  '/accounting': typeof AuthAccountingRoute
   '/awards': typeof AuthAwardsRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/accounting/$recordId': typeof AuthAccountingRecordIdRoute
+  '/accounting/import': typeof AuthAccountingImportRoute
+  '/accounting/write': typeof AuthAccountingWriteRoute
   '/ads/$adProductId': typeof AuthAdsAdProductIdRoute
   '/ads/new': typeof AuthAdsNewRoute
   '/ads/stats': typeof AuthAdsStatsRoute
@@ -261,6 +284,7 @@ export interface FileRoutesByTo {
   '/training/write': typeof AuthTrainingWriteRoute
   '/users/$id': typeof AuthUsersIdRoute
   '/videos/$id': typeof AuthVideosIdRoute
+  '/accounting': typeof AuthAccountingIndexRoute
   '/ads': typeof AuthAdsIndexRoute
   '/mypage': typeof AuthMypageIndexRoute
   '/news': typeof AuthNewsIndexRoute
@@ -280,11 +304,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_auth': typeof AuthRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
-  '/_auth/accounting': typeof AuthAccountingRoute
   '/_auth/awards': typeof AuthAwardsRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
   '/_auth/': typeof AuthIndexRoute
+  '/_auth/accounting/$recordId': typeof AuthAccountingRecordIdRoute
+  '/_auth/accounting/import': typeof AuthAccountingImportRoute
+  '/_auth/accounting/write': typeof AuthAccountingWriteRoute
   '/_auth/ads/$adProductId': typeof AuthAdsAdProductIdRoute
   '/_auth/ads/new': typeof AuthAdsNewRoute
   '/_auth/ads/stats': typeof AuthAdsStatsRoute
@@ -297,6 +323,7 @@ export interface FileRoutesById {
   '/_auth/training/write': typeof AuthTrainingWriteRoute
   '/_auth/users/$id': typeof AuthUsersIdRoute
   '/_auth/videos/$id': typeof AuthVideosIdRoute
+  '/_auth/accounting/': typeof AuthAccountingIndexRoute
   '/_auth/ads/': typeof AuthAdsIndexRoute
   '/_auth/mypage/': typeof AuthMypageIndexRoute
   '/_auth/news/': typeof AuthNewsIndexRoute
@@ -316,10 +343,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/accounting'
     | '/awards'
     | '/login'
     | '/register'
+    | '/accounting/$recordId'
+    | '/accounting/import'
+    | '/accounting/write'
     | '/ads/$adProductId'
     | '/ads/new'
     | '/ads/stats'
@@ -332,6 +361,7 @@ export interface FileRouteTypes {
     | '/training/write'
     | '/users/$id'
     | '/videos/$id'
+    | '/accounting/'
     | '/ads/'
     | '/mypage/'
     | '/news/'
@@ -349,10 +379,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/accounting'
     | '/awards'
     | '/login'
     | '/register'
+    | '/accounting/$recordId'
+    | '/accounting/import'
+    | '/accounting/write'
     | '/ads/$adProductId'
     | '/ads/new'
     | '/ads/stats'
@@ -365,6 +397,7 @@ export interface FileRouteTypes {
     | '/training/write'
     | '/users/$id'
     | '/videos/$id'
+    | '/accounting'
     | '/ads'
     | '/mypage'
     | '/news'
@@ -383,11 +416,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_auth'
     | '/_public'
-    | '/_auth/accounting'
     | '/_auth/awards'
     | '/_public/login'
     | '/_public/register'
     | '/_auth/'
+    | '/_auth/accounting/$recordId'
+    | '/_auth/accounting/import'
+    | '/_auth/accounting/write'
     | '/_auth/ads/$adProductId'
     | '/_auth/ads/new'
     | '/_auth/ads/stats'
@@ -400,6 +435,7 @@ export interface FileRouteTypes {
     | '/_auth/training/write'
     | '/_auth/users/$id'
     | '/_auth/videos/$id'
+    | '/_auth/accounting/'
     | '/_auth/ads/'
     | '/_auth/mypage/'
     | '/_auth/news/'
@@ -444,13 +480,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthIndexRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_auth/accounting': {
-      id: '/_auth/accounting'
-      path: '/accounting'
-      fullPath: '/accounting'
-      preLoaderRoute: typeof AuthAccountingRouteImport
-      parentRoute: typeof AuthRoute
-    }
     '/_auth/awards': {
       id: '/_auth/awards'
       path: '/awards'
@@ -471,6 +500,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/register'
       preLoaderRoute: typeof PublicRegisterRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/_auth/accounting/': {
+      id: '/_auth/accounting/'
+      path: '/accounting'
+      fullPath: '/accounting/'
+      preLoaderRoute: typeof AuthAccountingIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/accounting/$recordId': {
+      id: '/_auth/accounting/$recordId'
+      path: '/accounting/$recordId'
+      fullPath: '/accounting/$recordId'
+      preLoaderRoute: typeof AuthAccountingRecordIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/accounting/import': {
+      id: '/_auth/accounting/import'
+      path: '/accounting/import'
+      fullPath: '/accounting/import'
+      preLoaderRoute: typeof AuthAccountingImportRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/accounting/write': {
+      id: '/_auth/accounting/write'
+      path: '/accounting/write'
+      fullPath: '/accounting/write'
+      preLoaderRoute: typeof AuthAccountingWriteRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/_auth/ads/': {
       id: '/_auth/ads/'
@@ -658,9 +715,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthRouteChildren {
-  AuthAccountingRoute: typeof AuthAccountingRoute
   AuthAwardsRoute: typeof AuthAwardsRoute
   AuthIndexRoute: typeof AuthIndexRoute
+  AuthAccountingRecordIdRoute: typeof AuthAccountingRecordIdRoute
+  AuthAccountingImportRoute: typeof AuthAccountingImportRoute
+  AuthAccountingWriteRoute: typeof AuthAccountingWriteRoute
   AuthAdsAdProductIdRoute: typeof AuthAdsAdProductIdRoute
   AuthAdsNewRoute: typeof AuthAdsNewRoute
   AuthAdsStatsRoute: typeof AuthAdsStatsRoute
@@ -673,6 +732,7 @@ interface AuthRouteChildren {
   AuthTrainingWriteRoute: typeof AuthTrainingWriteRoute
   AuthUsersIdRoute: typeof AuthUsersIdRoute
   AuthVideosIdRoute: typeof AuthVideosIdRoute
+  AuthAccountingIndexRoute: typeof AuthAccountingIndexRoute
   AuthAdsIndexRoute: typeof AuthAdsIndexRoute
   AuthMypageIndexRoute: typeof AuthMypageIndexRoute
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
@@ -690,9 +750,11 @@ interface AuthRouteChildren {
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
-  AuthAccountingRoute: AuthAccountingRoute,
   AuthAwardsRoute: AuthAwardsRoute,
   AuthIndexRoute: AuthIndexRoute,
+  AuthAccountingRecordIdRoute: AuthAccountingRecordIdRoute,
+  AuthAccountingImportRoute: AuthAccountingImportRoute,
+  AuthAccountingWriteRoute: AuthAccountingWriteRoute,
   AuthAdsAdProductIdRoute: AuthAdsAdProductIdRoute,
   AuthAdsNewRoute: AuthAdsNewRoute,
   AuthAdsStatsRoute: AuthAdsStatsRoute,
@@ -705,6 +767,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthTrainingWriteRoute: AuthTrainingWriteRoute,
   AuthUsersIdRoute: AuthUsersIdRoute,
   AuthVideosIdRoute: AuthVideosIdRoute,
+  AuthAccountingIndexRoute: AuthAccountingIndexRoute,
   AuthAdsIndexRoute: AuthAdsIndexRoute,
   AuthMypageIndexRoute: AuthMypageIndexRoute,
   AuthNewsIndexRoute: AuthNewsIndexRoute,

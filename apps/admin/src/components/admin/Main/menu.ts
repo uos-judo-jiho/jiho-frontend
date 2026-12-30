@@ -113,7 +113,7 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
   {
     icon: Wallet,
     label: "회계",
-    path: RouterUrl.회계,
+    path: RouterUrl.회계.결산,
     allowedRoles: StaffAndAbove,
   },
   {
