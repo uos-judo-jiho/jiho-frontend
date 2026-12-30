@@ -24,3 +24,4 @@ export {
   PLACEMENT_OPTIONS,
   placementLabel,
 } from "./model/placements";
+export { AD_CATEGORY_LABELS } from "./model/categories";

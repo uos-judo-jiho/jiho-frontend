@@ -32,8 +32,11 @@ export const AccountingRecordNewPage = () => {
 
 export const AccountingRecordEditPage = ({
   recordId,
+  canSeeHistory,
 }: {
   recordId: number;
+  /** 변경 이력은 운영진 이상만 본다 */
+  canSeeHistory: boolean;
 }) => {
   const toList = useToList();
   const { data: record, isLoading } = useAccountingRecord(recordId);
@@ -41,7 +44,18 @@ export const AccountingRecordEditPage = ({
   return (
     <div className="flex flex-col gap-6">
       <BackToList />
-      <h1 className="text-xl font-bold">회계 기록 수정</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h1 className="text-xl font-bold">회계 기록 수정</h1>
+        {canSeeHistory && (
+          <Link
+            to="/audit-logs"
+            search={{ targetType: "ACCOUNTING", targetId: recordId }}
+            className="text-sm text-neutral-500 underline hover:text-neutral-800"
+          >
+            이 기록의 변경 이력
+          </Link>
+        )}
+      </div>
       {isLoading ? (
         <p className="text-sm text-neutral-500">불러오는 중…</p>
       ) : !record ? (

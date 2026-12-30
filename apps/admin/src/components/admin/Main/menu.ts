@@ -3,6 +3,7 @@ import {
   BookOpen,
   CalendarCheck,
   Film,
+  History,
   Home,
   Megaphone,
   Newspaper,
@@ -13,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { RouterUrl } from "@/app/routers/router-url";
-import { RootOnly } from "@/shared/auth/roles";
+import { ManagerAndAbove, RootOnly } from "@/shared/auth/roles";
 
 /**
  * 관리자 메뉴와 역할별 노출 규칙. 사이드바(LNB)와 커맨드 팔레트가 같이 쓴다 —
@@ -142,6 +143,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
       { label: "상품 관리", path: RouterUrl.제휴광고.상품 },
       { label: "성과", path: RouterUrl.제휴광고.성과 },
     ],
+  },
+  {
+    icon: History,
+    label: "변경 이력",
+    path: RouterUrl.변경이력,
+    allowedRoles: ManagerAndAbove,
   },
 ];
 

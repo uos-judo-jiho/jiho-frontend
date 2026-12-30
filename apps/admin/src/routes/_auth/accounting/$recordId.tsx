@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { AccountingRecordEditPage } from "@/pages/accounting-record-page";
-import { requireRole, StaffAndAbove } from "@/shared/auth/roles";
+import {
+  hasRole,
+  ManagerAndAbove,
+  requireRole,
+  StaffAndAbove,
+} from "@/shared/auth/roles";
 
 export const Route = createFileRoute("/_auth/accounting/$recordId")({
   beforeLoad: ({ context }) => requireRole(context.me, StaffAndAbove),
@@ -11,5 +16,11 @@ export const Route = createFileRoute("/_auth/accounting/$recordId")({
 
 function AccountingRecordEditRoute() {
   const { recordId } = Route.useParams();
-  return <AccountingRecordEditPage recordId={Number(recordId)} />;
+  const { me } = Route.useRouteContext();
+  return (
+    <AccountingRecordEditPage
+      recordId={Number(recordId)}
+      canSeeHistory={hasRole(me, ManagerAndAbove)}
+    />
+  );
 }
