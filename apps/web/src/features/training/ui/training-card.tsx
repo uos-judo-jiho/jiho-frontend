@@ -35,8 +35,8 @@ export const TrainingCard = ({
     >
       {cover && (
         <Image
-          src={cover.originSrc}
-          lowResSrc={cover.smallSrc}
+          src={cover.smallSrc ?? cover.originSrc}
+          blurDataUrl={cover.blurDataUrl}
           alt={label}
           aspect="square"
           priority={priority}

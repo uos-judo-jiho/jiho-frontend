@@ -9,12 +9,6 @@ html:active-view-transition-type(article) [data-site-header] {
   view-transition-name: site-header;
 }
 
-/* 새 화면의 사진이 다시 서서히 나타나면 전환 도중 어두워진다 */
-html:active-view-transition-type(article) [data-cover] img {
-  opacity: 1;
-  transition: none;
-}
-
 ::view-transition-old(root),
 ::view-transition-old(site-header) {
   display: none;

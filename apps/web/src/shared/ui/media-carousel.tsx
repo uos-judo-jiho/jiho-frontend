@@ -7,6 +7,7 @@ import { Image } from "@/shared/ui/image";
 type Media = {
   originSrc: string;
   smallSrc: string | null;
+  blurDataUrl: string | null;
 };
 
 type MediaCarouselProps = {
@@ -106,7 +107,8 @@ export const MediaCarousel = ({
                 높이를 제한하고 contain 으로 맞춘다 */}
             <Image
               src={item.originSrc}
-              lowResSrc={item.smallSrc}
+              previewSrc={item.smallSrc}
+              blurDataUrl={item.blurDataUrl}
               alt={`${label} — 사진 ${i + 1}`}
               fit="contain"
               priority={i === 0}

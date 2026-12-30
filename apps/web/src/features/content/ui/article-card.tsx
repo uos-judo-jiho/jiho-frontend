@@ -50,8 +50,12 @@ export const ArticleCard = ({
           className="overflow-hidden rounded-sm bg-surface-subtle"
         >
           <Image
-            src={cover.originSrc}
-            lowResSrc={cover.smallSrc}
+            // 크게 놓이는 첫 카드만 상세용을 받고, 나머지는 카드용이면 충분하다
+            src={
+              featured ? cover.originSrc : (cover.smallSrc ?? cover.originSrc)
+            }
+            previewSrc={featured ? cover.smallSrc : undefined}
+            blurDataUrl={cover.blurDataUrl}
             alt={item.title}
             aspect={featured ? "wide" : "landscape"}
             priority={priority}
