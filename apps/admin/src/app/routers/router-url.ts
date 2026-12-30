@@ -17,6 +17,7 @@ export const RouterUrl = {
     작성: "/notice/write",
   },
   수상내역: "/awards",
+  회계: "/accounting",
   제휴광고: {
     상품: "/ads",
     등록: "/ads/new",
@@ -55,6 +56,7 @@ export const RouteLabels: Record<string, string> = {
   notice: "공지",
   gallery: "갤러리",
   awards: "수상내역",
+  accounting: "회계",
   ads: "제휴 광고",
   stats: "성과",
   new: "새 상품 등록",
