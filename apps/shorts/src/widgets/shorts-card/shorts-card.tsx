@@ -104,8 +104,7 @@ export const ShortsCard = ({
     setFlyingHearts((prev) => prev.filter((h) => h.id !== id));
   }, []);
 
-  const resetControlsTimer = useCallback(() => {
-    setShowControls(true);
+  const hideControlsLater = useCallback(() => {
     if (controlsTimer.current) clearTimeout(controlsTimer.current);
     controlsTimer.current = setTimeout(
       () => setShowControls(false),
@@ -113,22 +112,29 @@ export const ShortsCard = ({
     );
   }, []);
 
-  useEffect(() => {
-    resetControlsTimer();
-    return () => {
-      if (controlsTimer.current) clearTimeout(controlsTimer.current);
-    };
-  }, [resetControlsTimer]);
+  const resetControlsTimer = useCallback(() => {
+    setShowControls(true);
+    hideControlsLater();
+  }, [hideControlsLater]);
 
   // 카드가 key 없이 유지되므로, 클립이 바뀌면 프레젠테이션 상태를 초기화한다.
   // (라벨 상태 초기화는 useLabelHighlight 내부에서 담당)
-  useEffect(() => {
+  const [clipId, setClipId] = useState(highlight.id);
+  if (clipId !== highlight.id) {
+    setClipId(highlight.id);
     setIsPaused(false);
     setDragX(0);
+    setShowControls(true);
+  }
+
+  // 부모의 드래그 위치와 타이머는 이 컴포넌트의 상태가 아니라서 Effect 에서 맞춘다.
+  useEffect(() => {
     onHorizontalDragMove(0);
-    resetControlsTimer();
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- 클립 id 변경 시에만 초기화
-  }, [highlight.id]);
+    hideControlsLater();
+    return () => {
+      if (controlsTimer.current) clearTimeout(controlsTimer.current);
+    };
+  }, [highlight.id, onHorizontalDragMove, hideControlsLater]);
 
   const handleSwipe = useCallback(
     (direction: SwipeDirection) => {

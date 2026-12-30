@@ -1,5 +1,5 @@
 import { overlay } from "overlay-kit";
-import { useCallback, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/shared/lib/utils";
 import { Overlay } from "@/shared/ui/overlay";
@@ -33,9 +33,7 @@ export const ConfirmDialog = ({
   confirmLabel = "확인",
   cancelLabel = "취소",
 }: ConfirmDialogProps) => {
-  // useDismiss 가 의존성으로 들고 있어서, 매 렌더마다 새 함수를 넘기면
-  // Esc·바깥클릭 리스너가 그때마다 다시 등록된다
-  const cancel = useCallback(() => onResolve(false), [onResolve]);
+  const cancel = () => onResolve(false);
 
   return (
     <Overlay
