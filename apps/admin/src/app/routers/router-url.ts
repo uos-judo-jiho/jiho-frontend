@@ -17,7 +17,12 @@ export const RouterUrl = {
     작성: "/notice/write",
   },
   수상내역: "/awards",
-  회계: "/accounting",
+  회계: {
+    결산: "/accounting",
+    작성: "/accounting/write",
+    가져오기: "/accounting/import",
+    수정: ({ id }: { id: number }) => `/accounting/${id}`,
+  },
   제휴광고: {
     상품: "/ads",
     등록: "/ads/new",
@@ -57,6 +62,7 @@ export const RouteLabels: Record<string, string> = {
   gallery: "갤러리",
   awards: "수상내역",
   accounting: "회계",
+  import: "가져오기",
   ads: "제휴 광고",
   stats: "성과",
   new: "새 상품 등록",

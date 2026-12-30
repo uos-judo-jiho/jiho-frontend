@@ -87,6 +87,20 @@ export const buildAdminCommands = ({
       keywords: ["새", "글", "뉴스", "news"],
       allowedRoles: GeneralAndAbove,
     },
+    {
+      id: RouterUrl.회계.작성,
+      label: "회계 기록 작성",
+      group: "작성",
+      keywords: ["새", "수입", "지출", "영수증", "accounting"],
+      allowedRoles: StaffAndAbove,
+    },
+    {
+      id: RouterUrl.회계.가져오기,
+      label: "거래내역 가져오기",
+      group: "작성",
+      keywords: ["회계", "은행", "카카오뱅크", "엑셀", "import"],
+      allowedRoles: StaffAndAbove,
+    },
   ]
     .filter((command) => canSee(command, role))
     .map(({ allowedRoles: _, ...command }) => command);
