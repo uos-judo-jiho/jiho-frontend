@@ -1,6 +1,7 @@
 import {
   Bell,
   BookOpen,
+  CalendarCheck,
   Film,
   Home,
   Megaphone,
@@ -77,6 +78,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
     label: "훈련일지",
     path: RouterUrl.훈련일지.목록,
     allowedRoles: GeneralAndAbove,
+  },
+  {
+    icon: CalendarCheck,
+    label: "출석",
+    path: RouterUrl.출석.현황,
+    allowedRoles: StaffAndAbove,
   },
   {
     icon: Newspaper,
