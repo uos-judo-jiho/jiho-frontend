@@ -69,13 +69,6 @@ export const AccountingPage = () => {
             <Button asChild className="h-11 flex-1 sm:h-9 sm:flex-none">
               <Link to={RouterUrl.회계.작성}>기록 추가</Link>
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="h-11 flex-1 sm:h-9 sm:flex-none"
-            >
-              <Link to={RouterUrl.회계.가져오기}>거래내역 가져오기</Link>
-            </Button>
           </div>
         </div>
         <p className="text-sm text-neutral-600">
@@ -83,8 +76,8 @@ export const AccountingPage = () => {
           삭제된 기록은 빠집니다.
         </p>
         <p className="text-xs text-neutral-500">
-          잔액은 등록된 모든 기록을 더한 값입니다. 첫 거래내역을 가져오면 그
-          전의 통장 잔액이 &ldquo;이월&rdquo; 기록으로 들어갑니다.
+          잔액은 등록된 모든 기록을 더한 값입니다. 한 달에 한 번 기말 잔액을
+          통장과 비교해 보세요.
         </p>
       </section>
 

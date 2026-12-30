@@ -20,7 +20,6 @@ export const RouterUrl = {
   회계: {
     결산: "/accounting",
     작성: "/accounting/write",
-    가져오기: "/accounting/import",
     수정: ({ id }: { id: number }) => `/accounting/${id}`,
   },
   제휴광고: {
