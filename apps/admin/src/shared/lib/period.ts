@@ -7,7 +7,7 @@ import {
 } from "date-fns";
 
 /**
- * 회계 결산 화면의 기간 계산.
+ * 회계·출석 화면이 함께 쓰는 기간 계산.
  *
  * 서버는 `YYYY-MM-DD` 를 양 끝 포함으로 받는다. 운영진이 보는 날짜 그대로 쓰도록
  * 브라우저의 지역 날짜로 만든다 (`toISOString()` 은 UTC 라 하루가 밀릴 수 있다).
@@ -77,3 +77,20 @@ export const validatePeriod = ({ from, to }: Period): string | null => {
 
   return null;
 };
+
+/** 주소의 `?from&to`. 없거나 잘못됐으면 이번 학기로 본다 */
+export type PeriodSearch = Partial<Period>;
+
+export const parsePeriodSearch = (
+  search: Record<string, unknown>,
+): PeriodSearch => {
+  const { from, to } = search;
+  return typeof from === "string" &&
+    typeof to === "string" &&
+    [from, to].every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
+    ? { from, to }
+    : {};
+};
+
+export const periodFromSearch = ({ from, to }: PeriodSearch): Period =>
+  from && to ? { from, to } : presetPeriod("thisSemester");

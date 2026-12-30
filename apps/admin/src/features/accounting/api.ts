@@ -6,8 +6,9 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
+import type { Period } from "@/shared/lib/period";
+
 import { parseFilename, saveBlob } from "./lib/file-download";
-import type { Period } from "./model/period";
 
 export type AccountingSummary = v2AdminModel.AccountingSummary;
 export type StatementImport = v2AdminModel.AccountingStatementImport;

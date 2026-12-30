@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { presetPeriod, validatePeriod } from "./period";
+import {
+  parsePeriodSearch,
+  periodFromSearch,
+  presetPeriod,
+  validatePeriod,
+} from "./period";
 
 describe("presetPeriod", () => {
   it("이번 달·올해는 첫날부터 오늘까지 (지역 날짜 기준)", () => {
@@ -48,5 +53,15 @@ describe("validatePeriod", () => {
     expect(
       validatePeriod({ from: "2016-12-31", to: "2026-12-01" }),
     ).not.toBeNull();
+  });
+});
+
+describe("주소의 기간", () => {
+  it("날짜 두 개가 모두 맞을 때만 쓰고, 아니면 이번 학기", () => {
+    const period = { from: "2026-03-01", to: "2026-03-31" };
+    expect(periodFromSearch(parsePeriodSearch(period))).toEqual(period);
+    expect(parsePeriodSearch({ from: "2026-03-01" })).toEqual({});
+    expect(parsePeriodSearch({ from: "어제", to: "2026-03-31" })).toEqual({});
+    expect(periodFromSearch({})).toEqual(presetPeriod("thisSemester"));
   });
 });

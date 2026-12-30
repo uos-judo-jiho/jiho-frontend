@@ -23,6 +23,8 @@ import { Route as AuthAdsIndexRouteImport } from './routes/_auth/ads/index'
 import { Route as AuthAdsAdProductIdRouteImport } from './routes/_auth/ads/$adProductId'
 import { Route as AuthAdsNewRouteImport } from './routes/_auth/ads/new'
 import { Route as AuthAdsStatsRouteImport } from './routes/_auth/ads/stats'
+import { Route as AuthAttendanceIndexRouteImport } from './routes/_auth/attendance/index'
+import { Route as AuthAttendanceUserIdRouteImport } from './routes/_auth/attendance/$userId'
 import { Route as AuthMypageIndexRouteImport } from './routes/_auth/mypage/index'
 import { Route as AuthMypageEditRouteImport } from './routes/_auth/mypage/edit'
 import { Route as AuthMypagePasswordChangeRouteImport } from './routes/_auth/mypage/password-change'
@@ -112,6 +114,16 @@ const AuthAdsNewRoute = AuthAdsNewRouteImport.update({
 const AuthAdsStatsRoute = AuthAdsStatsRouteImport.update({
   id: '/ads/stats',
   path: '/ads/stats',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAttendanceIndexRoute = AuthAttendanceIndexRouteImport.update({
+  id: '/attendance/',
+  path: '/attendance/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAttendanceUserIdRoute = AuthAttendanceUserIdRouteImport.update({
+  id: '/attendance/$userId',
+  path: '/attendance/$userId',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthMypageIndexRoute = AuthMypageIndexRouteImport.update({
@@ -239,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/ads/$adProductId': typeof AuthAdsAdProductIdRoute
   '/ads/new': typeof AuthAdsNewRoute
   '/ads/stats': typeof AuthAdsStatsRoute
+  '/attendance/$userId': typeof AuthAttendanceUserIdRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
   '/news/gallery': typeof AuthNewsGalleryRoute
@@ -250,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/videos/$id': typeof AuthVideosIdRoute
   '/accounting/': typeof AuthAccountingIndexRoute
   '/ads/': typeof AuthAdsIndexRoute
+  '/attendance/': typeof AuthAttendanceIndexRoute
   '/mypage/': typeof AuthMypageIndexRoute
   '/news/': typeof AuthNewsIndexRoute
   '/notice/': typeof AuthNoticeIndexRoute
@@ -275,6 +289,7 @@ export interface FileRoutesByTo {
   '/ads/$adProductId': typeof AuthAdsAdProductIdRoute
   '/ads/new': typeof AuthAdsNewRoute
   '/ads/stats': typeof AuthAdsStatsRoute
+  '/attendance/$userId': typeof AuthAttendanceUserIdRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
   '/news/gallery': typeof AuthNewsGalleryRoute
@@ -286,6 +301,7 @@ export interface FileRoutesByTo {
   '/videos/$id': typeof AuthVideosIdRoute
   '/accounting': typeof AuthAccountingIndexRoute
   '/ads': typeof AuthAdsIndexRoute
+  '/attendance': typeof AuthAttendanceIndexRoute
   '/mypage': typeof AuthMypageIndexRoute
   '/news': typeof AuthNewsIndexRoute
   '/notice': typeof AuthNoticeIndexRoute
@@ -314,6 +330,7 @@ export interface FileRoutesById {
   '/_auth/ads/$adProductId': typeof AuthAdsAdProductIdRoute
   '/_auth/ads/new': typeof AuthAdsNewRoute
   '/_auth/ads/stats': typeof AuthAdsStatsRoute
+  '/_auth/attendance/$userId': typeof AuthAttendanceUserIdRoute
   '/_auth/mypage/edit': typeof AuthMypageEditRoute
   '/_auth/mypage/password-change': typeof AuthMypagePasswordChangeRoute
   '/_auth/news/gallery': typeof AuthNewsGalleryRoute
@@ -325,6 +342,7 @@ export interface FileRoutesById {
   '/_auth/videos/$id': typeof AuthVideosIdRoute
   '/_auth/accounting/': typeof AuthAccountingIndexRoute
   '/_auth/ads/': typeof AuthAdsIndexRoute
+  '/_auth/attendance/': typeof AuthAttendanceIndexRoute
   '/_auth/mypage/': typeof AuthMypageIndexRoute
   '/_auth/news/': typeof AuthNewsIndexRoute
   '/_auth/notice/': typeof AuthNoticeIndexRoute
@@ -352,6 +370,7 @@ export interface FileRouteTypes {
     | '/ads/$adProductId'
     | '/ads/new'
     | '/ads/stats'
+    | '/attendance/$userId'
     | '/mypage/edit'
     | '/mypage/password-change'
     | '/news/gallery'
@@ -363,6 +382,7 @@ export interface FileRouteTypes {
     | '/videos/$id'
     | '/accounting/'
     | '/ads/'
+    | '/attendance/'
     | '/mypage/'
     | '/news/'
     | '/notice/'
@@ -388,6 +408,7 @@ export interface FileRouteTypes {
     | '/ads/$adProductId'
     | '/ads/new'
     | '/ads/stats'
+    | '/attendance/$userId'
     | '/mypage/edit'
     | '/mypage/password-change'
     | '/news/gallery'
@@ -399,6 +420,7 @@ export interface FileRouteTypes {
     | '/videos/$id'
     | '/accounting'
     | '/ads'
+    | '/attendance'
     | '/mypage'
     | '/news'
     | '/notice'
@@ -426,6 +448,7 @@ export interface FileRouteTypes {
     | '/_auth/ads/$adProductId'
     | '/_auth/ads/new'
     | '/_auth/ads/stats'
+    | '/_auth/attendance/$userId'
     | '/_auth/mypage/edit'
     | '/_auth/mypage/password-change'
     | '/_auth/news/gallery'
@@ -437,6 +460,7 @@ export interface FileRouteTypes {
     | '/_auth/videos/$id'
     | '/_auth/accounting/'
     | '/_auth/ads/'
+    | '/_auth/attendance/'
     | '/_auth/mypage/'
     | '/_auth/news/'
     | '/_auth/notice/'
@@ -555,6 +579,20 @@ declare module '@tanstack/react-router' {
       path: '/ads/stats'
       fullPath: '/ads/stats'
       preLoaderRoute: typeof AuthAdsStatsRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/attendance/': {
+      id: '/_auth/attendance/'
+      path: '/attendance'
+      fullPath: '/attendance/'
+      preLoaderRoute: typeof AuthAttendanceIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/attendance/$userId': {
+      id: '/_auth/attendance/$userId'
+      path: '/attendance/$userId'
+      fullPath: '/attendance/$userId'
+      preLoaderRoute: typeof AuthAttendanceUserIdRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/mypage/': {
@@ -723,6 +761,7 @@ interface AuthRouteChildren {
   AuthAdsAdProductIdRoute: typeof AuthAdsAdProductIdRoute
   AuthAdsNewRoute: typeof AuthAdsNewRoute
   AuthAdsStatsRoute: typeof AuthAdsStatsRoute
+  AuthAttendanceUserIdRoute: typeof AuthAttendanceUserIdRoute
   AuthMypageEditRoute: typeof AuthMypageEditRoute
   AuthMypagePasswordChangeRoute: typeof AuthMypagePasswordChangeRoute
   AuthNewsGalleryRoute: typeof AuthNewsGalleryRoute
@@ -734,6 +773,7 @@ interface AuthRouteChildren {
   AuthVideosIdRoute: typeof AuthVideosIdRoute
   AuthAccountingIndexRoute: typeof AuthAccountingIndexRoute
   AuthAdsIndexRoute: typeof AuthAdsIndexRoute
+  AuthAttendanceIndexRoute: typeof AuthAttendanceIndexRoute
   AuthMypageIndexRoute: typeof AuthMypageIndexRoute
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
   AuthNoticeIndexRoute: typeof AuthNoticeIndexRoute
@@ -758,6 +798,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthAdsAdProductIdRoute: AuthAdsAdProductIdRoute,
   AuthAdsNewRoute: AuthAdsNewRoute,
   AuthAdsStatsRoute: AuthAdsStatsRoute,
+  AuthAttendanceUserIdRoute: AuthAttendanceUserIdRoute,
   AuthMypageEditRoute: AuthMypageEditRoute,
   AuthMypagePasswordChangeRoute: AuthMypagePasswordChangeRoute,
   AuthNewsGalleryRoute: AuthNewsGalleryRoute,
@@ -769,6 +810,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthVideosIdRoute: AuthVideosIdRoute,
   AuthAccountingIndexRoute: AuthAccountingIndexRoute,
   AuthAdsIndexRoute: AuthAdsIndexRoute,
+  AuthAttendanceIndexRoute: AuthAttendanceIndexRoute,
   AuthMypageIndexRoute: AuthMypageIndexRoute,
   AuthNewsIndexRoute: AuthNewsIndexRoute,
   AuthNoticeIndexRoute: AuthNoticeIndexRoute,

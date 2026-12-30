@@ -5,13 +5,6 @@ export {
   useExportAccounting,
 } from "./api";
 export { readBlobErrorMessage } from "./lib/file-download";
-export {
-  PERIOD_PRESET_LABELS,
-  type Period,
-  type PeriodPreset,
-  presetPeriod,
-  validatePeriod,
-} from "./model/period";
 export { CategoryBreakdown } from "./ui/category-breakdown";
 export { MonthlyTrend } from "./ui/monthly-trend";
 export { RecordForm } from "./ui/record-form";
