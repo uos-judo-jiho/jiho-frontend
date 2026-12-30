@@ -1,7 +1,7 @@
 import type { Score, TechniqueResult, VideoHighlight } from "@/entities/video";
 import { useCreateLabel } from "@/entities/video";
 import type { FeedbackType } from "@/shared/ui/swipe-feedback";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { toast } from "sonner";
 
 /** 기술성공 시 부여하는 점수. NONE(무점수)은 제외한 3단계. */
@@ -50,14 +50,17 @@ export const useLabelHighlight = ({
   const isAlreadyLabeled = highlight.isLabeledByCurrentUser;
 
   // 카드가 key 없이 유지되므로, 클립이 바뀌면 라벨 관련 상태를 여기서 초기화한다.
-  useEffect(() => {
+  // Effect 가 아니라 렌더 중에 바꿔, 이전 클립의 라벨이 한 프레임 보이는 일이 없다.
+  // 같은 클립의 라벨이 다시 조회된 것만으로는 고르던 값을 지우지 않는다.
+  const [clipId, setClipId] = useState(highlight.id);
+  if (clipId !== highlight.id) {
+    setClipId(highlight.id);
     setLiked(false);
     setTechnique(highlight.currentUserLabel?.technique ?? null);
     setScore(initialScore(highlight.currentUserLabel?.score));
     setFeedback(null);
     setSheetOpen(false);
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- 클립 id 변경 시에만 초기화
-  }, [highlight.id]);
+  }
 
   const saveLabel = useCallback(
     (
