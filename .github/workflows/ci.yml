@@ -150,4 +150,11 @@ jobs:
             BACKEND_URL=https://api.uosjudo.com/api
             VITE_VOYAGE_BASE_URL=https://api.zerovoyage.com
             VITE_VOYAGE_APP=uos-jiho-judo-client
+            GIT_SHA=${{ github.sha }}
           tags: uos-judo-web:ci
+
+      # 배포할 때와 같은 확인을 머지 전에 한 번 돌린다
+      - name: Smoke test web image
+        run: |
+          docker run -d --name web uos-judo-web:ci
+          docker exec web node apps/web/script/smoke.mjs ${{ github.sha }} || { docker logs web; exit 1; }
