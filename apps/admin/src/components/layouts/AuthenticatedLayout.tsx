@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { useLocation, useMatches } from "@tanstack/react-router";
 
 import { RouterUrl } from "@/app/routers/router-url";
 import DefaultLayout from "./DefaultLayout";
@@ -15,9 +15,21 @@ export const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
   const isFullpageRoute =
     pathname === fullpageRoot || pathname.startsWith(`${fullpageRoot}/`);
 
+  const mobileFullPage = useMatches({
+    select: (matches) =>
+      matches.some((match) => match.staticData.mobileFullPage),
+  });
+
   return (
-    <DefaultLayout showSidebar={!isFullpageRoute}>
-      {isFullpageRoute ? children : <SheetWrapper>{children}</SheetWrapper>}
+    <DefaultLayout
+      showSidebar={!isFullpageRoute}
+      mobileFullPage={mobileFullPage}
+    >
+      {isFullpageRoute ? (
+        children
+      ) : (
+        <SheetWrapper mobileFullPage={mobileFullPage}>{children}</SheetWrapper>
+      )}
     </DefaultLayout>
   );
 };

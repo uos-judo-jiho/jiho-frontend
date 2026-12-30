@@ -15,6 +15,8 @@ declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {
     /** 문서 제목. 가장 깊은 매치의 값이 쓰인다. */
     title?: string;
+    /** 휴대폰에서 사이드바·경로·푸터 없이 화면 전체를 쓴다. 현장에서 바로 적는 폼용 */
+    mobileFullPage?: boolean;
   }
 }
 

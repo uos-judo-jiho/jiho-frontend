@@ -5,7 +5,7 @@ import { requireRole, StaffAndAbove } from "@/shared/auth/roles";
 
 export const Route = createFileRoute("/_auth/accounting/$recordId")({
   beforeLoad: ({ context }) => requireRole(context.me, StaffAndAbove),
-  staticData: { title: "회계 기록 수정" },
+  staticData: { title: "회계 기록 수정", mobileFullPage: true },
   component: AccountingRecordEditRoute,
 });
 
