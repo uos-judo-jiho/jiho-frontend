@@ -1,7 +1,16 @@
-import { LoadMoreButton, useBoardList } from "@/features/content";
+import { getRouteApi } from "@tanstack/react-router";
+
+import {
+  BoardSearchBox,
+  BoardSearchResults,
+  LoadMoreButton,
+  useBoardList,
+} from "@/features/content";
 import { TrainingGrid } from "@/features/training";
 import { PageHeader } from "@/shared/ui/page-header";
 import { PageShell } from "@/widgets/page-shell";
+
+const routeApi = getRouteApi("/photo/");
 
 /**
  * 훈련일지 목록.
@@ -11,9 +20,8 @@ import { PageShell } from "@/widgets/page-shell";
  * "더 보기"로 이어 붙인다.
  */
 export const TrainingIndexPage = () => {
-  const { items, hasMore, isLoadingMore, loadMore } = useBoardList({
-    type: "training",
-  });
+  const { q } = routeApi.useSearch();
+  const navigate = routeApi.useNavigate();
 
   return (
     <PageShell>
@@ -22,14 +30,33 @@ export const TrainingIndexPage = () => {
           eyebrow="Training"
           title="훈련일지"
           description="정규 운동과 교류전 등 훈련기록을 남깁니다."
+          action={
+            <BoardSearchBox
+              label="훈련일지"
+              q={q}
+              onSearch={(next) => navigate({ search: { q: next } })}
+            />
+          }
         />
-        <TrainingGrid trainings={items} />
-        {hasMore && (
-          <LoadMoreButton onClick={loadMore} loading={isLoadingMore}>
-            훈련일지 더 보기
-          </LoadMoreButton>
-        )}
+        {q ? <BoardSearchResults type="training" q={q} /> : <AllTrainings />}
       </div>
     </PageShell>
+  );
+};
+
+const AllTrainings = () => {
+  const { items, hasMore, isLoadingMore, loadMore } = useBoardList({
+    type: "training",
+  });
+
+  return (
+    <>
+      <TrainingGrid trainings={items} />
+      {hasMore && (
+        <LoadMoreButton onClick={loadMore} loading={isLoadingMore}>
+          훈련일지 더 보기
+        </LoadMoreButton>
+      )}
+    </>
   );
 };
