@@ -27,6 +27,8 @@ const proxyApiRequest = async (request: Request, splat: string) => {
     // 앞쪽에 위조해 넣은 값은 쓰이지 않는다. 이걸 빼면 API 가 web 방문자 전체를
     // web 서버 IP 하나로 보고 IP 당 제한(광고 이벤트 60회/분 등)을 함께 쓴다. (#214)
     const forwardedFor = request.headers.get("x-forwarded-for");
+    // 브라우저가 저장해 둔 응답이 그대로인지 API 가 판단해 304 로 답하게 한다
+    const ifNoneMatch = request.headers.get("if-none-match");
 
     const response = await fetch(targetUrl, {
       method: request.method,
@@ -42,6 +44,7 @@ const proxyApiRequest = async (request: Request, splat: string) => {
         ...(authorization && { Authorization: authorization }),
         ...(cookie && { Cookie: cookie }),
         ...(forwardedFor && { "X-Forwarded-For": forwardedFor }),
+        ...(ifNoneMatch && { "If-None-Match": ifNoneMatch }),
       },
       body: hasBody ? bodyText : undefined,
     });
@@ -81,6 +84,12 @@ const proxyApiRequest = async (request: Request, splat: string) => {
     const retryAfter = response.headers.get("retry-after");
     if (retryAfter) {
       headers.set("Retry-After", retryAfter);
+    }
+
+    // 저장 여부는 API 가 정한다 (공개 조회는 no-cache + ETag, 나머지는 no-store)
+    for (const name of ["Cache-Control", "ETag"]) {
+      const value = response.headers.get(name);
+      if (value) headers.set(name, value);
     }
 
     // 401 로 바꾸지 않은 리다이렉트는 Location 이 없으면 의미가 없다
