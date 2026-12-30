@@ -25,6 +25,7 @@ import { Route as AuthAdsNewRouteImport } from './routes/_auth/ads/new'
 import { Route as AuthAdsStatsRouteImport } from './routes/_auth/ads/stats'
 import { Route as AuthAttendanceIndexRouteImport } from './routes/_auth/attendance/index'
 import { Route as AuthAttendanceUserIdRouteImport } from './routes/_auth/attendance/$userId'
+import { Route as AuthAuditLogsIndexRouteImport } from './routes/_auth/audit-logs/index'
 import { Route as AuthMypageIndexRouteImport } from './routes/_auth/mypage/index'
 import { Route as AuthMypageEditRouteImport } from './routes/_auth/mypage/edit'
 import { Route as AuthMypagePasswordChangeRouteImport } from './routes/_auth/mypage/password-change'
@@ -124,6 +125,11 @@ const AuthAttendanceIndexRoute = AuthAttendanceIndexRouteImport.update({
 const AuthAttendanceUserIdRoute = AuthAttendanceUserIdRouteImport.update({
   id: '/attendance/$userId',
   path: '/attendance/$userId',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAuditLogsIndexRoute = AuthAuditLogsIndexRouteImport.update({
+  id: '/audit-logs/',
+  path: '/audit-logs/',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthMypageIndexRoute = AuthMypageIndexRouteImport.update({
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/accounting/': typeof AuthAccountingIndexRoute
   '/ads/': typeof AuthAdsIndexRoute
   '/attendance/': typeof AuthAttendanceIndexRoute
+  '/audit-logs/': typeof AuthAuditLogsIndexRoute
   '/mypage/': typeof AuthMypageIndexRoute
   '/news/': typeof AuthNewsIndexRoute
   '/notice/': typeof AuthNoticeIndexRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByTo {
   '/accounting': typeof AuthAccountingIndexRoute
   '/ads': typeof AuthAdsIndexRoute
   '/attendance': typeof AuthAttendanceIndexRoute
+  '/audit-logs': typeof AuthAuditLogsIndexRoute
   '/mypage': typeof AuthMypageIndexRoute
   '/news': typeof AuthNewsIndexRoute
   '/notice': typeof AuthNoticeIndexRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/_auth/accounting/': typeof AuthAccountingIndexRoute
   '/_auth/ads/': typeof AuthAdsIndexRoute
   '/_auth/attendance/': typeof AuthAttendanceIndexRoute
+  '/_auth/audit-logs/': typeof AuthAuditLogsIndexRoute
   '/_auth/mypage/': typeof AuthMypageIndexRoute
   '/_auth/news/': typeof AuthNewsIndexRoute
   '/_auth/notice/': typeof AuthNoticeIndexRoute
@@ -383,6 +392,7 @@ export interface FileRouteTypes {
     | '/accounting/'
     | '/ads/'
     | '/attendance/'
+    | '/audit-logs/'
     | '/mypage/'
     | '/news/'
     | '/notice/'
@@ -421,6 +431,7 @@ export interface FileRouteTypes {
     | '/accounting'
     | '/ads'
     | '/attendance'
+    | '/audit-logs'
     | '/mypage'
     | '/news'
     | '/notice'
@@ -461,6 +472,7 @@ export interface FileRouteTypes {
     | '/_auth/accounting/'
     | '/_auth/ads/'
     | '/_auth/attendance/'
+    | '/_auth/audit-logs/'
     | '/_auth/mypage/'
     | '/_auth/news/'
     | '/_auth/notice/'
@@ -593,6 +605,13 @@ declare module '@tanstack/react-router' {
       path: '/attendance/$userId'
       fullPath: '/attendance/$userId'
       preLoaderRoute: typeof AuthAttendanceUserIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/audit-logs/': {
+      id: '/_auth/audit-logs/'
+      path: '/audit-logs'
+      fullPath: '/audit-logs/'
+      preLoaderRoute: typeof AuthAuditLogsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/mypage/': {
@@ -774,6 +793,7 @@ interface AuthRouteChildren {
   AuthAccountingIndexRoute: typeof AuthAccountingIndexRoute
   AuthAdsIndexRoute: typeof AuthAdsIndexRoute
   AuthAttendanceIndexRoute: typeof AuthAttendanceIndexRoute
+  AuthAuditLogsIndexRoute: typeof AuthAuditLogsIndexRoute
   AuthMypageIndexRoute: typeof AuthMypageIndexRoute
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
   AuthNoticeIndexRoute: typeof AuthNoticeIndexRoute
@@ -811,6 +831,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthAccountingIndexRoute: AuthAccountingIndexRoute,
   AuthAdsIndexRoute: AuthAdsIndexRoute,
   AuthAttendanceIndexRoute: AuthAttendanceIndexRoute,
+  AuthAuditLogsIndexRoute: AuthAuditLogsIndexRoute,
   AuthMypageIndexRoute: AuthMypageIndexRoute,
   AuthNewsIndexRoute: AuthNewsIndexRoute,
   AuthNoticeIndexRoute: AuthNoticeIndexRoute,

@@ -13,17 +13,10 @@ import {
   useUpdateAdProduct,
 } from "../api";
 import { parseCoupangHtml } from "../lib/parse-coupang-html";
+import { AD_CATEGORY_LABELS } from "../model/categories";
 import { type AdPlacement, PLACEMENT_OPTIONS } from "../model/placements";
 
 type AdProduct = v2AdminModel.AdminAdProduct;
-
-/** 서버의 `AD_CATEGORIES` 와 같은 값. */
-const CATEGORY_LABELS: Record<AdProduct["category"], string> = {
-  uniform: "도복·가방",
-  "training-gear": "훈련 용품",
-  recovery: "회복 용품",
-  nutrition: "보충제·음료",
-};
 
 /**
  * 서버가 거부하는 가장 이른 게재 시작일 (api 의 `AD_EARLIEST_START_AT`).
@@ -256,7 +249,7 @@ export const AdProductForm = ({
             onChange={(value) =>
               set("category", value as AdProduct["category"])
             }
-            options={CATEGORY_LABELS}
+            options={AD_CATEGORY_LABELS}
           />
         </Field>
 
