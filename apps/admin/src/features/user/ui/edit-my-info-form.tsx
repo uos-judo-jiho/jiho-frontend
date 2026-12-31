@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { RouterUrl } from "@/app/routers/router-url";
 import {
   ButtonContainer,
@@ -92,8 +93,8 @@ const EditMyInfoFormInner = ({
         });
         navigate({ to: RouterUrl.마이페이지.루트 });
       },
-      onError: () => {
-        toast.error("정보 수정에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "정보 수정에 실패했습니다."));
       },
     },
   });

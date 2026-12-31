@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { RouterUrl } from "@/app/routers/router-url";
 import { Badge } from "@/components/common/badge";
 import { Button } from "@/components/ui/button";
@@ -67,8 +68,8 @@ const ApprovalItem = ({
           queryKey: v2Admin.getListPendingAdminsQueryKey(),
         });
       },
-      onError: () => {
-        toast.error("회원 승인에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "회원 승인에 실패했습니다."));
       },
     },
   });
@@ -82,8 +83,8 @@ const ApprovalItem = ({
           queryKey: v2Admin.getListPendingAdminsQueryKey(),
         });
       },
-      onError: () => {
-        toast.error("회원 거절에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "회원 거절에 실패했습니다."));
       },
     },
   });

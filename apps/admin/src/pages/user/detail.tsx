@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { Badge } from "@/components/common/badge";
 import SkeletonItem from "@/components/common/Skeletons/SkeletonItem";
 import { PageHeader } from "@/components/layouts/PageHeader";
@@ -55,8 +56,8 @@ export const UserDetailPage = () => {
         });
         toast.success("회원을 성공적으로 삭제했습니다.");
       },
-      onError: () => {
-        toast.error("회원 삭제에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "회원 삭제에 실패했습니다."));
       },
     },
   });
@@ -118,8 +119,8 @@ const UserDetailContent = ({ id }: { id: number }) => {
         toast.success("역할이 성공적으로 변경되었습니다.");
         setIsEditingRole(false);
       },
-      onError: () => {
-        toast.error("역할 변경에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "역할 변경에 실패했습니다."));
       },
     },
   });

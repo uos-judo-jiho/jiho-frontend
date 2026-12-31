@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { RouterUrl } from "@/app/routers/router-url";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,8 @@ export const VideoLabelingDetailPage = () => {
           toast.success("영상을 삭제했어요.");
           navigate({ to: RouterUrl.영상.목록 });
         },
-        onError: () => toast.error("영상 삭제에 실패했어요."),
+        onError: (error) =>
+          toast.error(extractMessage(error, "영상 삭제에 실패했어요.")),
       },
     );
   };

@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { RouterUrl } from "@/app/routers/router-url";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -98,8 +99,8 @@ const ApprovalItem = ({
         toast.success("회원이 승인되었습니다.");
         await invalidateQueries();
       },
-      onError: () => {
-        toast.error("회원 승인에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "회원 승인에 실패했습니다."));
       },
     },
   });
@@ -111,8 +112,8 @@ const ApprovalItem = ({
         toast.success("회원이 거절되었습니다.");
         await invalidateQueries();
       },
-      onError: () => {
-        toast.error("회원 거절에 실패했습니다.");
+      onError: (error) => {
+        toast.error(extractMessage(error, "회원 거절에 실패했습니다."));
       },
     },
   });

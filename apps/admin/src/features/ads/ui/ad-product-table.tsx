@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import type { v2AdminModel } from "@packages/api/model";
 import { toast } from "sonner";
 
@@ -12,11 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import {
-  getAdMutationErrorMessage,
-  useDeleteAdProduct,
-  useUpdateAdProduct,
-} from "../api";
+import { useDeleteAdProduct, useUpdateAdProduct } from "../api";
 import { placementLabel } from "../model/placements";
 
 type AdProduct = v2AdminModel.AdminAdProduct;
@@ -52,7 +49,7 @@ export const AdProductTable = ({ products, onEdit }: AdProductTableProps) => {
         product.isActive ? "노출을 중단했습니다." : "노출을 시작했습니다.",
       );
     } catch (error) {
-      toast.error(getAdMutationErrorMessage(error));
+      toast.error(extractMessage(error, "광고 상품을 저장하지 못했습니다."));
     }
   };
 
@@ -72,7 +69,7 @@ export const AdProductTable = ({ products, onEdit }: AdProductTableProps) => {
       await remove.mutateAsync({ adProductId: product.id });
       toast.success("광고 상품을 삭제했습니다.");
     } catch (error) {
-      toast.error(getAdMutationErrorMessage(error));
+      toast.error(extractMessage(error, "광고 상품을 삭제하지 못했습니다."));
     }
   };
 
