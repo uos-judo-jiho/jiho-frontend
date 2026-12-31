@@ -14,13 +14,23 @@ import {
 
 import { placementLabel } from "../model/placements";
 import { formatCount, formatCtr } from "../model/stats-range";
+import { AdRevenueSection } from "./ad-revenue-section";
 
 type AdStats = v2AdminModel.AdminAdStats;
 
-/** 기간 합계 · 상품/구좌별 · 일별 추이를 한 화면에 */
-export const AdStatsView = ({ stats }: { stats: AdStats }) => (
+/** 기간 합계 · 구좌별 · 상품별 · 일별 추이를 한 화면에 */
+export const AdStatsView = ({
+  stats,
+  singlePlacement = false,
+}: {
+  stats: AdStats;
+  /** 구좌 하나만 조회한 결과인지 */
+  singlePlacement?: boolean;
+}) => (
   <div className="flex flex-col gap-8">
     <SummaryCards totals={stats.totals} />
+    {/* 수수료는 구좌를 합친 값뿐이라, 한 구좌의 클릭에 맞추면 단가가 부풀려진다 */}
+    {!singlePlacement && <AdRevenueSection stats={stats} />}
     <ItemsTable items={stats.items} />
     {/* 기간이 바뀌면 "더보기" 로 연 줄 수를 처음으로 되돌린다 */}
     <DailyTable key={`${stats.from}:${stats.to}`} daily={stats.daily} />
@@ -28,11 +38,20 @@ export const AdStatsView = ({ stats }: { stats: AdStats }) => (
 );
 
 const SummaryCards = ({ totals }: { totals: AdStats["totals"] }) => (
-  <dl className="grid gap-3 sm:grid-cols-3">
+  <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
     {[
+      {
+        label: "실린 횟수",
+        value: totals.served > 0 ? formatCount(totals.served) : "–",
+      },
       { label: "노출", value: formatCount(totals.impressions) },
       { label: "클릭", value: formatCount(totals.clicks) },
-      { label: "클릭률", value: formatCtr(totals.ctr) },
+      {
+        label: "노출률 (노출 ÷ 실린 횟수)",
+        value: formatCtr(totals.viewableRate),
+      },
+      { label: "5초 이상 본 비율", value: formatCtr(totals.engagedRate) },
+      { label: "클릭률 (클릭 ÷ 노출)", value: formatCtr(totals.ctr) },
     ].map(({ label, value }) => (
       <div
         key={label}
@@ -60,6 +79,8 @@ const ItemsTable = ({ items }: { items: AdStats["items"] }) => (
             <TableHead>구좌</TableHead>
             <TableHead className="text-right">노출</TableHead>
             <TableHead className="text-right">클릭</TableHead>
+            <TableHead className="text-right">노출률</TableHead>
+            <TableHead className="text-right">5초 이상</TableHead>
             <TableHead className="text-right">클릭률</TableHead>
           </TableRow>
         </TableHeader>
@@ -79,6 +100,12 @@ const ItemsTable = ({ items }: { items: AdStats["items"] }) => (
               </TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatCount(item.clicks)}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">
+                {formatCtr(item.viewableRate)}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">
+                {formatCtr(item.engagedRate)}
               </TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatCtr(item.ctr)}

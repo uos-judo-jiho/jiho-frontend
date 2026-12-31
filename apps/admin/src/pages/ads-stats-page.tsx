@@ -38,11 +38,23 @@ export const AdsStatsPage = () => {
       <section className="flex flex-col gap-2">
         <h1 className="text-xl font-bold">제휴 광고 성과</h1>
         <p className="text-sm text-neutral-600">
-          기간 안의 노출·클릭·클릭률입니다. 오늘 발생한 기록까지 들어가며,
-          날짜는 한국 시간 기준입니다.
+          기간 안에 광고가 얼마나 보이고 눌렸는지입니다. 오늘 발생한 기록까지
+          들어가며, 날짜는 한국 시간 기준입니다.
         </p>
         <ul className="list-disc pl-5 text-xs text-neutral-500">
-          <li>노출은 광고가 화면에 절반 이상 1초 넘게 보인 경우만 셉니다.</li>
+          <li>
+            노출은 광고가 화면에 절반 이상 1초 넘게 보인 경우만 셉니다. 광고
+            업계의 조회 가능 노출(viewable impression) 기준과 같습니다.
+          </li>
+          <li>
+            노출률이 낮으면 스크롤이 광고까지 닿지 않는 것이니 자리를, 노출률은
+            높은데 클릭률이 낮으면 상품을 바꿔 보세요.
+          </li>
+          <li>
+            실린 횟수와 5초 이상 본 비율은 2027년 1월 11일부터 기록합니다. 그
+            전의 노출에는 1초가 안 되게 스친 것이 섞이고 이어서 본 글의 노출은
+            빠져 있어, 이후 숫자와 바로 견주기 어렵습니다.
+          </li>
           <li>
             광고 차단기를 쓰는 방문자의 기록은 빠질 수 있어 실제보다 적게 잡힐
             수 있습니다.
@@ -124,7 +136,7 @@ export const AdsStatsPage = () => {
             성과를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.
           </p>
         ) : (
-          <AdStatsView stats={data} />
+          <AdStatsView stats={data} singlePlacement={placement !== ""} />
         ))}
     </div>
   );
