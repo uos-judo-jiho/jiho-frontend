@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { clearDraft, draftKey, readDraft, writeDraft } from "./article-draft";
 import { EMPTY_ARTICLE_VALUES } from "./article-schema";
+import { newArticleValues } from "./new-article";
 
 const KEY = draftKey(1, "training");
 const DAY = 24 * 60 * 60 * 1000;
@@ -27,6 +28,11 @@ describe("article draft", () => {
   it("내용을 모두 지우면 저장한 글도 지운다", () => {
     writeDraft(KEY, values);
     writeDraft(KEY, { ...values, title: " ", author: "34기 홍길동" });
+    expect(localStorage.length).toBe(0);
+  });
+
+  it("미리 채워 준 제목만 있으면 저장하지 않는다", () => {
+    writeDraft(KEY, newArticleValues("training", "34기 홍길동"));
     expect(localStorage.length).toBe(0);
   });
 
