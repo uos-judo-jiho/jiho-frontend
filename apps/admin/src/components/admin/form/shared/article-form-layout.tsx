@@ -2,6 +2,7 @@ import Loading from "@/components/common/Skeletons/Loading";
 import { Badge } from "@/components/common/badge";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { FormProvider } from "react-hook-form";
@@ -38,6 +39,18 @@ export const ArticleFormLayout = ({
       icon={icon}
       badge={form.readOnly ? <Badge theme="gray">보기 전용</Badge> : null}
       className="mb-6"
+      rightElement={
+        form.boardId !== undefined &&
+        form.canEdit && (
+          <Link
+            to="/revisions"
+            search={{ boardId: form.boardId }}
+            className="text-sm whitespace-nowrap text-neutral-500 underline hover:text-neutral-800"
+          >
+            수정 이력
+          </Link>
+        )
+      }
     />
 
     {children}

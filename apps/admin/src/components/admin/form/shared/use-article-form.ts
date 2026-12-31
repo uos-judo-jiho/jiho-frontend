@@ -226,6 +226,8 @@ export const useArticleForm = ({
   const cancel = () => router.history.back();
 
   return {
+    /** 새 글과 갤러리에는 없다 */
+    boardId: isNew || gallery ? undefined : Number(data.id),
     methods,
     isNew,
     gallery,
