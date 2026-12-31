@@ -7,6 +7,7 @@ import {
   Home,
   Megaphone,
   Newspaper,
+  Trash2,
   Trophy,
   Users,
   Wallet,
@@ -143,6 +144,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
       { label: "상품 관리", path: RouterUrl.제휴광고.상품 },
       { label: "성과", path: RouterUrl.제휴광고.성과 },
     ],
+  },
+  {
+    icon: Trash2,
+    label: "휴지통",
+    path: RouterUrl.휴지통,
+    allowedRoles: GeneralAndAbove,
   },
   {
     icon: History,
