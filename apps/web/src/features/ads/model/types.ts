@@ -33,10 +33,15 @@ export type AdSlotConfig = {
   count: number;
 };
 
-export type AdLogEvent = "ad_impression" | "ad_click";
+/** 서버의 `AD_EVENTS` 와 짝이다. 각 단계의 뜻은 `use-ad-log.ts` 참고 */
+export type AdLogEvent =
+  | "ad_served"
+  | "ad_impression"
+  | "ad_engaged"
+  | "ad_click";
 
 /**
- * 광고 노출·클릭 로그.
+ * 광고 로그(실림·노출·5초 이상 봄·클릭).
  *
  * **개인을 식별할 수 있는 값을 넣지 않는다.** 회원 ID·이름·이메일은 물론,
  * 이용자를 이어 붙일 수 있는 임의 식별자(쿠키·localStorage 값)도 쓰지 않는다.

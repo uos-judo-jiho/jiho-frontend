@@ -50,7 +50,8 @@ export const AdSlot = ({ placement, boardId, className }: AdSlotProps) => {
       <div className="grid gap-2 sm:grid-cols-2">
         {products.map((product) => (
           <AffiliateCard
-            key={product.id}
+            // 다음 글로 넘어가면 카드를 새로 만들어 노출을 다시 센다
+            key={`${boardId ?? placement}:${product.id}`}
             product={product}
             placement={placement}
             boardId={boardId}
