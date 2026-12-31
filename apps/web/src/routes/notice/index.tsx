@@ -22,7 +22,7 @@ export const Route = createFileRoute("/notice/")({
   },
   head: () =>
     seoHead({
-      title: "Notice",
+      title: "공지사항",
       pathname: "/notice",
     }),
   component: NoticeIndexPage,

@@ -6,7 +6,6 @@ import { latestBoardsQueryOptions } from "@/features/content";
 import { latestNewsQueryOptions } from "@/features/news";
 import { createOrganizationData } from "@/features/seo";
 import { seoHead } from "@/features/seo/head";
-import BGImageWebp from "@/shared/lib/assets/images/background-img-group.webp";
 import { SITE } from "@/shared/config/site";
 import { HOME_NOTICE_LIMIT, HOME_TRAINING_LIMIT } from "@/widgets/home";
 import { v2Api } from "@packages/api";
@@ -43,14 +42,9 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const awards = loaderData?.awards ?? [];
     const awardTitles = awards.map((award) => award.title);
-    const description =
-      awardTitles.length > 0
-        ? awardTitles.join(", ")
-        : "서울시립대학교 유도부 지호";
-
     const structuredData = createOrganizationData({
       name: "서울시립대학교 유도부 지호",
-      description,
+      description: SITE.description,
       address: {
         addressCountry: "KR",
         addressLocality: "서울특별시",
@@ -84,9 +78,7 @@ export const Route = createFileRoute("/")({
     });
 
     return seoHead({
-      title: "Home",
-      description,
-      imgUrl: BGImageWebp,
+      title: "홈",
       pathname: "/",
       structuredData,
     });

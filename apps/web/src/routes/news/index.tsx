@@ -70,7 +70,7 @@ export const Route = createFileRoute("/news/")({
   },
   head: ({ loaderData }) =>
     seoHead({
-      title: "News",
+      title: "지호지",
       pathname: "/news",
       ...loaderData,
     }),

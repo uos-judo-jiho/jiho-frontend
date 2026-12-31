@@ -75,7 +75,7 @@ export const Route = createFileRoute("/news/$id/")({
   },
   head: ({ loaderData, params }) =>
     seoHead({
-      title: "News",
+      title: `${params.id}년 지호지`,
       pathname: `/news/${params.id}`,
       ...loaderData,
     }),

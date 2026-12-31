@@ -7,7 +7,7 @@ import { seoHead } from "@/features/seo/head";
 export const Route = createFileRoute("/waza")({
   head: () =>
     seoHead({
-      title: "waza",
+      title: "기술",
       pathname: "/waza",
     }),
   component: WazaPage,
