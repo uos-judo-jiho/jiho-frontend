@@ -34,6 +34,7 @@ import { Route as AuthNewsGalleryRouteImport } from './routes/_auth/news/gallery
 import { Route as AuthNoticeIndexRouteImport } from './routes/_auth/notice/index'
 import { Route as AuthNoticeIdRouteImport } from './routes/_auth/notice/$id'
 import { Route as AuthNoticeWriteRouteImport } from './routes/_auth/notice/write'
+import { Route as AuthRevisionsIndexRouteImport } from './routes/_auth/revisions/index'
 import { Route as AuthTrainingIndexRouteImport } from './routes/_auth/training/index'
 import { Route as AuthTrainingIdRouteImport } from './routes/_auth/training/$id'
 import { Route as AuthTrainingWriteRouteImport } from './routes/_auth/training/write'
@@ -174,6 +175,11 @@ const AuthNoticeWriteRoute = AuthNoticeWriteRouteImport.update({
   path: '/notice/write',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthRevisionsIndexRoute = AuthRevisionsIndexRouteImport.update({
+  id: '/revisions/',
+  path: '/revisions/',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthTrainingIndexRoute = AuthTrainingIndexRouteImport.update({
   id: '/training/',
   path: '/training/',
@@ -280,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/mypage/': typeof AuthMypageIndexRoute
   '/news/': typeof AuthNewsIndexRoute
   '/notice/': typeof AuthNoticeIndexRoute
+  '/revisions/': typeof AuthRevisionsIndexRoute
   '/training/': typeof AuthTrainingIndexRoute
   '/trash/': typeof AuthTrashIndexRoute
   '/users/': typeof AuthUsersIndexRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/mypage': typeof AuthMypageIndexRoute
   '/news': typeof AuthNewsIndexRoute
   '/notice': typeof AuthNoticeIndexRoute
+  '/revisions': typeof AuthRevisionsIndexRoute
   '/training': typeof AuthTrainingIndexRoute
   '/trash': typeof AuthTrashIndexRoute
   '/users': typeof AuthUsersIndexRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/_auth/mypage/': typeof AuthMypageIndexRoute
   '/_auth/news/': typeof AuthNewsIndexRoute
   '/_auth/notice/': typeof AuthNoticeIndexRoute
+  '/_auth/revisions/': typeof AuthRevisionsIndexRoute
   '/_auth/training/': typeof AuthTrainingIndexRoute
   '/_auth/trash/': typeof AuthTrashIndexRoute
   '/_auth/users/': typeof AuthUsersIndexRoute
@@ -405,6 +414,7 @@ export interface FileRouteTypes {
     | '/mypage/'
     | '/news/'
     | '/notice/'
+    | '/revisions/'
     | '/training/'
     | '/trash/'
     | '/users/'
@@ -445,6 +455,7 @@ export interface FileRouteTypes {
     | '/mypage'
     | '/news'
     | '/notice'
+    | '/revisions'
     | '/training'
     | '/trash'
     | '/users'
@@ -487,6 +498,7 @@ export interface FileRouteTypes {
     | '/_auth/mypage/'
     | '/_auth/news/'
     | '/_auth/notice/'
+    | '/_auth/revisions/'
     | '/_auth/training/'
     | '/_auth/trash/'
     | '/_auth/users/'
@@ -682,6 +694,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthNoticeWriteRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/revisions/': {
+      id: '/_auth/revisions/'
+      path: '/revisions'
+      fullPath: '/revisions/'
+      preLoaderRoute: typeof AuthRevisionsIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/training/': {
       id: '/_auth/training/'
       path: '/training'
@@ -816,6 +835,7 @@ interface AuthRouteChildren {
   AuthMypageIndexRoute: typeof AuthMypageIndexRoute
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
   AuthNoticeIndexRoute: typeof AuthNoticeIndexRoute
+  AuthRevisionsIndexRoute: typeof AuthRevisionsIndexRoute
   AuthTrainingIndexRoute: typeof AuthTrainingIndexRoute
   AuthTrashIndexRoute: typeof AuthTrashIndexRoute
   AuthUsersIndexRoute: typeof AuthUsersIndexRoute
@@ -855,6 +875,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthMypageIndexRoute: AuthMypageIndexRoute,
   AuthNewsIndexRoute: AuthNewsIndexRoute,
   AuthNoticeIndexRoute: AuthNoticeIndexRoute,
+  AuthRevisionsIndexRoute: AuthRevisionsIndexRoute,
   AuthTrainingIndexRoute: AuthTrainingIndexRoute,
   AuthTrashIndexRoute: AuthTrashIndexRoute,
   AuthUsersIndexRoute: AuthUsersIndexRoute,

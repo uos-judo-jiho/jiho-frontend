@@ -28,6 +28,7 @@ export const RouterUrl = {
   },
   변경이력: "/audit-logs",
   휴지통: "/trash",
+  수정이력: "/revisions",
   제휴광고: {
     상품: "/ads",
     등록: "/ads/new",
@@ -72,6 +73,7 @@ export const RouteLabels: Record<string, string> = {
   ads: "제휴 광고",
   "audit-logs": "변경 이력",
   trash: "휴지통",
+  revisions: "수정 이력",
   stats: "성과",
   new: "새 상품 등록",
   videos: "영상 라벨링",
