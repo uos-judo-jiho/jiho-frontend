@@ -1,3 +1,4 @@
+import { RecentParticipants } from "@/features/board";
 import { ParticipantSelect } from "@/features/user/ui/participant-select";
 import { useController } from "react-hook-form";
 import type { ArticleFormValues } from "../../lib/article-schema";
@@ -34,6 +35,9 @@ export const ParticipantField = ({
           입력하고 Enter 를 누르면 그대로 추가됩니다.
         </small>
       </div>
+      {!disabled && (
+        <RecentParticipants value={field.value} onChange={field.onChange} />
+      )}
       <ParticipantSelect
         value={field.value}
         onChange={field.onChange}

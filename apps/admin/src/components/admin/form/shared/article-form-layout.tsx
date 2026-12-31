@@ -35,6 +35,15 @@ export const ArticleFormLayout = ({
   footer,
 }: ArticleFormLayoutProps) => (
   <FormProvider {...form.methods}>
+    {/* 좁은 화면의 새 글에는 사이드바와 경로 표시가 없어 나갈 길을 둔다 */}
+    {form.isNew && (
+      <Link
+        to=".."
+        className="mb-4 inline-block text-sm text-neutral-500 hover:text-neutral-800 md:hidden"
+      >
+        ← 목록
+      </Link>
+    )}
     <PageHeader
       title={title}
       icon={icon}
