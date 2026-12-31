@@ -71,7 +71,7 @@ export const ArticleFormLayout = ({
     {form.restoredAt !== undefined && (
       <div
         role="status"
-        className="mb-4 flex items-center justify-between gap-4 rounded-md bg-gray-100 px-4 py-3 text-sm"
+        className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md bg-gray-100 px-4 py-3 text-sm"
       >
         <span>{formatSavedAt(form.restoredAt)}에 쓰던 글을 불러왔습니다.</span>
         <Button
