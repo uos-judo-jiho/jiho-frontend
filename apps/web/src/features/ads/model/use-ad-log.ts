@@ -1,17 +1,18 @@
 import { v2Api } from "@packages/api";
-import { useCallback, useRef } from "react";
-import { useImpressionRef } from "react-simplikit";
+import { type MouseEvent, useEffect, useRef } from "react";
 
 import type { AdLogEvent, AdLogPayload, AdLogTarget } from "./types";
-
-/** 노출로 인정하는 최소 노출 면적 비율. */
-const IMPRESSION_RATIO = 0.5;
-
-/** 노출로 인정하는 최소 체류 시간(ms). 스크롤로 스쳐 지난 것은 세지 않는다. */
-const IMPRESSION_DWELL_MS = 1000;
+import { trackAdView } from "./view-tracker";
 
 /** `--breakpoint-md` 와 같은 값. 기기 구분에만 쓴다. */
 const DESKTOP_MIN_WIDTH = 860;
+
+const API_EVENT = {
+  ad_served: "served",
+  ad_impression: "impression",
+  ad_engaged: "engaged",
+  ad_click: "click",
+} as const satisfies Record<AdLogEvent, string>;
 
 type Gtag = (
   command: "event",
@@ -26,7 +27,7 @@ type Gtag = (
 const getGtag = () => (window as unknown as { gtag?: Gtag }).gtag;
 
 /**
- * 광고 노출·클릭 로그 한 건을 보낸다.
+ * 광고 로그 한 건을 보낸다.
  *
  * 집계의 주 저장소는 **우리 API**(`POST /v2/ads/events`)다. GA4 는 원시 데이터를
  * 돌려주지 않아 "어느 글에서 어느 상품이 눌렸나"를 질의할 수 없어서, 그 질문에
@@ -63,7 +64,7 @@ const sendAdLog = (event: AdLogEvent, target: AdLogTarget) => {
   void v2Api
     .createAdEvent({
       adProductId: payload.productId,
-      event: event === "ad_click" ? "click" : "impression",
+      event: API_EVENT[event],
       placement: payload.placement,
       path: payload.path,
       boardId: payload.boardId,
@@ -72,6 +73,9 @@ const sendAdLog = (event: AdLogEvent, target: AdLogTarget) => {
     .catch(() => {
       // 집계 유실은 받아들인다 — 광고 로그 때문에 화면이 흔들리지 않게 한다
     });
+
+  // 실림·5초는 우리 집계에만 둔다. GA4 에는 방문 흐름과 맞춰 볼 노출·클릭이면 충분하다
+  if (event === "ad_served" || event === "ad_engaged") return;
 
   getGtag()?.("event", event, {
     ad_placement: payload.placement,
@@ -83,42 +87,56 @@ const sendAdLog = (event: AdLogEvent, target: AdLogTarget) => {
 };
 
 /**
- * 광고 노출 집계.
+ * 광고 카드 하나의 집계. 돌려주는 값을 카드 링크에 그대로 펼친다.
  *
- * 돌려주는 ref 를 광고 카드에 붙이면, 카드가 절반 이상 1초 넘게 보인 시점에
- * 노출 한 건을 보낸다.
+ * 카드가 그려질 때마다 단계별로 한 번씩만 보낸다: 실림 → 노출(절반 이상 1초) →
+ * 5초 이상 봄. 클릭은 누를 때마다 보낸다. 링크의 기본 동작(새 탭)은 막지 않는다.
  *
- * 관측은 `react-simplikit` 의 `useImpressionRef` 에 맡긴다 — 직접 쓰면
- * IntersectionObserver 생성·정리, "1초를 채우기 전에 화면을 벗어나면 타이머
- * 취소", SSR 에서 observer 를 만들지 않기를 모두 들고 있어야 하는데 그게 이
- * 훅의 일이다.
- *
- * **한 번만 보내는 것은 우리 몫이다.** `onImpressionStart` 는 화면에 다시
- * 들어오면 또 불리므로, 스크롤을 오르내릴 때 같은 노출이 여러 번 세어지지
- * 않게 ref 로 한 번 보냈는지 기억한다.
+ * **글이 바뀌면 카드를 새로 만들어야 한다**(`AdSlot` 의 `key`). 다음 글로 넘어갈 때
+ * 라우터가 화면을 재사용하므로, 그러지 않으면 두 번째 글부터 노출이 빠진다.
  */
-export const useAdImpression = ({
-  placement,
-  productId,
-  boardId,
-}: AdLogTarget) => {
-  const sent = useRef(false);
+export const useAdLog = ({ placement, productId, boardId }: AdLogTarget) => {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const servedSent = useRef(false);
+  const impressionSent = useRef(false);
 
-  return useImpressionRef<HTMLAnchorElement>({
-    areaThreshold: IMPRESSION_RATIO,
-    timeThreshold: IMPRESSION_DWELL_MS,
-    onImpressionStart: () => {
-      if (sent.current) return;
+  const log = (event: AdLogEvent) =>
+    sendAdLog(event, { placement, productId, boardId });
 
-      sent.current = true;
-      sendAdLog("ad_impression", { placement, productId, boardId });
+  const logImpression = () => {
+    if (impressionSent.current) return;
+    impressionSent.current = true;
+    log("ad_impression");
+  };
+
+  useEffect(() => {
+    if (!ref.current) return;
+
+    // 개발 모드의 StrictMode 는 이 효과를 두 번 돌린다
+    if (!servedSent.current) {
+      servedSent.current = true;
+      log("ad_served");
+    }
+    return trackAdView(ref.current, {
+      onViewable: logImpression,
+      onEngaged: () => log("ad_engaged"),
+    });
+    // 대상이 바뀌면 카드가 새로 만들어지므로 처음 한 번이면 된다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** 1초가 되기 전에 눌렀어도 본 것이다 (MRC: 클릭은 노출로 인정) */
+  const logClick = () => {
+    logImpression();
+    log("ad_click");
+  };
+
+  return {
+    ref,
+    onClick: logClick,
+    // 가운데 버튼(새 탭으로 열기)은 click 이 아니라 auxclick 으로 온다
+    onAuxClick: (event: MouseEvent) => {
+      if (event.button === 1) logClick();
     },
-  });
+  };
 };
-
-/** 광고 클릭 집계. 링크의 기본 동작(새 탭 열기)은 막지 않는다. */
-export const useAdClickLog = ({ placement, productId, boardId }: AdLogTarget) =>
-  useCallback(
-    () => sendAdLog("ad_click", { placement, productId, boardId }),
-    [placement, productId, boardId],
-  );
