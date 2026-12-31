@@ -48,8 +48,8 @@ export const AlbumPage = () => {
           }
         />
 
-        {album.items.map((year) => (
-          <AlbumYear key={year.year} year={year} />
+        {album.items.map((year, i) => (
+          <AlbumYear key={year.year} year={year} first={i === 0} />
         ))}
       </div>
     </PageShell>
@@ -77,11 +77,16 @@ const mergeImages = (
   return [...preview, ...all.filter((image) => !shown.has(image.originSrc))];
 };
 
+/** 첫 화면에 보이는 사진 수 (넓은 화면에서 두 줄) */
+const FIRST_SCREEN_IMAGES = 8;
+
 type AlbumYearProps = {
   year: v2ApiModel.GalleryYear;
+  /** 맨 위에 놓이는 해 */
+  first: boolean;
 };
 
-const AlbumYear = ({ year }: AlbumYearProps) => {
+const AlbumYear = ({ year, first }: AlbumYearProps) => {
   const [expanded, setExpanded] = useState(false);
 
   // 펼치기 전에는 요청하지 않는다. 서버 렌더에서도 항상 접힌 상태이므로
@@ -114,6 +119,7 @@ const AlbumYear = ({ year }: AlbumYearProps) => {
             blurDataUrl={image.blurDataUrl}
             alt={alt}
             aspect="square"
+            priority={first && index < FIRST_SCREEN_IMAGES}
             imageClassName="transition-transform duration-500 ease-brand group-hover:scale-[1.05]"
           />
           <span className="sr-only">크게 보기</span>

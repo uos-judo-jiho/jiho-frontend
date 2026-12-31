@@ -112,6 +112,7 @@ export const MediaCarousel = ({
               alt={`${label} — 사진 ${i + 1}`}
               fit="contain"
               priority={i === 0}
+              near={Math.abs(i - index) <= 1}
               className="h-[min(68svh,34rem)] w-full bg-inverse"
             />
           </li>
