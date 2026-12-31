@@ -1,6 +1,5 @@
 import NewsForm from "@/components/admin/form/NewsForm";
 import { useBoardDetail } from "@/features/board";
-import { ReactionStatus } from "@/features/reaction";
 import { useParams } from "@tanstack/react-router";
 
 const NewsDetail = () => {
@@ -10,12 +9,7 @@ const NewsDetail = () => {
   // 목록을 통째로 내려받을 이유가 없어졌다 (api#41).
   const { data: article } = useBoardDetail(Number(id));
 
-  return (
-    <div className="flex flex-col gap-4">
-      <ReactionStatus boardId={article.id} />
-      <NewsForm data={article} />
-    </div>
-  );
+  return <NewsForm data={article} />;
 };
 
 export default NewsDetail;

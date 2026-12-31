@@ -1,6 +1,7 @@
 import Loading from "@/components/common/Skeletons/Loading";
 import { Badge } from "@/components/common/badge";
 import { PageHeader } from "@/components/layouts/PageHeader";
+import { LikeCount } from "@/features/reaction";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
@@ -40,15 +41,19 @@ export const ArticleFormLayout = ({
       badge={form.readOnly ? <Badge theme="gray">보기 전용</Badge> : null}
       className="mb-6"
       rightElement={
-        form.boardId !== undefined &&
-        form.canEdit && (
-          <Link
-            to="/revisions"
-            search={{ boardId: form.boardId }}
-            className="text-sm whitespace-nowrap text-neutral-500 underline hover:text-neutral-800"
-          >
-            수정 이력
-          </Link>
+        form.boardId !== undefined && (
+          <div className="flex items-center gap-4 text-sm whitespace-nowrap text-neutral-500">
+            <LikeCount boardId={form.boardId} />
+            {form.canEdit && (
+              <Link
+                to="/revisions"
+                search={{ boardId: form.boardId }}
+                className="underline hover:text-neutral-800"
+              >
+                수정 이력
+              </Link>
+            )}
+          </div>
         )
       }
     />

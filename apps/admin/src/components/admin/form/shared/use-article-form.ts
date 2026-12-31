@@ -1,10 +1,11 @@
+import { focusField } from "@/shared/lib/focus-field";
 import { openConfirmDialog } from "@/components/common/Modals";
 import { useInvalidateBoards } from "@/features/board";
 import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
 import { v2Admin } from "@packages/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, useRouter } from "@tanstack/react-router";
-import { useForm } from "react-hook-form";
+import { type FieldErrors, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
   EMPTY_ARTICLE_VALUES,
@@ -24,6 +25,21 @@ export type UseArticleFormOptions = {
   data?: ArticleInfoType;
   /** 갤러리 모드. 게시글이 아니라 연도별 사진만 저장한다. */
   gallery?: boolean;
+};
+
+/** 화면에 놓인 순서 */
+const FIELD_ORDER = [
+  "author",
+  "title",
+  "tags",
+  "dateTime",
+  "description",
+] as const satisfies (keyof ArticleFormValues)[];
+
+/** 비었거나 잘못된 첫 항목으로 화면과 커서를 옮긴다 */
+const focusFirstInvalid = (errors: FieldErrors<ArticleFormValues>) => {
+  const field = FIELD_ORDER.find((name) => errors[name]);
+  if (field) focusField(field);
 };
 
 /**
@@ -60,6 +76,8 @@ export const useArticleForm = ({
     : meData.user.email;
 
   const methods = useForm<ArticleFormValues>({
+    // 달력·마크다운 편집기에는 기본 포커스가 닿지 않아 아래 onInvalid 가 직접 옮긴다
+    shouldFocusError: false,
     resolver: zodResolver(gallery ? galleryFormSchema : articleFormSchema),
     defaultValues: data ?? {
       ...EMPTY_ARTICLE_VALUES,
@@ -198,7 +216,7 @@ export const useArticleForm = ({
     }
 
     updateBoardMutation.mutate({ boardId, data: toBoardPayload(values) });
-  });
+  }, focusFirstInvalid);
 
   const remove = async () => {
     const confirmed = await openConfirmDialog({

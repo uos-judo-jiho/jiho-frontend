@@ -35,7 +35,7 @@ function TrainingLogForm({ data }: TrainingLogFormProps) {
       form={form}
       title={article ? "훈련일지 수정" : "훈련일지 글쓰기"}
       icon={BookOpen}
-      footer={<ArticlePreview titles={["작성자", "참여 인원", "훈련 날짜"]} />}
+      footer={<ArticlePreview type="training" />}
     >
       <FormContainer>
         <div>

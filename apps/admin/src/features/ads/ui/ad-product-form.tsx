@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { focusField } from "@/shared/lib/focus-field";
 
 import {
   getAdMutationErrorMessage,
@@ -156,7 +157,10 @@ export const AdProductForm = ({
     setSubmitted(true);
 
     // 서버도 거부하지만, 어느 칸이 문제인지 바로 보이게 여기서 먼저 막는다
-    if (form.placements.length === 0) return;
+    if (form.placements.length === 0) {
+      focusField("placements");
+      return;
+    }
 
     const body = {
       name: form.name.trim(),
@@ -254,7 +258,7 @@ export const AdProductForm = ({
         </Field>
 
         {/* <label> 로 감싸지 않는다 — 라벨을 누르면 안쪽 첫 버튼(칩의 ✕)이 눌린다 */}
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5" data-field="placements">
           <span id={placementsLabelId} className="text-sm font-medium">
             구좌
           </span>

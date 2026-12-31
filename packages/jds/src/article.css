@@ -1,0 +1,169 @@
+/**
+ * 게시글 본문의 모양 — 공개 사이트와 관리자 미리보기가 함께 쓴다.
+ *
+ * 색·크기는 `tokens.css` 에서만 가져온다. 앱마다 전역 제목·문단 스타일이 달라도
+ * 같은 모양이 나오도록, 본문에 필요한 값은 물려받지 않고 여기서 모두 정한다.
+ * 앱에서 `layer(components)` 로 가져온다.
+ */
+.jds-article {
+  color: var(--jd-ink);
+  font-family: var(--jd-font-sans);
+  font-size: var(--jd-text-body);
+  line-height: var(--jd-leading-body);
+  letter-spacing: var(--jd-tracking-body);
+}
+
+/* 한글은 어절 단위로 줄바꿈해야 읽힌다 */
+.jds-article :is(h1, h2, h3, h4, h5, h6, p, li, blockquote) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 제목 */
+.jds-article :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: var(--jd-leading-heading);
+  letter-spacing: var(--jd-tracking-heading);
+  text-wrap: balance;
+}
+.jds-article h1 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--jd-ink-strong);
+  font-size: var(--jd-text-heading);
+}
+.jds-article h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--jd-ink-strong);
+  font-size: var(--jd-text-subheading);
+  line-height: var(--jd-leading-tight);
+}
+.jds-article h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: var(--jd-text-lead);
+  line-height: var(--jd-leading-body);
+  letter-spacing: var(--jd-tracking-body);
+}
+.jds-article h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.jds-article :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+/* 문단 */
+.jds-article p {
+  margin-block: 1rem;
+}
+.jds-article p:first-child {
+  margin-top: 0;
+}
+.jds-article p:last-child {
+  margin-bottom: 0;
+}
+
+/* 목록 */
+.jds-article :is(ul, ol) {
+  margin-block: 1rem;
+  padding-left: 1.5rem;
+}
+.jds-article ul {
+  list-style-type: disc;
+}
+.jds-article ol {
+  list-style-type: decimal;
+}
+.jds-article li {
+  margin-block: 0.25rem;
+  padding-left: 0.25rem;
+}
+.jds-article li::marker {
+  color: var(--jd-ink-faint);
+}
+
+/* 인용 */
+.jds-article blockquote {
+  margin-block: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--jd-accent);
+  color: var(--jd-ink-muted);
+}
+
+/* 코드 */
+.jds-article code {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--jd-radius-xs);
+  background-color: var(--jd-surface-subtle);
+  font-family: var(--jd-font-mono);
+  font-size: 0.9em;
+}
+.jds-article pre {
+  margin-block: 1.25rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: var(--jd-radius-md);
+  background-color: var(--jd-surface-subtle);
+  font-family: var(--jd-font-mono);
+}
+.jds-article pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+/* 링크 */
+.jds-article a {
+  color: var(--jd-accent-strong);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--jd-accent) 50%, transparent);
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .jds-article a:hover {
+    text-decoration-color: var(--jd-accent-strong);
+  }
+}
+
+/* 표 */
+.jds-article table {
+  width: 100%;
+  margin-block: 1.25rem;
+  border-collapse: collapse;
+  font-size: var(--jd-text-caption);
+  line-height: var(--jd-leading-tight);
+}
+.jds-article :is(th, td) {
+  padding: 0.5rem 0.75rem;
+}
+.jds-article th {
+  border-bottom: 1px solid var(--jd-line-strong);
+  font-weight: 600;
+  text-align: left;
+}
+.jds-article td {
+  border-bottom: 1px solid var(--jd-line-subtle);
+  vertical-align: top;
+}
+
+/* 기타 */
+.jds-article hr {
+  margin-block: 2rem;
+  border: 0;
+  border-top: 1px solid var(--jd-line);
+}
+.jds-article img {
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.25rem;
+  border-radius: var(--jd-radius-md);
+}
+.jds-article strong {
+  color: var(--jd-ink-strong);
+  font-weight: 700;
+}
+.jds-article em {
+  font-style: italic;
+}

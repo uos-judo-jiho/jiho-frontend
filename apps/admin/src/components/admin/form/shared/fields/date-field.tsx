@@ -33,7 +33,7 @@ export const DateField = ({
   } = useController({ control, name: "dateTime" });
 
   return (
-    <InputContainer>
+    <InputContainer data-field="dateTime">
       <StyledLabel htmlFor="date" aria-required="true">
         {label}
       </StyledLabel>

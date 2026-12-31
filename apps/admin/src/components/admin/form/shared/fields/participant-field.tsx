@@ -25,7 +25,7 @@ export const ParticipantField = ({
   });
 
   return (
-    <InputContainer>
+    <InputContainer data-field="tags">
       <StyledLabel htmlFor="participant-search">참여 인원</StyledLabel>
       <hr className="my-2" />
       <div className="mb-2">

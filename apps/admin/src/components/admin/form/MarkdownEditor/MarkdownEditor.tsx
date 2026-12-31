@@ -2,7 +2,7 @@ import { HelpMarkdown } from "@/components/admin/form/Help/HelpMarkdown";
 import { Button } from "@/components/ui/button";
 import { useFileUpload } from "@/shared/hooks/useFileUpload";
 import { cn } from "@/shared/lib/utils";
-import "@uiw/react-markdown-preview/markdown.css";
+import { ArticleBody } from "@packages/jds/article";
 import MDEditor from "@uiw/react-md-editor";
 import "@uiw/react-md-editor/markdown-editor.css";
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +13,9 @@ type MarkdownEditorProps = {
   onChange: (value: string) => void;
   disabled?: boolean;
   placeholder?: string;
+  /** 입력 textarea 의 id. 라벨과 오류 이동이 쓴다 */
+  id?: string;
+  invalid?: boolean;
 };
 
 type EditorMode = "edit" | "preview" | "live";
@@ -38,6 +41,8 @@ export const MarkdownEditor = ({
   onChange,
   disabled = false,
   placeholder,
+  id,
+  invalid = false,
 }: MarkdownEditorProps) => {
   const [mode, setMode] = useState<EditorMode>("live");
   const [isDragOver, setIsDragOver] = useState(false);
@@ -144,7 +149,7 @@ export const MarkdownEditor = ({
   if (disabled) {
     return (
       <div className="markdown-editor-styles w-full">
-        <MDEditor.Markdown source={value} />
+        <ArticleBody content={value} />
         <CharacterCount value={value} />
       </div>
     );
@@ -205,7 +210,11 @@ export const MarkdownEditor = ({
           // 맞춘다. 여기서 px 를 박으면 그 높이를 넘는 아래쪽 클릭이 textarea 를
           // 비켜 가 캐럿이 잡히지 않는다 — 긴 글에서 "아래를 눌러도 커서가 안
           // 간다" 던 원인이다
-          textareaProps={{ placeholder }}
+          textareaProps={{ id, placeholder, "aria-invalid": invalid }}
+          // 기본 프리뷰(GitHub 모양) 대신 공개 사이트와 같은 본문을 그린다
+          components={{
+            preview: (source) => <ArticleBody content={source} />,
+          }}
           data-color-mode="light"
         />
       </div>

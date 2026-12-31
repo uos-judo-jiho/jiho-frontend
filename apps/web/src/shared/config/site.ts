@@ -1,7 +1,7 @@
 /**
  * 사이트 단위 상수.
  *
- * 색·폰트 크기는 여기 두지 않는다 — 그건 전부 app/styles/tokens.css 소관이다.
+ * 색·폰트 크기는 여기 두지 않는다 — 그건 전부 packages/jds 의 tokens.css 소관이다.
  * (기존 `shared/lib/constant` 는 색 hex 를 JS 로도 들고 있어서 CSS 토큰과
  *  이중 관리되고 있었다)
  */

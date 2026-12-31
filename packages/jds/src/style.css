@@ -5,7 +5,7 @@
  * 유틸리티가 언제나 이긴다.
  */
 
-/* 색은 앱의 선 토큰을 따른다 — web 은 --jd-line, admin 은 --border, 둘 다 없으면
+/* 색은 앱의 선 토큰을 따른다 — admin 은 --border, web 은 --jd-line, 둘 다 없으면
    글자색. preflight 가 <hr> 에 주는 윗선은 지우고 배경색으로 그린다 */
 .jds-border {
   flex-shrink: 0;
@@ -13,7 +13,7 @@
   height: var(--jds-border-size);
   margin: 0;
   border: 0;
-  background-color: var(--jd-line, var(--border, currentcolor));
+  background-color: var(--border, var(--jd-line, currentcolor));
 }
 
 /* flex 행 안에서 stretch 로 높이를 채운다 */

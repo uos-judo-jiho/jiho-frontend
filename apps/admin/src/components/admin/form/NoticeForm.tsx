@@ -26,7 +26,7 @@ function NoticeForm({ data }: NoticeFormProps) {
       form={form}
       title={data ? "공지사항 수정" : "공지사항 글쓰기"}
       icon={Bell}
-      footer={<ArticlePreview titles={["작성자", "태그", "작성일"]} />}
+      footer={<ArticlePreview type="notice" />}
     >
       <FormContainer>
         <div>

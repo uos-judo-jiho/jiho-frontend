@@ -26,7 +26,7 @@ function NewsForm({ data }: NewsFormProps) {
       form={form}
       title={data ? "지호지 수정" : "지호지 글쓰기"}
       icon={Newspaper}
-      footer={<ArticlePreview titles={["작성자", "카테고리", "작성일"]} />}
+      footer={<ArticlePreview type="news" />}
     >
       <FormContainer>
         <div>

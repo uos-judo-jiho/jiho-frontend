@@ -135,7 +135,7 @@ make promises the code has to keep:
 ### Design system
 
 **All** colors, type sizes, spacing, radii, shadows, and easings live in
-`src/app/styles/tokens.css` as `--jd-*` raw tokens. `src/app/index.css` maps them
+`packages/jds/src/tokens.css` as `--jd-*` raw tokens. `src/app/index.css` maps them
 through `@theme` into Tailwind utilities (`text-ink`, `bg-surface`,
 `border-line`, `text-heading`, `px-gutter`, `ease-brand`, …).
 
