@@ -112,7 +112,7 @@ export const useArticleForm = ({
     mutation: {
       onSuccess: async () => {
         await invalidateList();
-        toast.success("게시물이 성공적으로 삭제되었습니다.");
+        toast.success("게시물을 휴지통으로 옮겼습니다.");
         navigate({ href: `/${type}` });
       },
       onError: (error) => {
@@ -203,7 +203,8 @@ export const useArticleForm = ({
   const remove = async () => {
     const confirmed = await openConfirmDialog({
       title: "게시물 삭제",
-      description: "게시물을 삭제할까요? 삭제한 뒤에는 되돌릴 수 없습니다.",
+      description:
+        "게시물을 삭제할까요? 30일 안에는 휴지통에서 되살릴 수 있습니다.",
       confirmText: "삭제",
       destructive: true,
     });

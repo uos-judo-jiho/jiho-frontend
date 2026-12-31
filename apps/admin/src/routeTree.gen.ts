@@ -37,6 +37,7 @@ import { Route as AuthNoticeWriteRouteImport } from './routes/_auth/notice/write
 import { Route as AuthTrainingIndexRouteImport } from './routes/_auth/training/index'
 import { Route as AuthTrainingIdRouteImport } from './routes/_auth/training/$id'
 import { Route as AuthTrainingWriteRouteImport } from './routes/_auth/training/write'
+import { Route as AuthTrashIndexRouteImport } from './routes/_auth/trash/index'
 import { Route as AuthUsersIndexRouteImport } from './routes/_auth/users/index'
 import { Route as AuthUsersIdRouteImport } from './routes/_auth/users/$id'
 import { Route as AuthVideosIndexRouteImport } from './routes/_auth/videos/index'
@@ -188,6 +189,11 @@ const AuthTrainingWriteRoute = AuthTrainingWriteRouteImport.update({
   path: '/training/write',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthTrashIndexRoute = AuthTrashIndexRouteImport.update({
+  id: '/trash/',
+  path: '/trash/',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthUsersIndexRoute = AuthUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
@@ -275,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/news/': typeof AuthNewsIndexRoute
   '/notice/': typeof AuthNoticeIndexRoute
   '/training/': typeof AuthTrainingIndexRoute
+  '/trash/': typeof AuthTrashIndexRoute
   '/users/': typeof AuthUsersIndexRoute
   '/videos/': typeof AuthVideosIndexRoute
   '/news/$year/$id': typeof AuthNewsYearIdRoute
@@ -314,6 +321,7 @@ export interface FileRoutesByTo {
   '/news': typeof AuthNewsIndexRoute
   '/notice': typeof AuthNoticeIndexRoute
   '/training': typeof AuthTrainingIndexRoute
+  '/trash': typeof AuthTrashIndexRoute
   '/users': typeof AuthUsersIndexRoute
   '/videos': typeof AuthVideosIndexRoute
   '/news/$year/$id': typeof AuthNewsYearIdRoute
@@ -356,6 +364,7 @@ export interface FileRoutesById {
   '/_auth/news/': typeof AuthNewsIndexRoute
   '/_auth/notice/': typeof AuthNoticeIndexRoute
   '/_auth/training/': typeof AuthTrainingIndexRoute
+  '/_auth/trash/': typeof AuthTrashIndexRoute
   '/_auth/users/': typeof AuthUsersIndexRoute
   '/_auth/videos/': typeof AuthVideosIndexRoute
   '/_auth/news/$year/$id': typeof AuthNewsYearIdRoute
@@ -397,6 +406,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/notice/'
     | '/training/'
+    | '/trash/'
     | '/users/'
     | '/videos/'
     | '/news/$year/$id'
@@ -436,6 +446,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/notice'
     | '/training'
+    | '/trash'
     | '/users'
     | '/videos'
     | '/news/$year/$id'
@@ -477,6 +488,7 @@ export interface FileRouteTypes {
     | '/_auth/news/'
     | '/_auth/notice/'
     | '/_auth/training/'
+    | '/_auth/trash/'
     | '/_auth/users/'
     | '/_auth/videos/'
     | '/_auth/news/$year/$id'
@@ -691,6 +703,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthTrainingWriteRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/trash/': {
+      id: '/_auth/trash/'
+      path: '/trash'
+      fullPath: '/trash/'
+      preLoaderRoute: typeof AuthTrashIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/users/': {
       id: '/_auth/users/'
       path: '/users'
@@ -798,6 +817,7 @@ interface AuthRouteChildren {
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
   AuthNoticeIndexRoute: typeof AuthNoticeIndexRoute
   AuthTrainingIndexRoute: typeof AuthTrainingIndexRoute
+  AuthTrashIndexRoute: typeof AuthTrashIndexRoute
   AuthUsersIndexRoute: typeof AuthUsersIndexRoute
   AuthVideosIndexRoute: typeof AuthVideosIndexRoute
   AuthNewsYearIdRoute: typeof AuthNewsYearIdRoute
@@ -836,6 +856,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthNewsIndexRoute: AuthNewsIndexRoute,
   AuthNoticeIndexRoute: AuthNoticeIndexRoute,
   AuthTrainingIndexRoute: AuthTrainingIndexRoute,
+  AuthTrashIndexRoute: AuthTrashIndexRoute,
   AuthUsersIndexRoute: AuthUsersIndexRoute,
   AuthVideosIndexRoute: AuthVideosIndexRoute,
   AuthNewsYearIdRoute: AuthNewsYearIdRoute,
