@@ -4,17 +4,26 @@ import { describe, expect, it } from "vitest";
 
 import { AdStatsView } from "./ad-stats-view";
 
+/** 실림·5초 기록이 없는 기간의 값 */
+const UNMEASURED = {
+  served: 0,
+  engaged: 0,
+  viewableRate: null,
+  engagedRate: null,
+};
+
 const day = (date: string, impressions = 10) => ({
   date,
   impressions,
   clicks: 1,
   ctr: 10,
+  ...UNMEASURED,
 });
 
 const stats = (dates: string[]) => ({
   from: dates[0],
   to: dates.at(-1)!,
-  totals: { impressions: 0, clicks: 0, ctr: null },
+  totals: { impressions: 0, clicks: 0, ctr: null, ...UNMEASURED },
   items: [],
   daily: dates.map((date) => day(date)),
 });
@@ -64,5 +73,47 @@ describe("일별 추이", () => {
     render(<AdStatsView stats={stats(DATES)} />);
     expect(dailyRows()[0].querySelectorAll("[aria-hidden]")).toHaveLength(0);
     expect(dailyRows()[0].textContent).toContain("10");
+  });
+});
+
+describe("구좌별 성과와 수수료", () => {
+  it("수수료를 적으면 단가와 구좌별 추정 수수료가 나온다", async () => {
+    const item = {
+      ...UNMEASURED,
+      adProductId: 1,
+      productName: "테이프",
+      ctr: 2,
+    };
+    render(
+      <AdStatsView
+        stats={{
+          ...stats(DATES),
+          totals: { ...UNMEASURED, impressions: 1000, clicks: 40, ctr: 4 },
+          items: [
+            {
+              ...item,
+              placement: "article-end",
+              impressions: 600,
+              clicks: 30,
+            },
+            { ...item, placement: "waza-end", impressions: 400, clicks: 10 },
+          ],
+        }}
+      />,
+    );
+    expect(screen.queryByText("추정 수수료")).toBeNull();
+
+    await userEvent.type(screen.getByLabelText("수수료 (원)"), "3,000");
+    await userEvent.type(screen.getByLabelText("구매 건수 (선택)"), "3");
+
+    const section = within(
+      screen
+        .getByRole("heading", { name: "구좌별 성과와 수수료" })
+        .closest("section")!,
+    );
+    // 1,000회당 3,000원 · 클릭당 75원 · 전환율 7.5% · 구좌별 2,250원 / 750원
+    for (const text of ["3,000원", "75원", "7.50%", "2,250원", "750원"]) {
+      expect(section.getByText(text)).toBeTruthy();
+    }
   });
 });
