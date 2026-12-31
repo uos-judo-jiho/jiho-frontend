@@ -23,7 +23,7 @@ export const AuthorField = ({
   } = useFormContext<ArticleFormValues>();
 
   return (
-    <InputContainer>
+    <InputContainer data-field="author">
       <StyledLabel htmlFor="author" aria-required="true">
         작성자
       </StyledLabel>

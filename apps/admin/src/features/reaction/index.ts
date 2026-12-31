@@ -4,4 +4,4 @@ export {
   useBulkBoardReactions,
 } from "./api";
 export { ReactionCount } from "./ui/reaction-count";
-export { ReactionStatus } from "./ui/reaction-status";
+export { LikeCount } from "./ui/like-count";

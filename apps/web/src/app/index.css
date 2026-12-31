@@ -9,7 +9,8 @@
    여기서 @import 하면 "CSS 를 받고 → 그 안의 CSS 를 또 받고 → 폰트를 받는"
    직렬 요청이 되어 첫 렌더가 그만큼 늦어진다. */
 
-@import "./styles/tokens.css";
+@import "@packages/jds/tokens.css";
+@import "@packages/jds/article.css" layer(components);
 @import "./styles/base.css";
 @import "./styles/transitions.css";
 @import "./styles/utilities.css";

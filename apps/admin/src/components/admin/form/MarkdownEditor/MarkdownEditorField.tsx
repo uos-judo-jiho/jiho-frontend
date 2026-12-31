@@ -6,6 +6,7 @@ type MarkdownEditorFieldProps = {
   onChange: (value: string) => void;
   type: "news" | "training" | "notice";
   disabled?: boolean;
+  invalid?: boolean;
 };
 
 function MarkdownEditorField({
@@ -13,6 +14,7 @@ function MarkdownEditorField({
   onChange,
   type,
   disabled = false,
+  invalid,
 }: MarkdownEditorFieldProps) {
   const getPlaceholder = () => {
     const contentType =
@@ -52,7 +54,7 @@ function MarkdownEditorField({
   };
 
   return (
-    <InputContainer>
+    <InputContainer data-field="description">
       <StyledLabel htmlFor="description" aria-required="true">
         <div className="flex flex-col">
           <span>본문 (마크다운 지원)</span>
@@ -62,6 +64,8 @@ function MarkdownEditorField({
         </div>
       </StyledLabel>
       <MarkdownEditor
+        id="description"
+        invalid={invalid}
         value={value}
         onChange={onChange}
         disabled={disabled}

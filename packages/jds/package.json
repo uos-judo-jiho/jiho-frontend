@@ -4,7 +4,9 @@
   "private": true,
   "files": [
     "dist",
+    "src/article.css",
     "src/style.css",
+    "src/tokens.css",
     "src/interactions.css"
   ],
   "type": "module",
@@ -26,6 +28,13 @@
       "types": "./dist/hook.d.ts",
       "default": "./dist/hook.js"
     },
+    "./article": {
+      "development": "./src/article.ts",
+      "types": "./dist/article.d.ts",
+      "default": "./dist/article.js"
+    },
+    "./article.css": "./src/article.css",
+    "./tokens.css": "./src/tokens.css",
     "./style.css": "./src/style.css",
     "./interactions": {
       "development": "./src/interactions.ts",
@@ -47,7 +56,10 @@
   },
   "dependencies": {
     "@99mini/interactions": "^0.1.0",
-    "motion": "catalog:"
+    "motion": "catalog:",
+    "react-markdown": "catalog:",
+    "remark-breaks": "catalog:",
+    "remark-gfm": "catalog:"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",

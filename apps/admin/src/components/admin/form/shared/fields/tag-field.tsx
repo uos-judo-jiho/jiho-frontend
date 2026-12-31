@@ -46,7 +46,7 @@ export const TagField = ({
   };
 
   return (
-    <InputContainer>
+    <InputContainer data-field="tags">
       <StyledLabel htmlFor="tagInput">태그</StyledLabel>
       <hr className="my-2" />
       <div className="mb-2">
@@ -86,6 +86,7 @@ export const TagField = ({
           {index + 1}
           <Input
             id={"tag" + index}
+            aria-invalid={Boolean(fieldState.error) && !tag.trim()}
             disabled={disabled}
             value={tag}
             onChange={(event) =>

@@ -47,8 +47,9 @@ export const LoginPage = ({ redirectTo }: LoginPageProps) => {
         const rateLimit = getRateLimit(error);
         if (rateLimit) cooldown.start(rateLimit.retryAfter);
         const message =
+          // 서버의 답이 없으면 계정 문제가 아니라 연결 문제다
           error.response?.data?.message ||
-          "로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요.";
+          "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해주세요.";
         toast.error(message);
       },
     },

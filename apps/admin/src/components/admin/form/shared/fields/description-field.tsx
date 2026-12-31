@@ -31,6 +31,7 @@ export const DescriptionField = ({
         onChange={field.onChange}
         type={type}
         disabled={disabled}
+        invalid={Boolean(fieldState.error)}
       />
       <FieldErrorMessage error={fieldState.error} />
     </>

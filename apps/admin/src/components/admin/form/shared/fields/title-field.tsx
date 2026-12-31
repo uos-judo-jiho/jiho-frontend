@@ -22,7 +22,7 @@ export const TitleField = ({
   } = useFormContext<ArticleFormValues>();
 
   return (
-    <InputContainer>
+    <InputContainer data-field="title">
       <StyledLabel htmlFor="title" aria-required="true">
         제목
       </StyledLabel>
