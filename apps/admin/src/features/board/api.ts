@@ -43,7 +43,12 @@ export const useBoardPage = ({ type, year, page }: BoardPageOptions) =>
 export const useBoardDetail = (boardId: number) =>
   v2Api.useGetBoardSuspense(boardId, undefined, {
     axios: { withCredentials: true },
-    query: { select: (response) => response.data },
+    query: {
+      select: (response) => response.data,
+      // 폼은 열릴 때의 값으로 채워진다. 캐시에 남은 옛 내용으로 열리면 그 사이
+      // 다른 사람이 고친 것을 저장하면서 덮어쓰므로, 화면을 떠나면 버린다.
+      gcTime: 0,
+    },
   });
 
 /**
