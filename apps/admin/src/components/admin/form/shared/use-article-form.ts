@@ -6,7 +6,9 @@ import { v2Admin } from "@packages/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type FieldErrors, useForm } from "react-hook-form";
+import { useState } from "react";
 import { toast } from "sonner";
+import { draftKey } from "../lib/article-draft";
 import {
   EMPTY_ARTICLE_VALUES,
   articleFormSchema,
@@ -17,6 +19,7 @@ import {
   getArticlePermission,
   type ArticleBoardType,
 } from "../lib/article-permission";
+import { useAutosaveDraft, useStoredDraft } from "./use-article-draft";
 
 export type { ArticleFormValues };
 
@@ -75,15 +78,28 @@ export const useArticleForm = ({
     ? `${meData.user.additionalInfo.generation ? meData.user.additionalInfo.generation + "기 " : ""}${meData.user.additionalInfo.name}`
     : meData.user.email;
 
+  // 새 글만 자동 저장한다. 고치던 글을 되살리면 그 사이 다른 사람이 고친 내용을 덮을 수 있다
+  const storageKey =
+    data || gallery ? undefined : draftKey(meData.user.id, type);
+  const draft = useStoredDraft(storageKey);
+  const [isDraftShown, setIsDraftShown] = useState(draft !== undefined);
+  const blankValues = { ...EMPTY_ARTICLE_VALUES, author: myAuthorString };
+
   const methods = useForm<ArticleFormValues>({
     // 달력·마크다운 편집기에는 기본 포커스가 닿지 않아 아래 onInvalid 가 직접 옮긴다
     shouldFocusError: false,
     resolver: zodResolver(gallery ? galleryFormSchema : articleFormSchema),
-    defaultValues: data ?? {
-      ...EMPTY_ARTICLE_VALUES,
-      author: myAuthorString,
-    },
+    defaultValues:
+      data ??
+      (draft
+        ? {
+            ...draft.values,
+            // 작성자를 바꿀 수 없는 등급은 지금 계정의 이름을 쓴다
+            author: canEditAuthor ? draft.values.author : myAuthorString,
+          }
+        : blankValues),
   });
+  const autosave = useAutosaveDraft(storageKey, methods);
 
   const navigate = useNavigate();
   const router = useRouter();
@@ -99,6 +115,7 @@ export const useArticleForm = ({
   const createBoardMutation = v2Admin.useCreateBoard({
     mutation: {
       onSuccess: async () => {
+        autosave.clear();
         await invalidateList();
         toast.success("게시물이 성공적으로 등록되었습니다.");
         navigate({ href: listHref });
@@ -241,6 +258,24 @@ export const useArticleForm = ({
     deleteBoardMutation.mutate({ boardId });
   };
 
+  /** 되살린 글을 버리고 빈 글에서 시작한다 */
+  const discardDraft = async () => {
+    const confirmed = await openConfirmDialog({
+      title: "새로 쓰기",
+      description: "불러온 내용을 지우고 빈 글에서 시작할까요?",
+      confirmText: "지우기",
+      destructive: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    methods.reset(blankValues);
+    autosave.clear();
+    setIsDraftShown(false);
+  };
+
   const cancel = () => router.history.back();
 
   return {
@@ -253,6 +288,9 @@ export const useArticleForm = ({
     readOnly,
     isAuthorFixed,
     isSubmitting,
+    /** 이 화면을 열 때 되살린 글을 마지막으로 저장한 시각 */
+    restoredAt: isDraftShown ? draft?.savedAt : undefined,
+    discardDraft,
     submit,
     remove,
     cancel,
