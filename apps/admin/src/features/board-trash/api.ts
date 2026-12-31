@@ -23,8 +23,18 @@ export const useTrashedBoards = (page: number) =>
     },
   );
 
-export const useRestoreBoard = () => {
+/** 다른 사람이 먼저 되살렸거나 지웠을 때도 목록을 맞추도록, 실패해도 새로 읽는다 */
+const useInvalidateTrash = () => {
   const queryClient = useQueryClient();
+
+  return () =>
+    queryClient.invalidateQueries({
+      queryKey: v2Admin.getListTrashedBoardsQueryKey(),
+    });
+};
+
+export const useRestoreBoard = () => {
+  const invalidateTrash = useInvalidateTrash();
   const invalidateBoards = useInvalidateBoards();
 
   return v2Admin.useRestoreBoard({
@@ -36,14 +46,51 @@ export const useRestoreBoard = () => {
       onError: (error) => {
         toast.error(extractMessage(error, "게시물을 되살리지 못했습니다."));
       },
-      // 다른 사람이 먼저 되살렸거나 이미 지워졌을 때도 목록을 맞춘다
-      onSettled: () =>
-        Promise.all([
-          invalidateBoards(),
-          queryClient.invalidateQueries({
-            queryKey: v2Admin.getListTrashedBoardsQueryKey(),
-          }),
-        ]),
+      onSettled: () => Promise.all([invalidateBoards(), invalidateTrash()]),
     },
   });
+};
+
+/** 하나를 되살릴 수 없게 지운다 */
+export const usePurgeBoard = () => {
+  const invalidateTrash = useInvalidateTrash();
+
+  return v2Admin.usePurgeBoard({
+    axios: { withCredentials: true },
+    mutation: {
+      onSuccess: () => {
+        toast.success("게시물을 완전히 삭제했습니다.");
+      },
+      onError: (error) => {
+        toast.error(extractMessage(error, "게시물을 삭제하지 못했습니다."));
+      },
+      onSettled: invalidateTrash,
+    },
+  });
+};
+
+export const useEmptyTrash = () => {
+  const invalidateTrash = useInvalidateTrash();
+
+  return v2Admin.useEmptyTrash({
+    axios: { withCredentials: true },
+    mutation: {
+      onSuccess: ({ data }) => {
+        toast.success(`게시물 ${data.deleted}개를 완전히 삭제했습니다.`);
+      },
+      onError: (error) => {
+        toast.error(extractMessage(error, "휴지통을 비우지 못했습니다."));
+      },
+      onSettled: invalidateTrash,
+    },
+  });
+};
+
+/** 지금 휴지통에 몇 개가 있고, 그중 가장 최근 것을 언제 지웠는지 */
+export const fetchTrashSummary = async () => {
+  const { data } = await v2Admin.listTrashedBoards(
+    { limit: 1 },
+    { withCredentials: true },
+  );
+  return { total: data.total, latestDeletedAt: data.items[0]?.deletedAt };
 };

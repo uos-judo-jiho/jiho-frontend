@@ -13,15 +13,17 @@ const TYPE_LABELS: Record<TrashedBoard["type"], string> = {
 
 type TrashedBoardListProps = {
   boards: TrashedBoard[];
-  /** 되살리는 중인 글 */
-  restoringId?: number;
+  /** 되살리거나 지우는 중에는 다른 버튼도 누를 수 없다 */
+  disabled: boolean;
   onRestore: (board: TrashedBoard) => void;
+  onPurge: (board: TrashedBoard) => void;
 };
 
 export const TrashedBoardList = ({
   boards,
-  restoringId,
+  disabled,
   onRestore,
+  onPurge,
 }: TrashedBoardListProps) => (
   <ul className="flex flex-col divide-y border-y">
     {boards.map((board) => (
@@ -42,15 +44,27 @@ export const TrashedBoardList = ({
             에 삭제 · {remainingLabel(board.purgeAt)}
           </p>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          aria-label={`${board.title} 되살리기`}
-          disabled={restoringId !== undefined}
-          onClick={() => onRestore(board)}
-        >
-          {restoringId === board.id ? "되살리는 중…" : "되살리기"}
-        </Button>
+        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+          <Button
+            type="button"
+            variant="outline"
+            aria-label={`${board.title} 되살리기`}
+            disabled={disabled}
+            onClick={() => onRestore(board)}
+          >
+            되살리기
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-red-600 hover:text-red-700"
+            aria-label={`${board.title} 완전히 삭제`}
+            disabled={disabled}
+            onClick={() => onPurge(board)}
+          >
+            완전히 삭제
+          </Button>
+        </div>
       </li>
     ))}
   </ul>
