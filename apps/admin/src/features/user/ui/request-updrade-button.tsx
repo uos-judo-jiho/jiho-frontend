@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { CommonModal } from "@/components/common/Modals";
 import { Button } from "@/components/ui/button";
 import { v2Admin } from "@packages/api";
@@ -34,10 +35,12 @@ export const RequestUpdradeButton = () => {
                   });
                   close();
                 },
-                onError: (error: any) => {
+                onError: (error) => {
                   toast.error(
-                    error.response?.data?.message ||
+                    extractMessage(
+                      error,
                       "권한 업그레이드 요청 제출에 실패했습니다.",
+                    ),
                   );
                 },
               },

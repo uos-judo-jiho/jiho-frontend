@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { focusField } from "@/shared/lib/focus-field";
 import { openConfirmDialog } from "@/components/common/Modals";
 import { useInvalidateBoards } from "@/features/board";
@@ -122,7 +123,7 @@ export const useArticleForm = ({
       },
       onError: (error) => {
         console.error("board create failed:", error);
-        toast.error("업로드에 실패하였습니다.");
+        toast.error(extractMessage(error, "업로드에 실패하였습니다."));
       },
     },
     axios: { withCredentials: true },
@@ -137,7 +138,7 @@ export const useArticleForm = ({
       },
       onError: (error) => {
         console.error("board update failed:", error);
-        toast.error("업데이트에 실패하였습니다.");
+        toast.error(extractMessage(error, "업데이트에 실패하였습니다."));
       },
     },
     axios: { withCredentials: true },
@@ -152,7 +153,7 @@ export const useArticleForm = ({
       },
       onError: (error) => {
         console.error("board delete failed:", error);
-        toast.error("게시물 삭제에 실패하였습니다.");
+        toast.error(extractMessage(error, "게시물 삭제에 실패하였습니다."));
       },
     },
     axios: { withCredentials: true },
@@ -168,7 +169,7 @@ export const useArticleForm = ({
       },
       onError: (error) => {
         console.error("gallery upload failed:", error);
-        toast.error("이미지 업로드에 실패했습니다.");
+        toast.error(extractMessage(error, "이미지 업로드에 실패했습니다."));
       },
     },
   });

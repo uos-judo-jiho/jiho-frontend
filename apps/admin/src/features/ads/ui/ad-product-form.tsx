@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import type { v2AdminModel } from "@packages/api/model";
 import { DatePicker, MultiSelect } from "@packages/jds/ui";
 import { useId, useState } from "react";
@@ -8,11 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { focusField } from "@/shared/lib/focus-field";
 
-import {
-  getAdMutationErrorMessage,
-  useCreateAdProduct,
-  useUpdateAdProduct,
-} from "../api";
+import { useCreateAdProduct, useUpdateAdProduct } from "../api";
 import { parseCoupangHtml } from "../lib/parse-coupang-html";
 import { AD_CATEGORY_LABELS } from "../model/categories";
 import { type AdPlacement, PLACEMENT_OPTIONS } from "../model/placements";
@@ -185,7 +182,7 @@ export const AdProductForm = ({
 
       onDone?.();
     } catch (error) {
-      toast.error(getAdMutationErrorMessage(error));
+      toast.error(extractMessage(error, "광고 상품을 저장하지 못했습니다."));
     }
   };
 

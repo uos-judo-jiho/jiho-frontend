@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 // TODO: 리펙토링 필요
 
 import FormContainer from "@/components/admin/form/FormContainer";
@@ -133,7 +134,7 @@ export const Awards = () => {
       },
       onError: (error) => {
         console.error("award create failed:", error);
-        toast.error("수상이력 등록에 실패했습니다.");
+        toast.error(extractMessage(error, "수상이력 등록에 실패했습니다."));
       },
     },
     axios: {
@@ -149,7 +150,7 @@ export const Awards = () => {
       },
       onError: (error) => {
         console.error("award update failed:", error);
-        toast.error("수상이력 수정에 실패했습니다.");
+        toast.error(extractMessage(error, "수상이력 수정에 실패했습니다."));
       },
     },
     axios: {
@@ -162,7 +163,7 @@ export const Awards = () => {
       onSuccess: invalidateAwards,
       onError: (error) => {
         console.error("award delete failed:", error);
-        toast.error("수상이력 삭제에 실패했습니다.");
+        toast.error(extractMessage(error, "수상이력 삭제에 실패했습니다."));
       },
     },
     axios: {

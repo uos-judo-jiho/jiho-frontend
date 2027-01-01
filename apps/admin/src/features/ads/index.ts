@@ -1,5 +1,4 @@
 export {
-  getAdMutationErrorMessage,
   useAdProducts,
   useAdStats,
   useCreateAdProduct,

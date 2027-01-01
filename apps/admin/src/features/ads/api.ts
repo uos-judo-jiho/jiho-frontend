@@ -62,31 +62,6 @@ export const useDeleteAdProduct = () => {
 };
 
 /**
- * 서버가 돌려준 오류를 사람이 읽을 문구로 바꾼다.
- *
- * 광고 등록 실패는 대부분 정책 위반(파트너스 링크가 아님, 상품명에 가격 표기 등)
- * 이고, 그 사유는 서버 DTO 가 가장 정확하게 알고 있다. `fields` 에 필드별 사유가
- * 담겨 오므로 그것을 우선 보여준다.
- */
-export const getAdMutationErrorMessage = (error: unknown): string => {
-  const response = (
-    error as {
-      response?: {
-        data?: { message?: string; fields?: Record<string, string> };
-      };
-    }
-  )?.response;
-
-  const fields = response?.data?.fields;
-  if (fields) {
-    const reasons = Object.values(fields).filter(Boolean);
-    if (reasons.length > 0) return reasons.join("\n");
-  }
-
-  return response?.data?.message ?? "광고 상품을 저장하지 못했습니다.";
-};
-
-/**
  * 광고 성과 (기간 합계·상품별·일별). root 전용.
  *
  * 오늘 발생한 노출·클릭까지 들어가므로 짧게 캐시한다. 기간을 바꾸는 동안

@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { KebabMenu } from "@/components/ui/kebab-menu";
@@ -114,7 +115,8 @@ export const HighlightLabelCard = ({
       { highlightId: highlight.id },
       {
         onSuccess: () => toast.success("하이라이트를 삭제했어요."),
-        onError: () => toast.error("하이라이트 삭제에 실패했어요."),
+        onError: (error) =>
+          toast.error(extractMessage(error, "하이라이트 삭제에 실패했어요.")),
       },
     );
   };
@@ -185,7 +187,8 @@ export const HighlightLabelCard = ({
           toast.success("라벨을 저장했어요.");
           onSaved?.();
         },
-        onError: () => toast.error("라벨 저장에 실패했어요."),
+        onError: (error) =>
+          toast.error(extractMessage(error, "라벨 저장에 실패했어요.")),
       },
     );
   };
