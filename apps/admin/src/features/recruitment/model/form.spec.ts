@@ -18,6 +18,7 @@ const group = (
   questions: labels.map((label, index) => ({
     id: `${id}-${index}`,
     label,
+    type: "text",
     required: true,
   })),
 });
@@ -44,6 +45,14 @@ describe("모집 폼", () => {
         {
           ...saved[0],
           questions: [{ ...saved[0].questions[0], required: false }],
+        },
+      ]),
+    ).toBe(false);
+    expect(
+      isSameForm(saved, [
+        {
+          ...saved[0],
+          questions: [{ ...saved[0].questions[0], type: "phone" }],
         },
       ]),
     ).toBe(false);

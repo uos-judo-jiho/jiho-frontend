@@ -2,6 +2,8 @@ import type { v2AdminModel } from "@packages/api/model";
 
 export type Question = v2AdminModel.RecruitmentQuestion;
 export type QuestionGroup = v2AdminModel.RecruitmentQuestionGroup;
+/** 고를 수 있는 답변 형식. 이름과 입력 방법까지 서버가 정한다 */
+export type FieldTypeOption = v2AdminModel.FieldTypeOption;
 
 /** 서버가 받는 길이와 개수 (api 의 `recruitmentFormDto`) */
 export const MAX_GROUPS = 20;
@@ -12,6 +14,7 @@ export const MAX_LABEL_LENGTH = 300;
 export const newQuestion = (): Question => ({
   id: crypto.randomUUID(),
   label: "",
+  type: "text",
   required: true,
 });
 
@@ -42,9 +45,10 @@ export const normalize = (groups: QuestionGroup[]): QuestionGroup[] =>
   groups.map(({ id, title, questions }) => ({
     id,
     title: title.trim(),
-    questions: questions.map(({ id, label, required }) => ({
+    questions: questions.map(({ id, label, type, required }) => ({
       id,
       label: label.trim(),
+      type,
       required,
     })),
   }));

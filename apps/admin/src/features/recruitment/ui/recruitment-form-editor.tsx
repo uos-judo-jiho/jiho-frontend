@@ -101,6 +101,7 @@ export const RecruitmentFormEditor = ({
         <QuestionGroupCard
           key={group.id}
           group={group}
+          fieldTypes={saved.fieldTypes}
           index={index}
           isLast={index === groups.length - 1}
           invalidIds={invalidIds}

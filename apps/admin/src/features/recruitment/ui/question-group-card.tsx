@@ -1,9 +1,11 @@
+import { SpecInput } from "@packages/jds/ui";
 import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import {
+  type FieldTypeOption,
   MAX_LABEL_LENGTH,
   MAX_QUESTIONS,
   MAX_TITLE_LENGTH,
@@ -15,6 +17,7 @@ import {
 
 type QuestionGroupCardProps = {
   group: QuestionGroup;
+  fieldTypes: FieldTypeOption[];
   index: number;
   isLast: boolean;
   /** 비어 있어 저장하지 못한 칸 */
@@ -29,6 +32,7 @@ type QuestionGroupCardProps = {
 
 export const QuestionGroupCard = ({
   group,
+  fieldTypes,
   index,
   isLast,
   invalidIds,
@@ -101,6 +105,9 @@ export const QuestionGroupCard = ({
           {questions.map((question, position) => {
             const label = `${name} 질문 ${position + 1}`;
             const isInvalid = invalidIds.includes(question.id);
+            const spec = fieldTypes.find(
+              ({ type }) => type === question.type,
+            )?.input;
 
             return (
               <li
@@ -130,14 +137,34 @@ export const QuestionGroupCard = ({
                 {isInvalid && (
                   <p className="text-xs text-red-600">질문을 입력해 주세요.</p>
                 )}
-                <p
-                  aria-hidden
-                  className="border-b border-dashed border-neutral-300 pb-1 text-sm text-neutral-400"
-                >
-                  텍스트 답변
-                </p>
-                <div className="flex items-center justify-between">
-                  <label className="flex cursor-pointer items-center gap-2 py-2 text-sm">
+                {/* 지원자에게 보일 입력칸 그대로. 고른 형식에 따라 바뀐다 */}
+                {spec && (
+                  <SpecInput
+                    disabled
+                    aria-label={`${label} 답변 미리보기`}
+                    spec={spec}
+                    value=""
+                    onChange={() => {}}
+                  />
+                )}
+                <div className="flex items-center gap-3">
+                  <select
+                    aria-label={`${label} 답변 형식`}
+                    className="h-9 rounded-md border border-input bg-white px-2 text-sm"
+                    value={question.type}
+                    onChange={(event) =>
+                      updateQuestion(question.id, {
+                        type: event.target.value as Question["type"],
+                      })
+                    }
+                  >
+                    {fieldTypes.map((option) => (
+                      <option key={option.type} value={option.type}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                  <label className="mr-auto flex cursor-pointer items-center gap-2 py-2 text-sm">
                     <input
                       type="checkbox"
                       className="size-4"

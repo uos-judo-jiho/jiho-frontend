@@ -393,6 +393,44 @@
   font-weight: 600;
 }
 
+/* -------------------------------------------------------------- SpecInput */
+
+.jds-spec-input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  padding-block: 0.5rem;
+  border: 1px solid var(--jd-line, var(--input, #e5e5e5));
+  border-radius: 0.375rem;
+  background-color: var(--jd-surface, var(--background, #fff));
+  color: inherit;
+  /* 16px 보다 작으면 iOS 가 누를 때 화면을 확대한다 */
+  font-size: 1rem;
+}
+
+textarea.jds-spec-input {
+  resize: vertical;
+}
+
+.jds-spec-input::placeholder {
+  color: var(--jd-ink-subtle, var(--muted-foreground, #737373));
+}
+
+.jds-spec-input:focus-visible {
+  border-color: var(--jd-accent-strong, var(--primary, #171717));
+  outline: 2px solid var(--jd-accent-strong, var(--ring, #a3a3a3));
+  outline-offset: 1px;
+}
+
+.jds-spec-input[aria-invalid="true"] {
+  border-color: var(--jd-danger, var(--destructive, #dc2626));
+}
+
+.jds-spec-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* 화면에는 안 보이고 스크린 리더만 읽는 글자 */
 .jds-sr-only {
   position: absolute;
