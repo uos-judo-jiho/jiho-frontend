@@ -10,7 +10,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { draftKey } from "../lib/article-draft";
 import {
-  EMPTY_ARTICLE_VALUES,
   articleFormSchema,
   galleryFormSchema,
   type ArticleFormValues,
@@ -19,6 +18,7 @@ import {
   getArticlePermission,
   type ArticleBoardType,
 } from "../lib/article-permission";
+import { newArticleValues } from "../lib/new-article";
 import { useAutosaveDraft, useStoredDraft } from "./use-article-draft";
 
 export type { ArticleFormValues };
@@ -83,7 +83,7 @@ export const useArticleForm = ({
     data || gallery ? undefined : draftKey(meData.user.id, type);
   const draft = useStoredDraft(storageKey);
   const [isDraftShown, setIsDraftShown] = useState(draft !== undefined);
-  const blankValues = { ...EMPTY_ARTICLE_VALUES, author: myAuthorString };
+  const blankValues = newArticleValues(type, myAuthorString);
 
   const methods = useForm<ArticleFormValues>({
     // 달력·마크다운 편집기에는 기본 포커스가 닿지 않아 아래 onInvalid 가 직접 옮긴다

@@ -2,6 +2,7 @@ import * as z from "zod";
 
 import type { ArticleBoardType } from "./article-permission";
 import type { ArticleFormValues } from "./article-schema";
+import { TRAINING_TITLE } from "./new-article";
 
 /** 이보다 오래된 글은 되살리지 않고 지운다 */
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
@@ -36,7 +37,8 @@ const isBlank = ({
   tags,
   images,
 }: Omit<ArticleFormValues, "author" | "dateTime">) =>
-  !title.trim() &&
+  // 미리 채워 준 제목만 있으면 아직 쓰지 않은 글이다
+  (!title.trim() || title === TRAINING_TITLE) &&
   !description.trim() &&
   tags.length === 0 &&
   images.length === 0;
