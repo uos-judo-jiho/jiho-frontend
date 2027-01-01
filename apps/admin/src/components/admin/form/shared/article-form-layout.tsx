@@ -20,6 +20,16 @@ type ArticleFormLayoutProps = {
   footer?: ReactNode;
 };
 
+/** "1월 1일 04:30" */
+const formatSavedAt = (savedAt: number) =>
+  new Intl.DateTimeFormat("ko-KR", {
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(savedAt);
+
 /**
  * 게시판별 폼이 공유하는 껍데기 — 헤더 / 액션 버튼 / 저장 중 오버레이.
  *
@@ -57,6 +67,23 @@ export const ArticleFormLayout = ({
         )
       }
     />
+
+    {form.restoredAt !== undefined && (
+      <div
+        role="status"
+        className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md bg-gray-100 px-4 py-3 text-sm"
+      >
+        <span>{formatSavedAt(form.restoredAt)}에 쓰던 글을 불러왔습니다.</span>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={form.discardDraft}
+        >
+          새로 쓰기
+        </Button>
+      </div>
+    )}
 
     {children}
 
