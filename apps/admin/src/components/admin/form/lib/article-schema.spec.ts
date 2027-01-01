@@ -57,6 +57,18 @@ describe("articleFormSchema", () => {
 
     expect(result.success).toBe(true);
   });
+
+  it.each([
+    ["author", 32, "작성자는 32자까지 쓸 수 있습니다."],
+    ["title", 64, "제목은 64자까지 쓸 수 있습니다."],
+    ["description", 20_000, "본문은 20,000자까지 쓸 수 있습니다."],
+  ])("%s 는 %d자까지 받는다", (field, max, message) => {
+    const parse = (length: number) =>
+      articleFormSchema.safeParse({ ...VALID, [field]: "가".repeat(length) });
+
+    expect(parse(max).success).toBe(true);
+    expect(messagesOf(parse(max + 1))).toEqual([message]);
+  });
 });
 
 describe("galleryFormSchema", () => {
