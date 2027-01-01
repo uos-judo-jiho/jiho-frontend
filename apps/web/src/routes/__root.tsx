@@ -11,6 +11,7 @@ import { OverlayProvider } from "overlay-kit";
 import { NotFoundPage } from "@/pages/not-found-page";
 import { adsQueryOptions } from "@/features/ads";
 import { newsArchiveQueryOptions } from "@/features/news";
+import { SITE } from "@/shared/config/site";
 import { gaScript } from "@/features/seo/analytics";
 
 // side-effect import: Start 가 client 매니페스트 기준으로 <link> 를 주입하므로
@@ -52,12 +53,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "서울시립대학교 유도부 지호" },
       { name: "title", content: "서울시립대학교 유도부 지호" },
-      { name: "description", content: "서울시립대학교 유도부 지호" },
+      { name: "description", content: SITE.description },
       { property: "og:type", content: "website" },
       { property: "og:title", content: "서울시립대학교 유도부 지호" },
-      { property: "og:description", content: "서울시립대학교 유도부 지호" },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:locale", content: "ko_KR" },
+      { property: "og:description", content: SITE.description },
       { property: "og:url", content: "https://uosjudo.com" },
-      { property: "og:image", content: "/favicon-96x96.png" },
+      { property: "og:image", content: `${SITE.url}/og.jpg` },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "msapplication-TileColor", content: "#ffffff" },
       { name: "msapplication-TileImage", content: "/ms-icon-144x144.png" },
       { name: "theme-color", content: "#fcfcfb" },

@@ -10,6 +10,9 @@ export const SITE = {
   name: "서울시립대학교 유도부 지호",
   nameKo: "서울시립대학교 유도 동아리 지호 志豪",
   nameEn: "University of Seoul Judo Team 志豪",
+  /** 검색 결과와 링크 미리보기에 나오는 소개 */
+  description:
+    "1985년부터 이어져 온 서울시립대학교 유도 동아리입니다. 매주 월, 수, 금 18:00–20:00 건설공학관 지하 1층에서 함께 운동합니다.",
   since: "Since 1985",
   foundingYear: "1985",
   url: "https://uosjudo.com",

@@ -27,10 +27,7 @@ const extractImageUrl = (image: unknown): string | undefined => {
 };
 
 export const Route = createFileRoute("/notice/$id")({
-  loader: async ({
-    context,
-    params,
-  }): Promise<Omit<SeoHeadOptions, "title">> => {
+  loader: async ({ context, params }): Promise<Partial<SeoHeadOptions>> => {
     // 상세 화면이 쓰는 바로 그 쿼리를 프리페치한다.
     let data;
     try {
@@ -54,9 +51,8 @@ export const Route = createFileRoute("/notice/$id")({
     }
 
     return {
-      description: [data.title, toPlainExcerpt(data.description, 140)]
-        .filter(Boolean)
-        .join(" | "),
+      title: data.title,
+      description: toPlainExcerpt(data.description, 140),
       imgUrl: extractImageUrl(data.images[0]),
     };
   },
@@ -75,9 +71,9 @@ export const Route = createFileRoute("/notice/$id")({
   ),
   head: ({ loaderData, params }) =>
     seoHead({
-      title: "Notice",
-      pathname: `/notice/${params.id}`,
       ...loaderData,
+      title: loaderData?.title ?? "공지사항",
+      pathname: `/notice/${params.id}`,
     }),
   component: NoticeDetailPage,
 });

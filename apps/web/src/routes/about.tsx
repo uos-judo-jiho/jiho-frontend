@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
   },
   head: () =>
     seoHead({
-      title: "About",
+      title: "소개",
       pathname: "/about",
     }),
   component: AboutPage,
