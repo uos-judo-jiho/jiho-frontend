@@ -38,8 +38,9 @@ export const ClosedPage = ({ next }: Pick<ClosedForm, "next">) => (
             </p>
           ) : (
             <p className="text-ink-muted">
-              신입부원은 학기마다 기간을 정해 모집합니다. 모집이 시작되면 이
-              페이지에서 지원할 수 있습니다.
+              {
+                "신입부원은 학기마다 기간을 정해 모집해요.\n모집이 시작되면 지원할 수 있어요."
+              }
             </p>
           )}
           <p className="text-ink-muted">
