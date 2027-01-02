@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { describe, expect, it } from "vitest";
 
 import { type InputSpec, SpecInput, validateSpec } from ".";
@@ -96,6 +96,25 @@ describe("SpecInput", () => {
     await userEvent.type(box(), "2026-920001-77");
     expect(box().value).toBe("2026920001");
     expect(box().inputMode).toBe("numeric");
+  });
+
+  it("ref 로 입력 요소에 초점을 줄 수 있다", () => {
+    for (const multiline of [false, true]) {
+      const ref = createRef<HTMLInputElement | HTMLTextAreaElement>();
+      const { unmount } = render(
+        <SpecInput
+          ref={ref}
+          aria-label="답"
+          spec={{ ...text, multiline }}
+          value=""
+          onChange={() => {}}
+        />,
+      );
+      ref.current?.focus();
+      expect(document.activeElement).toBe(box());
+      unmount();
+      expect(ref.current).toBeNull();
+    }
   });
 
   it("긴 글은 여러 줄로 받는다", async () => {

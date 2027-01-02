@@ -15,6 +15,8 @@ export type InputSpec = {
   pattern: string | null;
   patternMessage: string | null;
   placeholder: string;
+  /** 칸 아래에 늘 보여 줄 안내. `SpecInput` 을 쓰는 화면이 그린다 */
+  hint?: string | null;
   autoComplete: string | null;
 };
 

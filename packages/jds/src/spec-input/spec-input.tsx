@@ -1,4 +1,10 @@
-import { useLayoutEffect, useRef } from "react";
+import {
+  type HTMLAttributes,
+  type Ref,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+} from "react";
 
 import { caretAfterDigits, type InputSpec, toDisplay, toValue } from "./spec";
 
@@ -9,6 +15,10 @@ export type SpecInputProps = {
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
+  /** 입력 요소를 준다. React Hook Form 이 틀린 칸으로 초점을 옮길 때 쓴다 */
+  ref?: Ref<HTMLInputElement | HTMLTextAreaElement>;
+  /** 휴대폰 키보드의 Enter 키 이름 */
+  enterKeyHint?: HTMLAttributes<HTMLElement>["enterKeyHint"];
   id?: string;
   name?: string;
   disabled?: boolean;
@@ -37,11 +47,21 @@ export const SpecInput = ({
   onChange,
   onBlur,
   className,
+  ref,
   ...rest
 }: SpecInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   /** 방금 고친 자리 앞의 숫자 개수. 가운데를 고칠 때 커서가 끝으로 튀지 않게 한다 */
   const digitsBeforeCaret = useRef<number | null>(null);
+
+  const setRef = useCallback(
+    (element: HTMLInputElement | HTMLTextAreaElement | null) => {
+      inputRef.current = element instanceof HTMLInputElement ? element : null;
+      if (typeof ref === "function") return ref(element);
+      if (ref) ref.current = element;
+    },
+    [ref],
+  );
 
   useLayoutEffect(() => {
     const input = inputRef.current;
@@ -64,6 +84,7 @@ export const SpecInput = ({
     return (
       <textarea
         {...common}
+        ref={setRef}
         rows={4}
         value={value}
         maxLength={spec.maxLength}
@@ -75,7 +96,7 @@ export const SpecInput = ({
   return (
     <input
       {...common}
-      ref={inputRef}
+      ref={setRef}
       type={spec.inputMode === "tel" ? "tel" : "text"}
       value={toDisplay(spec, value)}
       // 숫자 칸에 걸면 하이픈이 섞인 번호를 붙여넣을 때 뒷자리가 잘린다
