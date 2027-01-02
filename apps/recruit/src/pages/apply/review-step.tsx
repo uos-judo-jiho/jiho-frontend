@@ -100,8 +100,11 @@ export const ReviewStep = ({
             </h2>
             <ul className="flex flex-col gap-1 text-caption text-ink-muted">
               <li>항목: 이 지원서에 쓴 내용</li>
-              <li>목적: 신입부원 선발과 결과 안내</li>
-              <li>보관: 모집이 끝나고 {retentionMonths}개월 뒤 삭제</li>
+              <li>목적: 신입부원 선발과 결과 안내, 선발된 부원 관리</li>
+              <li>
+                보관: 모집이 끝나고 {retentionMonths}개월 뒤 삭제. 부원이 되면
+                탈퇴할 때까지 보관
+              </li>
               <li>
                 동의하지 않을 수 있습니다. 다만 동의해야 지원할 수 있습니다.
               </li>
