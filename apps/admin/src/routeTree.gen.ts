@@ -30,6 +30,7 @@ import { Route as AuthAuditLogsIndexRouteImport } from './routes/_auth/audit-log
 import { Route as AuthMypageIndexRouteImport } from './routes/_auth/mypage/index'
 import { Route as AuthMypageEditRouteImport } from './routes/_auth/mypage/edit'
 import { Route as AuthMypagePasswordChangeRouteImport } from './routes/_auth/mypage/password-change'
+import { Route as AuthMypageWithdrawRouteImport } from './routes/_auth/mypage/withdraw'
 import { Route as AuthNewsIndexRouteImport } from './routes/_auth/news/index'
 import { Route as AuthNewsGalleryRouteImport } from './routes/_auth/news/gallery'
 import { Route as AuthNoticeIndexRouteImport } from './routes/_auth/notice/index'
@@ -159,6 +160,11 @@ const AuthMypagePasswordChangeRoute =
     path: '/mypage/password-change',
     getParentRoute: () => AuthRoute,
   } as any)
+const AuthMypageWithdrawRoute = AuthMypageWithdrawRouteImport.update({
+  id: '/mypage/withdraw',
+  path: '/mypage/withdraw',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthNewsIndexRoute = AuthNewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -299,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/attendance/$userId': typeof AuthAttendanceUserIdRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
+  '/mypage/withdraw': typeof AuthMypageWithdrawRoute
   '/news/gallery': typeof AuthNewsGalleryRoute
   '/notice/$id': typeof AuthNoticeIdRoute
   '/notice/write': typeof AuthNoticeWriteRoute
@@ -344,6 +351,7 @@ export interface FileRoutesByTo {
   '/attendance/$userId': typeof AuthAttendanceUserIdRoute
   '/mypage/edit': typeof AuthMypageEditRoute
   '/mypage/password-change': typeof AuthMypagePasswordChangeRoute
+  '/mypage/withdraw': typeof AuthMypageWithdrawRoute
   '/news/gallery': typeof AuthNewsGalleryRoute
   '/notice/$id': typeof AuthNoticeIdRoute
   '/notice/write': typeof AuthNoticeWriteRoute
@@ -392,6 +400,7 @@ export interface FileRoutesById {
   '/_auth/attendance/$userId': typeof AuthAttendanceUserIdRoute
   '/_auth/mypage/edit': typeof AuthMypageEditRoute
   '/_auth/mypage/password-change': typeof AuthMypagePasswordChangeRoute
+  '/_auth/mypage/withdraw': typeof AuthMypageWithdrawRoute
   '/_auth/news/gallery': typeof AuthNewsGalleryRoute
   '/_auth/notice/$id': typeof AuthNoticeIdRoute
   '/_auth/notice/write': typeof AuthNoticeWriteRoute
@@ -439,6 +448,7 @@ export interface FileRouteTypes {
     | '/attendance/$userId'
     | '/mypage/edit'
     | '/mypage/password-change'
+    | '/mypage/withdraw'
     | '/news/gallery'
     | '/notice/$id'
     | '/notice/write'
@@ -484,6 +494,7 @@ export interface FileRouteTypes {
     | '/attendance/$userId'
     | '/mypage/edit'
     | '/mypage/password-change'
+    | '/mypage/withdraw'
     | '/news/gallery'
     | '/notice/$id'
     | '/notice/write'
@@ -531,6 +542,7 @@ export interface FileRouteTypes {
     | '/_auth/attendance/$userId'
     | '/_auth/mypage/edit'
     | '/_auth/mypage/password-change'
+    | '/_auth/mypage/withdraw'
     | '/_auth/news/gallery'
     | '/_auth/notice/$id'
     | '/_auth/notice/write'
@@ -714,6 +726,13 @@ declare module '@tanstack/react-router' {
       path: '/mypage/password-change'
       fullPath: '/mypage/password-change'
       preLoaderRoute: typeof AuthMypagePasswordChangeRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/mypage/withdraw': {
+      id: '/_auth/mypage/withdraw'
+      path: '/mypage/withdraw'
+      fullPath: '/mypage/withdraw'
+      preLoaderRoute: typeof AuthMypageWithdrawRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/news/': {
@@ -900,6 +919,7 @@ interface AuthRouteChildren {
   AuthAttendanceUserIdRoute: typeof AuthAttendanceUserIdRoute
   AuthMypageEditRoute: typeof AuthMypageEditRoute
   AuthMypagePasswordChangeRoute: typeof AuthMypagePasswordChangeRoute
+  AuthMypageWithdrawRoute: typeof AuthMypageWithdrawRoute
   AuthNewsGalleryRoute: typeof AuthNewsGalleryRoute
   AuthNoticeIdRoute: typeof AuthNoticeIdRoute
   AuthNoticeWriteRoute: typeof AuthNoticeWriteRoute
@@ -944,6 +964,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthAttendanceUserIdRoute: AuthAttendanceUserIdRoute,
   AuthMypageEditRoute: AuthMypageEditRoute,
   AuthMypagePasswordChangeRoute: AuthMypagePasswordChangeRoute,
+  AuthMypageWithdrawRoute: AuthMypageWithdrawRoute,
   AuthNewsGalleryRoute: AuthNewsGalleryRoute,
   AuthNoticeIdRoute: AuthNoticeIdRoute,
   AuthNoticeWriteRoute: AuthNoticeWriteRoute,

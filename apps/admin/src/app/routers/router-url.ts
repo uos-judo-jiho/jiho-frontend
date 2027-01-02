@@ -59,6 +59,7 @@ export const RouterUrl = {
     루트: "/mypage",
     정보수정: "/mypage/edit",
     비밀번호변경: "/mypage/password-change",
+    탈퇴: "/mypage/withdraw",
   },
 } as const;
 
@@ -87,6 +88,7 @@ export const RouteLabels: Record<string, string> = {
   users: "회원",
   mypage: "마이페이지",
   "password-change": "비밀번호 변경",
+  withdraw: "회원 탈퇴",
   all: "전체",
   edit: "수정",
 };
