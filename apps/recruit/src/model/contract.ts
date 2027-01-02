@@ -11,3 +11,6 @@ export type OpenForm = v2ApiModel.OpenRecruitment;
 export type ClosedForm = v2ApiModel.ClosedRecruitment;
 export type RecruitmentForm = OpenForm | ClosedForm;
 export type Application = v2ApiModel.SubmitApplicationBody;
+
+export type JoinPreview = v2ApiModel.JoinPreview;
+export type JoinRequest = v2ApiModel.JoinWithLinkBody;

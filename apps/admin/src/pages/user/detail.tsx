@@ -237,6 +237,18 @@ const UserDetailContent = ({ id }: { id: number }) => {
               {format(new Date(user.createdAt), "yyyy년 MM월 dd일")}
             </span>
           </div>
+          <div className="grid grid-cols-3 border-b border-gray-50 pb-4">
+            <span className="text-sm font-medium text-neutral-500">
+              이름·사진 게시
+            </span>
+            <span className="col-span-2 text-sm">
+              {user.publicationConsent === null
+                ? "묻지 않음"
+                : user.publicationConsent
+                  ? "동의"
+                  : "동의하지 않음"}
+            </span>
+          </div>
           <div className="grid grid-cols-3">
             <span className="text-sm font-medium text-neutral-500">
               계정 ID
