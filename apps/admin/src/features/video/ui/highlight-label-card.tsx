@@ -1,3 +1,4 @@
+import { openConfirmDialog } from "@/components/common/Modals";
 import { extractMessage } from "@/shared/lib/extract-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -104,13 +105,14 @@ export const HighlightLabelCard = ({
   const isRoot = useIsRoot();
   const deleteHighlight = useDeleteHighlight(jobId);
 
-  const handleDeleteHighlight = () => {
-    if (
-      !window.confirm(
-        `#${index + 1} 하이라이트와 라벨을 삭제할까요? 되돌릴 수 없어요.`,
-      )
-    )
-      return;
+  const handleDeleteHighlight = async () => {
+    const confirmed = await openConfirmDialog({
+      title: "하이라이트 삭제",
+      description: `#${index + 1} 하이라이트와 라벨을 삭제할까요? 되돌릴 수 없어요.`,
+      confirmText: "삭제",
+      destructive: true,
+    });
+    if (!confirmed) return;
     deleteHighlight.mutate(
       { highlightId: highlight.id },
       {

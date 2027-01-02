@@ -12,7 +12,10 @@ export const FormContainer: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   children,
   ...props
 }) => (
-  <div className={cn("bg-gray-50 p-5 mb-5", className)} {...props}>
+  <div
+    className={cn("mb-5 md:rounded-lg md:bg-gray-50 md:p-3", className)}
+    {...props}
+  >
     {children}
   </div>
 );
@@ -22,7 +25,10 @@ export const InputContainer: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   children,
   ...props
 }) => (
-  <div className={cn("flex flex-col gap-2 m-2.5", className)} {...props}>
+  <div
+    className={cn("flex flex-col gap-2 my-4 md:mx-2.5 md:my-2.5", className)}
+    {...props}
+  >
     {children}
   </div>
 );
@@ -33,47 +39,6 @@ export const ButtonContainer: React.FC<
   <div className={cn("flex justify-center gap-3", className)} {...props}>
     {children}
   </div>
-);
-
-export const CancelButton: React.FC<
-  React.ButtonHTMLAttributes<HTMLButtonElement>
-> = ({ className, children, ...props }) => (
-  <button
-    className={cn(
-      "mt-2.5 cursor-pointer text-sm bg-yellow-500 border border-yellow-500 text-white px-5 py-2.5 mr-2.5 hover:opacity-60",
-      className,
-    )}
-    {...props}
-  >
-    {children}
-  </button>
-);
-
-export const StyledInput: React.FC<
-  React.InputHTMLAttributes<HTMLInputElement>
-> = ({ className, type, ...props }) => {
-  const baseClasses =
-    type === "text" || type === "password"
-      ? "h-6 px-2 py-2 border border-black/20"
-      : type === "submit"
-        ? "mt-2.5 cursor-pointer text-sm bg-blue-500 border border-blue-500 text-white px-5 py-2.5 hover:opacity-60"
-        : "";
-
-  return (
-    <input type={type} className={cn(baseClasses, className)} {...props} />
-  );
-};
-
-export const StyledTextArea: React.FC<
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>
-> = ({ className, ...props }) => (
-  <textarea
-    className={cn(
-      "min-h-[300px] p-2 border border-black/20 resize-y leading-[160%]",
-      className,
-    )}
-    {...props}
-  />
 );
 
 export const TagsContainer: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
@@ -150,18 +115,4 @@ export const PreviewName: React.FC<React.HTMLAttributes<HTMLSpanElement>> = ({
   <span className={cn("text-sm", className)} {...props}>
     {children}
   </span>
-);
-
-export const NewArticleButton: React.FC<
-  React.ButtonHTMLAttributes<HTMLButtonElement>
-> = ({ className, children, ...props }) => (
-  <button
-    className={cn(
-      "cursor-pointer text-sm bg-blue-500 border border-blue-500 text-white px-4 py-2 hover:opacity-60",
-      className,
-    )}
-    {...props}
-  >
-    <span>{children}</span>
-  </button>
 );

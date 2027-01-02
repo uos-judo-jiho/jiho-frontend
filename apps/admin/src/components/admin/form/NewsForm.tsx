@@ -1,5 +1,4 @@
 import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
-import { Newspaper } from "lucide-react";
 import { FormContainer } from "./StyledComponent/FormContainer";
 import { ArticleFormLayout } from "./shared/article-form-layout";
 import { ArticlePreview } from "./shared/article-preview";
@@ -25,7 +24,6 @@ function NewsForm({ data }: NewsFormProps) {
     <ArticleFormLayout
       form={form}
       title={data ? "지호지 수정" : "지호지 글쓰기"}
-      icon={Newspaper}
       footer={<ArticlePreview type="news" />}
     >
       <FormContainer>

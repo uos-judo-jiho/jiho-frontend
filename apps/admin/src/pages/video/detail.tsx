@@ -1,5 +1,6 @@
 import { extractMessage } from "@/shared/lib/extract-message";
 import { RouterUrl } from "@/app/routers/router-url";
+import { openConfirmDialog } from "@/components/common/Modals";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { KebabMenu } from "@/components/ui/kebab-menu";
@@ -10,7 +11,7 @@ import {
   useVideoJobDetail,
 } from "@/features/video/hooks";
 import { HighlightLabelCard } from "@/features/video/ui/highlight-label-card";
-import { ArrowUpRightFromSquareIcon, Film } from "lucide-react";
+import { ArrowUpRightFromSquareIcon } from "lucide-react";
 
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -24,13 +25,14 @@ export const VideoLabelingDetailPage = () => {
 
   const { data: job, isLoading, isError } = useVideoJobDetail(jobId);
 
-  const handleDeleteJob = () => {
-    if (
-      !window.confirm(
-        `'${job?.originalFilename ?? "이 영상"}' 영상과 하이라이트·라벨을 모두 삭제할까요? 되돌릴 수 없어요.`,
-      )
-    )
-      return;
+  const handleDeleteJob = async () => {
+    const confirmed = await openConfirmDialog({
+      title: "영상 삭제",
+      description: `'${job?.originalFilename ?? "이 영상"}' 영상과 하이라이트·라벨을 모두 삭제할까요? 되돌릴 수 없어요.`,
+      confirmText: "삭제",
+      destructive: true,
+    });
+    if (!confirmed) return;
     deleteJob.mutate(
       { jobId },
       {
@@ -53,9 +55,8 @@ export const VideoLabelingDetailPage = () => {
   );
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
-        icon={Film}
         title={job?.originalFilename ?? "영상 라벨링"}
         description="각 하이라이트 클립을 보고 라벨을 저장하세요."
         rightElement={

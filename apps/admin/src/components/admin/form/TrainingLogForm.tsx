@@ -1,6 +1,5 @@
 import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
 import { v2ApiModel } from "@packages/api/model";
-import { BookOpen } from "lucide-react";
 import { FormContainer } from "./StyledComponent/FormContainer";
 import { ArticleFormLayout } from "./shared/article-form-layout";
 import { ArticlePreview } from "./shared/article-preview";
@@ -34,7 +33,6 @@ function TrainingLogForm({ data }: TrainingLogFormProps) {
     <ArticleFormLayout
       form={form}
       title={article ? "훈련일지 수정" : "훈련일지 글쓰기"}
-      icon={BookOpen}
       footer={<ArticlePreview type="training" />}
     >
       <FormContainer>

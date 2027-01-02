@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/layouts/PageHeader";
 import { LikeCount } from "@/features/reaction";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { FormProvider } from "react-hook-form";
 import { ButtonContainer } from "../StyledComponent/FormContainer";
@@ -13,7 +12,6 @@ import type { ArticleFormController } from "./use-article-form";
 type ArticleFormLayoutProps = {
   form: ArticleFormController;
   title: string;
-  icon: LucideIcon;
   /** 헤더와 액션 버튼 사이에 들어가는 입력 영역. */
   children: ReactNode;
   /** 액션 버튼 아래에 붙는 영역 (본문 미리보기 등). */
@@ -40,7 +38,6 @@ const formatSavedAt = (savedAt: number) =>
 export const ArticleFormLayout = ({
   form,
   title,
-  icon,
   children,
   footer,
 }: ArticleFormLayoutProps) => (
@@ -56,7 +53,6 @@ export const ArticleFormLayout = ({
     )}
     <PageHeader
       title={title}
-      icon={icon}
       badge={form.readOnly ? <Badge theme="gray">보기 전용</Badge> : null}
       className="mb-6"
       rightElement={
@@ -111,8 +107,7 @@ export const ArticleFormLayout = ({
       )}
       <div className="flex gap-2 w-full justify-end">
         <Button
-          className="text-primary bg-gray-300 hover:bg-gray-500"
-          variant="secondary"
+          variant="outline"
           onClick={(event) => {
             event.preventDefault();
             form.cancel();
@@ -120,15 +115,7 @@ export const ArticleFormLayout = ({
         >
           {form.canEdit ? "취소" : "목록으로"}
         </Button>
-        {form.canEdit && (
-          <Button
-            variant="default"
-            className="text-primary bg-blue-500 hover:bg-blue-600"
-            onClick={() => form.submit()}
-          >
-            제출
-          </Button>
-        )}
+        {form.canEdit && <Button onClick={() => form.submit()}>저장</Button>}
       </div>
     </ButtonContainer>
 
