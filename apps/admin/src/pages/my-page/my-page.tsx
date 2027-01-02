@@ -12,12 +12,18 @@ export const MyPage = () => {
       />
       <div className="grid gap-6">
         <MyInfo />
-        <div>
+        <div className="flex flex-col items-start gap-4">
           <Link
             to={RouterUrl.마이페이지.비밀번호변경}
             className="text-sm text-neutral-600 hover:underline"
           >
             비밀번호 변경
+          </Link>
+          <Link
+            to={RouterUrl.마이페이지.탈퇴}
+            className="text-sm text-neutral-400 hover:underline"
+          >
+            회원 탈퇴
           </Link>
         </div>
       </div>
