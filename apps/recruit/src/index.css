@@ -1,27 +1,51 @@
 @import "tailwindcss";
+@import "@packages/jds/style.css" layer(components);
 @import "@packages/jds/tokens.css";
 
 /* 토큰을 Tailwind 이름에 잇는다. 이름은 apps/web 과 같게 둔다 */
 @theme inline {
   --color-paper: var(--jd-paper);
+  --color-surface-subtle: var(--jd-surface-subtle);
   --color-ink: var(--jd-ink);
   --color-ink-strong: var(--jd-ink-strong);
   --color-ink-muted: var(--jd-ink-muted);
+  --color-ink-subtle: var(--jd-ink-subtle);
   --color-line: var(--jd-line);
+  --color-line-subtle: var(--jd-line-subtle);
+  --color-accent: var(--jd-accent);
+  --color-accent-strong: var(--jd-accent-strong);
+  --color-on-accent: var(--jd-on-accent);
   --color-inverse: var(--jd-inverse);
   --color-on-inverse: var(--jd-on-inverse);
-  --color-focus: var(--jd-focus);
+  --color-on-inverse-muted: var(--jd-on-inverse-muted);
+  --color-inverse-line: var(--jd-inverse-line);
+  --color-danger: var(--jd-danger);
+  --color-danger-soft: var(--jd-danger-soft);
 
   --font-sans: var(--jd-font-sans);
   --text-title: var(--jd-text-title);
-  --text-title--line-height: var(--jd-leading-title);
+  --text-title--line-height: var(--jd-leading-heading);
   --text-title--letter-spacing: var(--jd-tracking-title);
-  --text-body: var(--jd-text-body);
-  --text-body--line-height: var(--jd-leading-body);
+  --text-subheading: var(--jd-text-subheading);
+  --text-subheading--line-height: var(--jd-leading-tight);
+  --text-button: var(--jd-text-lead);
   --text-caption: var(--jd-text-caption);
+  --text-caption--line-height: var(--jd-leading-tight);
+  --text-micro: var(--jd-text-micro);
 
   --spacing-gutter: var(--jd-gutter);
   --radius-md: var(--jd-radius-md);
+  --radius-lg: var(--jd-radius-lg);
+  --ease-brand: var(--jd-ease);
+
+  --animate-step-in: step-in var(--jd-duration-slow) var(--jd-ease);
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
 }
 
 @layer base {
@@ -29,6 +53,8 @@
     background-color: var(--jd-paper);
     color: var(--jd-ink);
     font-family: var(--jd-font-sans);
+    font-size: var(--jd-text-body);
+    line-height: var(--jd-leading-tight);
     letter-spacing: var(--jd-tracking-body);
     word-break: keep-all;
     -webkit-font-smoothing: antialiased;
@@ -37,5 +63,14 @@
   :focus-visible {
     outline: 2px solid var(--jd-focus);
     outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

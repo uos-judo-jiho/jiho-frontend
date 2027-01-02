@@ -11,21 +11,30 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "type-check": "tsc -p tsconfig.app.json --noEmit",
-    "lint": "oxlint src -c ../../.oxlintrc.json --max-warnings=0",
+    "test": "vitest",
+    "lint": "oxlint src dev -c ../../.oxlintrc.json --max-warnings=0",
     "format": "oxfmt . -c ../../.oxfmtrc.json",
     "format:check": "oxfmt . -c ../../.oxfmtrc.json --check"
   },
   "dependencies": {
+    "@hookform/resolvers": "catalog:",
     "@packages/jds": "workspace:*",
     "@tailwindcss/vite": "catalog:",
+    "@use-funnel/browser": "0.0.17",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "vite": "catalog:"
+    "happy-dom": "^21.0.4",
+    "vite": "catalog:",
+    "vitest": "catalog:"
   }
 }
