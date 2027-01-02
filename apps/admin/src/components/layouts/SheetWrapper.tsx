@@ -47,8 +47,8 @@ function SheetWrapper({
       className={cn(
         "relative mx-auto",
         "w-full px-4 md:px-6 max-w-8xl",
-        "flex flex-col min-h-screen",
-        mobileFullPage && "max-md:pt-4!",
+        "flex min-h-screen flex-col max-md:min-h-[calc(100dvh-3.5rem)]",
+        mobileFullPage ? "max-md:pt-4!" : "max-md:pt-5!",
         className,
       )}
       style={{ paddingTop: `${paddingTop}px` }}

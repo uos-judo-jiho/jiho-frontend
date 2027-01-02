@@ -95,7 +95,7 @@ export const AwardReorder = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-neutral-50 py-2">
+      <div className="sticky top-0 z-20 max-md:top-14 flex items-center justify-between gap-3 bg-neutral-50 py-2">
         <p className="text-sm text-neutral-500">손잡이를 끌어 옮기세요.</p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={onDone}>
