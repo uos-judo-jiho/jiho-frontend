@@ -5,4 +5,7 @@ export {
   useInvalidateBoards,
 } from "./api";
 export { BoardPagination } from "./ui/board-pagination";
-export { RecentParticipants } from "./ui/recent-participants";
+export {
+  RecentParticipants,
+  useRecentParticipants,
+} from "./ui/recent-participants";

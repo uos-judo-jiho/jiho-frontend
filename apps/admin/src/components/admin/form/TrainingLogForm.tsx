@@ -1,6 +1,9 @@
 import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
 import { v2ApiModel } from "@packages/api/model";
 import { BookOpen } from "lucide-react";
+import { useState } from "react";
+
+import { QuickTrainingLogForm } from "./QuickTrainingLogForm";
 import { FormContainer } from "./StyledComponent/FormContainer";
 import { ArticleFormLayout } from "./shared/article-form-layout";
 import { ArticlePreview } from "./shared/article-preview";
@@ -29,6 +32,20 @@ function TrainingLogForm({ data }: TrainingLogFormProps) {
   const article: ArticleInfoType | undefined = data;
 
   const form = useArticleForm({ type: "training", data: article });
+  // 휴대폰에서 새로 쓸 때만 간편 화면으로 연다. 쓰는 도중에 화면을 돌려도
+  // 바뀌지 않게 처음 한 번만 본다
+  const [isQuick, setIsQuick] = useState(
+    () =>
+      form.isNew &&
+      form.canEdit &&
+      window.matchMedia("(max-width: 767px)").matches,
+  );
+
+  if (isQuick) {
+    return (
+      <QuickTrainingLogForm form={form} onDetailed={() => setIsQuick(false)} />
+    );
+  }
 
   return (
     <ArticleFormLayout
@@ -43,7 +60,10 @@ function TrainingLogForm({ data }: TrainingLogFormProps) {
           <TitleField disabled={form.readOnly} />
           <ParticipantField disabled={form.readOnly} />
           <DateField label="훈련 날짜" disabled={form.readOnly} />
-          <ImageField disabled={form.readOnly} />
+          <ImageField
+            disabled={form.readOnly}
+            onUploadingChange={form.setIsUploading}
+          />
         </div>
       </FormContainer>
 

@@ -51,7 +51,11 @@ const NewsGalleryFrom = ({ year }: NewsGalleryFromProps) => {
     >
       <FormContainer>
         <div>
-          <ImageField imageLimit={50} disabled={form.readOnly} />
+          <ImageField
+            imageLimit={50}
+            disabled={form.readOnly}
+            onUploadingChange={form.setIsUploading}
+          />
         </div>
       </FormContainer>
     </ArticleFormLayout>

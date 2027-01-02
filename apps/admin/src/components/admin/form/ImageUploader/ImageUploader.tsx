@@ -1,3 +1,4 @@
+import { extractMessage } from "@/shared/lib/extract-message";
 import { cn } from "@/shared/lib/utils";
 import {
   closestCenter,
@@ -17,7 +18,14 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { v2Admin } from "@packages/api";
-import React, { ChangeEvent, DragEvent, useRef, useState } from "react";
+import React, {
+  ChangeEvent,
+  DragEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Camera, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   InputContainer,
@@ -34,7 +42,12 @@ type ImageUploaderProps = {
   onChange: (next: string[]) => void;
   imageLimit?: number;
   disabled?: boolean;
+  /** 올리는 동안 저장을 막을 수 있게 알린다 */
+  onUploadingChange: (uploading: boolean) => void;
 };
+
+/** HEIC 를 빼 두면 아이폰이 JPEG 로 바꿔서 준다 (서버가 HEIC 를 못 읽는다) */
+const ACCEPT = "image/jpeg,image/png,image/webp";
 
 interface SortableItemProps {
   id: string;
@@ -70,7 +83,7 @@ const SortableImage = ({
       ref={setNodeRef}
       style={style}
       key={id}
-      className="group border border-gray-300 relative"
+      className="group aspect-square overflow-hidden rounded-md border border-gray-300 bg-gray-100 relative"
     >
       <div
         {...attributes}
@@ -81,27 +94,18 @@ const SortableImage = ({
         )}
       >
         <div className="w-full h-full flex items-center justify-center">
-          <PreviewImg src={id} />
+          <PreviewImg src={id} className="h-full" />
         </div>
       </div>
       {!disabled && (
         <TagDeleteButton
-          className="absolute top-2 right-2 bg-gray-100/50 border border-black/30 rounded-full p-1 hover:bg-white hover:border-black transition-all text-black flex items-center justify-center w-7 h-7 shadow-sm opacity-0 group-hover:opacity-100 z-20"
+          type="button"
+          aria-label={`${index + 1}번째 사진 삭제`}
+          // 손가락으로 쓰는 화면에는 마우스를 올린 상태가 없어 늘 보여 준다
+          className="absolute top-1 right-1 bg-white/90 border border-black/30 rounded-full text-black flex items-center justify-center size-8 shadow-sm z-20 transition-opacity [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
           onClick={(event) => onDelete(event, index)}
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <X aria-hidden className="size-4" />
         </TagDeleteButton>
       )}
       <div className="absolute bottom-1 left-1 bg-white/50 text-black-600 size-5 rounded flex items-center justify-center text-xs">
@@ -116,10 +120,19 @@ const ImageUploader = ({
   onChange,
   imageLimit = 10,
   disabled = false,
+  onUploadingChange,
 }: ImageUploaderProps) => {
+  /** 올리는 중인 사진 수 */
+  const [uploadingCount, setUploadingCount] = useState(0);
+  // 올리는 동안 사진을 지우거나 순서를 바꿔도 끝났을 때 되돌아가지 않게 한다
+  const latestValue = useRef(value);
+  useEffect(() => {
+    latestValue.current = value;
+  }, [value]);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const isUploading = uploadingCount > 0;
   const isFull = value.length >= imageLimit;
 
   const sensors = useSensors(
@@ -144,6 +157,8 @@ const ImageUploader = ({
 
   const handleFiles = async (files: FileList | File[]) => {
     const currentCount = value.length;
+    // 끌어다 놓기는 잠긴 입력칸을 거치지 않는다
+    if (uploadingCount > 0) return;
     if (isFull) {
       toast.warning(`사진은 최대 ${imageLimit}장까지 추가할 수 있습니다.`);
       return;
@@ -160,22 +175,31 @@ const ImageUploader = ({
       }
     }
 
-    try {
-      const uploadPromises = fileArr.map((file) =>
-        imageUploadMutation.mutateAsync({
-          data: { file },
-        }),
+    setUploadingCount(fileArr.length);
+    onUploadingChange(true);
+    // 하나가 실패해도 올라간 사진은 남긴다
+    const results = await Promise.allSettled(
+      fileArr.map((file) =>
+        imageUploadMutation.mutateAsync({ data: { file } }),
+      ),
+    );
+    setUploadingCount(0);
+    onUploadingChange(false);
+
+    const uploaded = results.flatMap((result) =>
+      result.status === "fulfilled" ? [result.value.data.url] : [],
+    );
+    const failed = results.filter((result) => result.status === "rejected");
+
+    if (uploaded.length > 0) onChange([...latestValue.current, ...uploaded]);
+    if (failed.length > 0) {
+      console.error("image upload failed:", failed);
+      toast.error(
+        extractMessage(
+          failed[0].reason,
+          `사진 ${failed.length}장을 올리지 못했습니다.`,
+        ),
       );
-
-      const responses = await Promise.all(uploadPromises);
-      const newUrls = responses.map((res) => res.data.url);
-
-      if (newUrls.length > 0) {
-        onChange([...value, ...newUrls]);
-      }
-    } catch (error) {
-      console.error("Image upload failed:", error);
-      toast.error("이미지 업로드에 실패했습니다.");
     }
   };
 
@@ -224,13 +248,13 @@ const ImageUploader = ({
   };
 
   return (
-    <InputContainer>
-      <StyledLabel htmlFor="file" aria-required="true">
-        사진 올리기 (최대 {imageLimit}장)
+    <InputContainer data-field="images">
+      <StyledLabel htmlFor="file">
+        사진 {value.length}/{imageLimit}
       </StyledLabel>
       <div
         className={cn(
-          "flex flex-col items-center justify-center border-2 border-dashed rounded-md p-6 transition-colors",
+          "flex flex-col items-center justify-center border border-dashed rounded-lg p-4 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
           disabled
             ? "border-gray-200 bg-gray-50 cursor-not-allowed"
             : isDragging
@@ -242,29 +266,46 @@ const ImageUploader = ({
         onDragOver={disabled ? undefined : onDragOver}
         onDragLeave={disabled ? undefined : onDragLeave}
         onClick={() => !disabled && inputRef.current?.click()}
+        onKeyDown={(event) => {
+          if (disabled || (event.key !== "Enter" && event.key !== " ")) return;
+          event.preventDefault();
+          inputRef.current?.click();
+        }}
         tabIndex={disabled ? -1 : 0}
         role="button"
-        aria-label="이미지 드래그 앤 드랍 또는 클릭"
+        aria-label="사진 고르기"
+        aria-disabled={disabled}
       >
         <input
           ref={inputRef}
           id="file"
-          accept="image/*"
+          accept={ACCEPT}
           type="file"
           name="file"
           onChange={onFileChange}
           multiple
           className="hidden"
-          disabled={disabled || isFull || imageUploadMutation.isPending}
+          disabled={disabled || isFull || isUploading}
         />
-        <span className="text-sm text-gray-500 text-center">
+        {!disabled &&
+          (isUploading ? (
+            <Loader2
+              aria-hidden
+              className="mb-1.5 size-7 animate-spin text-neutral-500"
+            />
+          ) : (
+            <Camera aria-hidden className="mb-1.5 size-7 text-neutral-500" />
+          ))}
+        <span role="status" className="text-sm text-gray-500 text-center">
           {disabled
             ? "이미지 업로드 권한이 없습니다."
-            : "이미지를 드래그 앤 드랍하거나 클릭해서 업로드하세요"}
+            : isUploading
+              ? `사진 ${uploadingCount}장을 올리는 중…`
+              : "사진 찍기 · 사진 고르기"}
         </span>
         {!disabled && (
           <span className="text-xs text-gray-400 mt-1">
-            (최대 {imageLimit}장, jpg/png/webp 등)
+            여러 장을 한 번에 고르거나 끌어다 놓을 수 있습니다.
           </span>
         )}
       </div>
@@ -275,7 +316,7 @@ const ImageUploader = ({
         onDragEnd={handleDragEnd}
       >
         <SortableContext items={value} strategy={rectSortingStrategy}>
-          <PreviewContainer className="mt-4">
+          <PreviewContainer className="grid-rows-none grid-cols-3 md:grid-cols-5">
             {value.map((url, index) => (
               <SortableImage
                 key={url}

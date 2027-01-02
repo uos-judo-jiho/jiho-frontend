@@ -8,6 +8,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { FormProvider } from "react-hook-form";
 import { ButtonContainer } from "../StyledComponent/FormContainer";
+import { DraftNotice } from "./draft-notice";
 import type { ArticleFormController } from "./use-article-form";
 
 type ArticleFormLayoutProps = {
@@ -19,16 +20,6 @@ type ArticleFormLayoutProps = {
   /** 액션 버튼 아래에 붙는 영역 (본문 미리보기 등). */
   footer?: ReactNode;
 };
-
-/** "1월 1일 04:30" */
-const formatSavedAt = (savedAt: number) =>
-  new Intl.DateTimeFormat("ko-KR", {
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(savedAt);
 
 /**
  * 게시판별 폼이 공유하는 껍데기 — 헤더 / 액션 버튼 / 저장 중 오버레이.
@@ -77,22 +68,7 @@ export const ArticleFormLayout = ({
       }
     />
 
-    {form.restoredAt !== undefined && (
-      <div
-        role="status"
-        className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md bg-gray-100 px-4 py-3 text-sm"
-      >
-        <span>{formatSavedAt(form.restoredAt)}에 쓰던 글을 불러왔습니다.</span>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={form.discardDraft}
-        >
-          새로 쓰기
-        </Button>
-      </div>
-    )}
+    <DraftNotice form={form} />
 
     {children}
 
@@ -124,9 +100,10 @@ export const ArticleFormLayout = ({
           <Button
             variant="default"
             className="text-primary bg-blue-500 hover:bg-blue-600"
+            disabled={form.isUploading}
             onClick={() => form.submit()}
           >
-            제출
+            {form.isUploading ? "사진 올리는 중…" : "제출"}
           </Button>
         )}
       </div>
