@@ -16,6 +16,7 @@ import { Route as AuthAwardsRouteImport } from './routes/_auth/awards'
 import { Route as AuthRosterRouteImport } from './routes/_auth/roster'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicRegisterRouteImport } from './routes/_public/register'
+import { Route as PublicWithdrawnRouteImport } from './routes/_public/withdrawn'
 import { Route as AuthAccountingIndexRouteImport } from './routes/_auth/accounting/index'
 import { Route as AuthAccountingRecordIdRouteImport } from './routes/_auth/accounting/$recordId'
 import { Route as AuthAccountingImportRouteImport } from './routes/_auth/accounting/import'
@@ -87,6 +88,11 @@ const PublicLoginRoute = PublicLoginRouteImport.update({
 const PublicRegisterRoute = PublicRegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicWithdrawnRoute = PublicWithdrawnRouteImport.update({
+  id: '/withdrawn',
+  path: '/withdrawn',
   getParentRoute: () => PublicRoute,
 } as any)
 const AuthAccountingIndexRoute = AuthAccountingIndexRouteImport.update({
@@ -296,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/roster': typeof AuthRosterRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/withdrawn': typeof PublicWithdrawnRoute
   '/accounting/$recordId': typeof AuthAccountingRecordIdRoute
   '/accounting/import': typeof AuthAccountingImportRoute
   '/accounting/write': typeof AuthAccountingWriteRoute
@@ -342,6 +349,7 @@ export interface FileRoutesByTo {
   '/roster': typeof AuthRosterRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
+  '/withdrawn': typeof PublicWithdrawnRoute
   '/accounting/$recordId': typeof AuthAccountingRecordIdRoute
   '/accounting/import': typeof AuthAccountingImportRoute
   '/accounting/write': typeof AuthAccountingWriteRoute
@@ -390,6 +398,7 @@ export interface FileRoutesById {
   '/_auth/roster': typeof AuthRosterRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
+  '/_public/withdrawn': typeof PublicWithdrawnRoute
   '/_auth/': typeof AuthIndexRoute
   '/_auth/accounting/$recordId': typeof AuthAccountingRecordIdRoute
   '/_auth/accounting/import': typeof AuthAccountingImportRoute
@@ -439,6 +448,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/login'
     | '/register'
+    | '/withdrawn'
     | '/accounting/$recordId'
     | '/accounting/import'
     | '/accounting/write'
@@ -485,6 +495,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/login'
     | '/register'
+    | '/withdrawn'
     | '/accounting/$recordId'
     | '/accounting/import'
     | '/accounting/write'
@@ -532,6 +543,7 @@ export interface FileRouteTypes {
     | '/_auth/roster'
     | '/_public/login'
     | '/_public/register'
+    | '/_public/withdrawn'
     | '/_auth/'
     | '/_auth/accounting/$recordId'
     | '/_auth/accounting/import'
@@ -628,6 +640,13 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof PublicRegisterRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/withdrawn': {
+      id: '/_public/withdrawn'
+      path: '/withdrawn'
+      fullPath: '/withdrawn'
+      preLoaderRoute: typeof PublicWithdrawnRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_auth/accounting/': {
@@ -1002,11 +1021,13 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 interface PublicRouteChildren {
   PublicLoginRoute: typeof PublicLoginRoute
   PublicRegisterRoute: typeof PublicRegisterRoute
+  PublicWithdrawnRoute: typeof PublicWithdrawnRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
   PublicLoginRoute: PublicLoginRoute,
   PublicRegisterRoute: PublicRegisterRoute,
+  PublicWithdrawnRoute: PublicWithdrawnRoute,
 }
 
 const PublicRouteWithChildren =

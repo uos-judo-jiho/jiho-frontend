@@ -2,6 +2,7 @@ export const RouterUrl = {
   홈: "/",
   로그인: "/login",
   회원가입: "/register",
+  탈퇴완료: "/withdrawn",
   뉴스: {
     목록: "/news",
     갤러리목록: "/news/gallery",
