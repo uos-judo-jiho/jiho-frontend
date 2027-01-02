@@ -9,7 +9,7 @@ import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type FieldErrors, useForm } from "react-hook-form";
 import { useState } from "react";
 import { toast } from "sonner";
-import { draftKey } from "../lib/article-draft";
+import { draftKey, hasUploadingImage } from "../lib/article-draft";
 import {
   articleFormSchema,
   galleryFormSchema,
@@ -248,7 +248,15 @@ export const useArticleForm = ({
 
   const submit = ({ confirm = true, onInvalid }: SubmitOptions = {}) =>
     methods.handleSubmit(
-      (values) => save(values, confirm),
+      (values) => {
+        if (hasUploadingImage(values.description)) {
+          toast.info(
+            "본문에 넣은 사진을 올리는 중입니다. 잠시 뒤에 저장해 주세요.",
+          );
+          return;
+        }
+        return save(values, confirm);
+      },
       (errors) => {
         onInvalid?.(errors);
         focusFirstInvalid(errors);

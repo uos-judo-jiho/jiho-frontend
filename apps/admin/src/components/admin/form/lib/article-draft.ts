@@ -31,6 +31,10 @@ export const draftKey = (userId: number, type: ArticleBoardType) =>
 /** 올리는 도중에 창을 닫으면 남는 표시. 되살려도 이어서 올라가지 않는다 */
 const UPLOADING_IMAGE = /!\[[^\]\n]* 올리는 중…\]\(\)\n?/g;
 
+/** 본문에 넣은 사진이 아직 올라가는 중인지. 이때 저장하면 깨진 사진이 남는다 */
+export const hasUploadingImage = (description: string) =>
+  description.search(UPLOADING_IMAGE) !== -1;
+
 const isBlank = ({
   title,
   description,

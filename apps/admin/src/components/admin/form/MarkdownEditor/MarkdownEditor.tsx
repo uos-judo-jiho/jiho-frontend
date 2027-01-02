@@ -1,12 +1,14 @@
 import { HelpMarkdown } from "@/components/admin/form/Help/HelpMarkdown";
 import { Button } from "@/components/ui/button";
-import { useFileUpload } from "@/shared/hooks/useFileUpload";
 import { cn } from "@/shared/lib/utils";
 import { ArticleBody } from "@packages/jds/article";
 import MDEditor from "@uiw/react-md-editor";
 import "@uiw/react-md-editor/markdown-editor.css";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
+
+import { insertLines } from "./markdown-edit";
+import { useBodyImages } from "./use-body-images";
 
 type MarkdownEditorProps = {
   value: string;
@@ -46,44 +48,9 @@ export const MarkdownEditor = ({
 }: MarkdownEditorProps) => {
   const [mode, setMode] = useState<EditorMode>("live");
   const [isDragOver, setIsDragOver] = useState(false);
-  const { uploadFile, uploadsArray } = useFileUpload();
-  const uploadingPlaceholdersRef = useRef<Map<string, string>>(new Map());
+  const { addImages } = useBodyImages(value, onChange);
 
-  /**
-   * 업로드가 끝나면 끼워 둔 플레이스홀더를 실제 이미지(또는 지움)로 바꾼다.
-   *
-   * 예전에는 본문을 `internalValue` state 로 한 벌 더 들고 `value` 가 바뀔 때마다
-   * effect 로 맞췄다. prop 을 state 로 복사하는 그 구조가 "입력하는 동안 값이
-   * 되돌아가는" 종류의 버그를 부르므로 걷어냈다 — 본문의 유일한 출처는 `value` 다.
-   *
-   * 그래서 `value` 를 의존성에 둔다. 타이핑마다 효과가 돌지만, 처리할 업로드가
-   * 없으면 빈 배열을 한 번 훑고 끝난다. 끝난 업로드는 map 에서 지우므로 같은
-   * 치환이 두 번 일어나지 않는다.
-   */
-  useEffect(() => {
-    for (const upload of uploadsArray) {
-      const placeholder = uploadingPlaceholdersRef.current.get(upload.uploadId);
-      if (!placeholder) continue;
-
-      if (upload.status === "completed" && upload.url) {
-        uploadingPlaceholdersRef.current.delete(upload.uploadId);
-        onChange(value.replace(placeholder, `![Image](${upload.url})`));
-        continue;
-      }
-
-      if (upload.status === "error") {
-        uploadingPlaceholdersRef.current.delete(upload.uploadId);
-        toast.error(
-          `이미지 업로드에 실패했습니다: ${upload.error ?? "알 수 없는 오류"}`,
-        );
-        // 실패한 플레이스홀더는 본문에서 지운다 — 깨진 이미지 문법을 남기면
-        // 글쓴이가 직접 찾아 지워야 한다
-        onChange(value.replace(placeholder, ""));
-      }
-    }
-  }, [uploadsArray, value, onChange]);
-
-  const handleDrop = async (event: React.DragEvent) => {
+  const handleDrop = (event: React.DragEvent) => {
     event.preventDefault();
     event.stopPropagation();
     setIsDragOver(false);
@@ -97,28 +64,14 @@ export const MarkdownEditor = ({
       return;
     }
 
-    // 여러 장을 올릴 때 사이사이 await 가 들어가므로 prop 으로 온 value 는 곧
-    // 낡는다. 이 핸들러가 본문을 이어 붙이는 주체이니 여기서 직접 들고 간다
-    let text = value;
-
-    for (const file of imageFiles) {
-      // 업로드를 기다리는 동안 자리를 잡아 둔다. 파일 이름을 넣어 여러 장을
-      // 동시에 올려도 서로 다른 문자열이 되게 한다
-      const uploadingPlaceholder = `![${file.name} 올리는 중…]()\n`;
-
-      text += uploadingPlaceholder;
-      onChange(text);
-
-      try {
-        const uploadId = await uploadFile(file, "markdown-images");
-        uploadingPlaceholdersRef.current.set(uploadId, uploadingPlaceholder);
-      } catch (error) {
-        console.error("Image upload failed:", error);
-        toast.error("이미지 업로드에 실패했습니다.");
-        text = text.replace(uploadingPlaceholder, "");
-        onChange(text);
-      }
-    }
+    void addImages(
+      imageFiles,
+      (placeholders) =>
+        insertLines(
+          { text: value, start: value.length, end: value.length },
+          placeholders,
+        ).text,
+    );
   };
 
   const handleDragEnter = (event: React.DragEvent) => {
