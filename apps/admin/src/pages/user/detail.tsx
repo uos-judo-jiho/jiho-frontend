@@ -1,6 +1,7 @@
 import { extractMessage } from "@/shared/lib/extract-message";
 import { Badge } from "@/components/common/badge";
 import SkeletonItem from "@/components/common/Skeletons/SkeletonItem";
+import { openConfirmDialog } from "@/components/common/Modals";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +10,6 @@ import { v2Admin } from "@packages/api";
 import { v2AdminModel } from "@packages/api/model";
 import { useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { User as UserIcon } from "lucide-react";
 import { Suspense, useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -65,7 +65,6 @@ export const UserDetailPage = () => {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        icon={UserIcon}
         title="회원 상세 정보"
         description="회원의 기본 정보 및 추가 정보를 확인하고 관리합니다."
       />
@@ -75,17 +74,23 @@ export const UserDetailPage = () => {
       <div>
         <Button
           variant="destructive"
-          onClick={() => {
-            if (window.confirm("정말로 이 회원을 삭제하시겠습니까?")) {
-              deleteMemberMutation.mutate(
-                { adminId: Number(id) },
-                {
-                  onSuccess: () => {
-                    navigation({ to: "/users", replace: true });
-                  },
+          disabled={deleteMemberMutation.isPending}
+          onClick={async () => {
+            const confirmed = await openConfirmDialog({
+              title: "회원 삭제",
+              description: "정말로 이 회원을 삭제하시겠습니까?",
+              confirmText: "삭제",
+              destructive: true,
+            });
+            if (!confirmed) return;
+            deleteMemberMutation.mutate(
+              { adminId: Number(id) },
+              {
+                onSuccess: () => {
+                  navigation({ to: "/users", replace: true });
                 },
-              );
-            }
+              },
+            );
           }}
         >
           회원 삭제

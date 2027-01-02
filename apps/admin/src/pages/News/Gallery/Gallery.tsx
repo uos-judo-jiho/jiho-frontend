@@ -1,7 +1,7 @@
-import FormContainer from "@/components/admin/form/FormContainer";
 import DetailImageModal from "@/components/common/Modals/DetailImageModal/DetailImageModal";
 import SkeletonItem from "@/components/common/Skeletons/SkeletonItem";
-import Col from "@/components/layouts/Col";
+import { PageHeader } from "@/components/layouts/PageHeader";
+import { Button } from "@/components/ui/button";
 import { v2Api } from "@packages/api";
 import { Suspense, useState } from "react";
 import { Link, useParams } from "@tanstack/react-router";
@@ -10,14 +10,24 @@ import { Link, useParams } from "@tanstack/react-router";
 const GALLERY_IMAGE_LIMIT = 200;
 
 const Gallery = () => {
-  const { year } = useParams({ strict: false });
+  const { year = "" } = useParams({ strict: false });
 
   return (
-    <FormContainer title={`지호지 갤러리 관리 (${year}년)`}>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`${year}년 갤러리`}
+        rightElement={
+          <Button asChild>
+            <Link to="/news/$year/gallery/write" params={{ year }}>
+              사진 고치기
+            </Link>
+          </Button>
+        }
+      />
       <Suspense fallback={<SkeletonItem />}>
         <Inner />
       </Suspense>
-    </FormContainer>
+    </div>
   );
 };
 
@@ -30,14 +40,7 @@ const Inner = () => {
     { query: { select: (response) => response.data.items } },
   );
   return (
-    <Col gap={20}>
-      <Link
-        to="/news/$year/gallery/write"
-        params={{ year: String(year) }}
-        className="inline-block px-6 py-3 bg-blue-500 text-white rounded no-underline text-sm transition-all mb-5 hover:opacity-90 active:opacity-80 active:scale-[0.98]"
-      >
-        갤러리 이미지 수정하기
-      </Link>
+    <>
       {images.length > 0 ? (
         <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
           {images.map((imgSrc, index) => (
@@ -49,11 +52,11 @@ const Inner = () => {
           ))}
         </div>
       ) : (
-        <div className="p-4 text-sm leading-normal font-bold text-center">
-          해당 년도 사진이 없습니다
-        </div>
+        <p className="text-sm text-neutral-500">
+          이 해에 올린 사진이 없습니다.
+        </p>
       )}
-    </Col>
+    </>
   );
 };
 

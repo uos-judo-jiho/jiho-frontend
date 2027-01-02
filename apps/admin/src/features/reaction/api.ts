@@ -20,28 +20,3 @@ export const useBoardReactions = (boardId: number | undefined) =>
       select: (response) => response.data,
     },
   });
-
-/** 게시글 최대 100건의 반응 요약을 한 번에. 목록 화면의 N+1 을 피한다. */
-export const MAX_BULK_BOARD_IDS = 100;
-
-export const useBulkBoardReactions = (boardIds: number[]) => {
-  const ids = boardIds.filter(Number.isFinite).slice(0, MAX_BULK_BOARD_IDS);
-
-  return v2Api.useListBoardReactionsByIds(
-    { boardIds: ids.join(",") },
-    {
-      ...withCredentials,
-      query: {
-        enabled: ids.length > 0,
-        staleTime: 30 * 1000,
-        select: (response) =>
-          new Map(
-            response.data.summaries.map((summary) => [
-              summary.boardId,
-              summary,
-            ]),
-          ),
-      },
-    },
-  );
-};

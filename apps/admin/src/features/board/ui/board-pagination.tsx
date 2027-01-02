@@ -1,4 +1,4 @@
-import { NewArticleButton } from "@/components/admin/form/StyledComponent/FormContainer";
+import { Button } from "@/components/ui/button";
 import { BOARD_PAGE_SIZE } from "../api";
 
 type BoardPaginationProps = {
@@ -24,23 +24,25 @@ export const BoardPagination = ({
 
   return (
     <div className="flex items-center justify-center gap-4 py-4">
-      <NewArticleButton
-        className="disabled:cursor-not-allowed disabled:opacity-40"
+      <Button
+        type="button"
+        variant="outline"
         disabled={page === 0}
         onClick={() => onChange(page - 1)}
       >
         이전
-      </NewArticleButton>
+      </Button>
       <span className="text-sm text-muted-foreground">
         {page + 1} / {lastPage + 1} (총 {total}건)
       </span>
-      <NewArticleButton
-        className="disabled:cursor-not-allowed disabled:opacity-40"
+      <Button
+        type="button"
+        variant="outline"
         disabled={page >= lastPage}
         onClick={() => onChange(page + 1)}
       >
         다음
-      </NewArticleButton>
+      </Button>
     </div>
   );
 };

@@ -1,12 +1,6 @@
 import { extractMessage } from "@/shared/lib/extract-message";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { PageHeader } from "@/components/layouts/PageHeader";
 import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { v2Admin } from "@packages/api";
@@ -69,70 +63,68 @@ export const PasswordChangePage = () => {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">비밀번호 변경</CardTitle>
-      </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-neutral-700">
-              현재 비밀번호
-            </label>
-            <Input
-              type="password"
-              placeholder="현재 비밀번호를 입력하세요"
-              {...register("currentPassword")}
-            />
-            {errors.currentPassword && (
-              <p className="text-xs text-red-500">
-                {errors.currentPassword.message}
-              </p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-neutral-700">
-              새 비밀번호
-            </label>
-            <Input
-              type="password"
-              placeholder="새 비밀번호 (8자 이상, 숫자 포함)"
-              {...register("newPassword")}
-            />
-            {errors.newPassword && (
-              <p className="text-xs text-red-500">
-                {errors.newPassword.message}
-              </p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-neutral-700">
-              새 비밀번호 확인
-            </label>
-            <Input
-              type="password"
-              placeholder="새 비밀번호를 다시 입력하세요"
-              {...register("confirmPassword")}
-            />
-            {errors.confirmPassword && (
-              <p className="text-xs text-red-500">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
-        </CardContent>
-        <CardFooter className="pt-24">
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={changePasswordMutation.isPending}
-          >
-            {changePasswordMutation.isPending
-              ? "변경 중..."
-              : "비밀번호 변경하기"}
-          </Button>
-        </CardFooter>
+    <div className="flex max-w-md flex-col gap-6">
+      <PageHeader title="비밀번호 변경" />
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col items-start gap-4"
+      >
+        <div className="w-full space-y-2">
+          <label htmlFor="currentPassword" className="text-sm font-medium">
+            현재 비밀번호
+          </label>
+          <Input
+            type="password"
+            placeholder="현재 비밀번호를 입력하세요"
+            id="currentPassword"
+            autoComplete="current-password"
+            aria-invalid={Boolean(errors.currentPassword)}
+            {...register("currentPassword")}
+          />
+          {errors.currentPassword && (
+            <p className="text-sm text-red-600">
+              {errors.currentPassword.message}
+            </p>
+          )}
+        </div>
+        <div className="w-full space-y-2">
+          <label htmlFor="newPassword" className="text-sm font-medium">
+            새 비밀번호
+          </label>
+          <Input
+            type="password"
+            placeholder="새 비밀번호 (8자 이상, 숫자 포함)"
+            id="newPassword"
+            autoComplete="new-password"
+            aria-invalid={Boolean(errors.newPassword)}
+            {...register("newPassword")}
+          />
+          {errors.newPassword && (
+            <p className="text-sm text-red-600">{errors.newPassword.message}</p>
+          )}
+        </div>
+        <div className="w-full space-y-2">
+          <label htmlFor="confirmPassword" className="text-sm font-medium">
+            새 비밀번호 확인
+          </label>
+          <Input
+            type="password"
+            placeholder="새 비밀번호를 다시 입력하세요"
+            id="confirmPassword"
+            autoComplete="new-password"
+            aria-invalid={Boolean(errors.confirmPassword)}
+            {...register("confirmPassword")}
+          />
+          {errors.confirmPassword && (
+            <p className="text-sm text-red-600">
+              {errors.confirmPassword.message}
+            </p>
+          )}
+        </div>
+        <Button type="submit" disabled={changePasswordMutation.isPending}>
+          {changePasswordMutation.isPending ? "변경 중…" : "비밀번호 변경하기"}
+        </Button>
       </form>
-    </Card>
+    </div>
   );
 };

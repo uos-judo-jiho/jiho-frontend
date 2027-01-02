@@ -1,5 +1,4 @@
 import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
-import { Bell } from "lucide-react";
 import { FormContainer } from "./StyledComponent/FormContainer";
 import { ArticleFormLayout } from "./shared/article-form-layout";
 import { ArticlePreview } from "./shared/article-preview";
@@ -25,7 +24,6 @@ function NoticeForm({ data }: NoticeFormProps) {
     <ArticleFormLayout
       form={form}
       title={data ? "공지사항 수정" : "공지사항 글쓰기"}
-      icon={Bell}
       footer={<ArticlePreview type="notice" />}
     >
       <FormContainer>

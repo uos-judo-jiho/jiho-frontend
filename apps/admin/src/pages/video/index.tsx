@@ -1,5 +1,6 @@
 import { extractMessage } from "@/shared/lib/extract-message";
 import { RouterUrl } from "@/app/routers/router-url";
+import { openConfirmDialog } from "@/components/common/Modals";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { KebabMenu } from "@/components/ui/kebab-menu";
@@ -9,7 +10,7 @@ import {
   useIsRoot,
   useVideoJobs,
 } from "@/features/video/hooks";
-import { ArrowUpRightFromSquareIcon, ChevronRight, Film } from "lucide-react";
+import { ArrowUpRightFromSquareIcon, ChevronRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 
@@ -23,12 +24,10 @@ export const VideoLabelingPage = () => {
   const { data: jobs, isLoading, isError } = useVideoJobs();
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
-        icon={Film}
         title="하이라이트 라벨링"
         description="분석된 영상 하이라이트를 검토하고 라벨을 달아요."
-        className="justify-normal gap-4"
       />
 
       <Link
@@ -69,13 +68,14 @@ const JobRow = ({ job }: { job: VideoJobListItem }) => {
   const isRoot = useIsRoot();
   const deleteJob = useDeleteVideoJob();
 
-  const handleDelete = () => {
-    if (
-      !window.confirm(
-        `'${job.originalFilename}' 영상과 하이라이트·라벨을 모두 삭제할까요? 되돌릴 수 없어요.`,
-      )
-    )
-      return;
+  const handleDelete = async () => {
+    const confirmed = await openConfirmDialog({
+      title: "영상 삭제",
+      description: `'${job.originalFilename}' 영상과 하이라이트·라벨을 모두 삭제할까요? 되돌릴 수 없어요.`,
+      confirmText: "삭제",
+      destructive: true,
+    });
+    if (!confirmed) return;
     deleteJob.mutate(
       { jobId: job.id },
       {

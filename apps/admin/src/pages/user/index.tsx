@@ -4,7 +4,6 @@ import { UserTable } from "@/features/user/ui/user-table";
 import { WaitedApproval } from "@/features/user/ui/waited-approval-card";
 import { WaitedRole } from "@/features/user/ui/waited-role-card";
 import { v2Admin } from "@packages/api";
-import { Users } from "lucide-react";
 import { Suspense } from "react";
 import { Navigate } from "@tanstack/react-router";
 
@@ -28,11 +27,10 @@ export const UserPage = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        icon={Users}
         title="회원 관리"
         description="시스템에 등록된 회원을 관리해요."
       />
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         <Section title="가입 승인 대기">
           <Suspense>
             <WaitedApproval showAll />
@@ -63,7 +61,7 @@ const Section = ({
 }) => {
   return (
     <div className="flex flex-col gap-2">
-      <h2 className="text-xl font-bold">{title}</h2>
+      <h2 className="text-lg font-semibold">{title}</h2>
       {children}
     </div>
   );

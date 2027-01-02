@@ -1,5 +1,4 @@
 import { v2Api } from "@packages/api";
-import { Newspaper } from "lucide-react";
 import { FormContainer } from "./StyledComponent/FormContainer";
 import { ArticleFormLayout } from "./shared/article-form-layout";
 import { ImageField } from "./shared/fields";
@@ -46,8 +45,7 @@ const NewsGalleryFrom = ({ year }: NewsGalleryFromProps) => {
   return (
     <ArticleFormLayout
       form={form}
-      title={`${year.slice(0, 4)}년 갤러리 작성`}
-      icon={Newspaper}
+      title={`${year.slice(0, 4)}년 갤러리 사진 고치기`}
     >
       <FormContainer>
         <div>

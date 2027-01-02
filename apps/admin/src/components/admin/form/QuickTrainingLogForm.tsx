@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { FormProvider } from "react-hook-form";
 
+import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -45,7 +46,7 @@ export const QuickTrainingLogForm = ({
           자세히 쓰기
         </button>
       </div>
-      <h1 className="mb-5 text-xl font-bold">훈련일지 작성</h1>
+      <PageHeader title="훈련일지 작성" className="mb-5" />
 
       <DraftNotice form={form} />
 
