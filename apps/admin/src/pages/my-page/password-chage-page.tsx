@@ -43,7 +43,7 @@ export const PasswordChangePage = () => {
     axios: { withCredentials: true },
     mutation: {
       onSuccess: () => {
-        toast.success("비밀번호가 성공적으로 변경되었습니다.");
+        toast.success("비밀번호를 바꿨습니다. 다른 기기에서는 로그아웃됩니다.");
         reset();
       },
       onError: (error) => {
@@ -64,7 +64,10 @@ export const PasswordChangePage = () => {
 
   return (
     <div className="flex max-w-md flex-col gap-6">
-      <PageHeader title="비밀번호 변경" />
+      <PageHeader
+        title="비밀번호 변경"
+        description="바꾸면 이 브라우저를 뺀 모든 기기에서 로그아웃됩니다."
+      />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col items-start gap-4"
