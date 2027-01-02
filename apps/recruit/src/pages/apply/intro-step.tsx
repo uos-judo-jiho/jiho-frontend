@@ -23,8 +23,8 @@ export const IntroStep = ({
           <div className="flex flex-col gap-3 pt-6 lg:pt-0">
             <p className="font-semibold text-accent-strong">{form.name}</p>
             <Title autoFocus={false}>신입부원을 모집해요.</Title>
-            <p className="text-ink-muted">
-              유도가 처음이어도 괜찮아요. 구르기와 낙법부터 함께 배워요.
+            <p className="text-ink-muted whitespace-pre-line">
+              {"유도가 처음이어도 괜찮아요.\n구르기와 낙법부터 함께 배워요."}
             </p>
           </div>
 
