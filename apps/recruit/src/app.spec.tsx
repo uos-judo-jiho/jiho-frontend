@@ -120,6 +120,33 @@ describe("지원서", () => {
     expect(document.activeElement).toBe(screen.getByLabelText("학번"));
   });
 
+  it("시작하기 전에 질문과 글자 수를 펼쳐 볼 수 있다", async () => {
+    serve([MOCK_FORM]);
+    render(<App />);
+    await userEvent.click(await screen.findByText("질문 미리보기"));
+    const items = screen.getAllByRole("listitem").map((li) => li.textContent);
+    expect(items).toContain("학번숫자 10자 이내");
+    expect(items).toContain("궁금한 점선택200자 이내");
+  });
+
+  it("학번이 없는 신입생은 입학 연도 두 자리로 넘어간다", async () => {
+    serve([MOCK_FORM]);
+    render(<App />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "지원서 쓰기" }),
+    );
+    await heading("기본 정보");
+    await fillBasic();
+    const studentId = screen.getByLabelText("학번");
+    await userEvent.clear(studentId);
+    await userEvent.type(studentId, "2027");
+    await press("다음");
+    expect(screen.getByText(/입학 연도 2자리를 입력/)).toBeTruthy();
+    await userEvent.type(studentId, "{Backspace}{Backspace}");
+    await press("다음");
+    await heading("유도 경험");
+  });
+
   it("동의하지 않으면 제출하지 않는다", async () => {
     const sent = serve([MOCK_FORM]);
     render(<App />);

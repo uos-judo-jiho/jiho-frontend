@@ -25,6 +25,8 @@ export type OpenForm = {
   /** 예: 2027년 1학기 */
   name: string;
   closesAt: string;
+  /** 모집이 끝나고 지원서를 보관하는 개월 수 */
+  retentionMonths: number;
   version: number;
   groups: QuestionGroup[];
 };

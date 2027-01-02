@@ -47,9 +47,9 @@ export const QuestionStep = ({
       {/* 확인 화면까지가 전체 단계다 */}
       <StepHeader current={index + 1} total={total + 1} onBack={onBack} />
       <main className="contents">
-        <Content>
+        <Content isFilled={group.questions.some((q) => q.input.multiline)}>
           <Title autoFocus={!wrongPath}>{group.title}</Title>
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-1 flex-col gap-8">
             {group.questions.map((question) => (
               <QuestionField key={question.id} question={question} />
             ))}

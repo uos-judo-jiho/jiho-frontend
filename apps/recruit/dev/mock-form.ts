@@ -28,9 +28,10 @@ const studentId: Question["input"] = {
   inputMode: "numeric",
   digitsOnly: true,
   maxLength: 10,
-  pattern: "^\\d{10}$",
-  patternMessage: "학번 10자리를 입력해 주세요.",
+  pattern: "^(\\d{2}|\\d{10})$",
+  patternMessage: "학번 10자리나 입학 연도 2자리를 입력해 주세요.",
   placeholder: "2027000000",
+  hint: "아직 학번이 없으면 입학 연도 두 자리만 써 주세요. 예: 27",
 };
 
 const uuid = (n: number) =>
@@ -42,6 +43,7 @@ export const MOCK_FORM: OpenForm = {
   name: "2027년 1학기",
   closesAt: "2027-03-14T23:59:59+09:00",
   version: 7,
+  retentionMonths: 3,
   groups: [
     {
       id: uuid(1),

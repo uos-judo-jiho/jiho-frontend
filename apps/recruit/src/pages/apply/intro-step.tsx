@@ -4,6 +4,8 @@ import { Button } from "@/ui/button";
 import { Actions, ClubMark, Content } from "@/ui/layout";
 import { Title } from "@/ui/title";
 
+import { QuestionPreview } from "./question-preview";
+
 export const IntroStep = ({
   form,
   groups,
@@ -13,8 +15,6 @@ export const IntroStep = ({
   groups: QuestionGroup[];
   onStart: () => void;
 }) => {
-  const count = groups.flatMap((group) => group.questions).length;
-
   return (
     <>
       <ClubMark />
@@ -36,8 +36,9 @@ export const IntroStep = ({
             <Row term="지원 마감">{formatDayTime(form.closesAt)}</Row>
             <Row term="정규 운동">매주 월, 수, 금 18:00–20:00</Row>
             <Row term="장소">건설공학관 지하 1층</Row>
-            <Row term="지원서">질문 {count}개</Row>
           </dl>
+
+          <QuestionPreview groups={groups} />
 
           <p className="text-caption text-ink-subtle">
             쓰던 내용은 저장되지 않습니다. 창을 닫거나 새로고침하면 처음부터

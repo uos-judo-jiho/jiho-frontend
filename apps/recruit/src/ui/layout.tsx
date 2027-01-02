@@ -42,8 +42,17 @@ export const ClubMark = () => (
 );
 
 /** 한 단계의 본문. 나타날 때 살짝 올라온다 */
-export const Content = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-1 animate-step-in flex-col gap-8 px-gutter pt-6 pb-10 lg:flex-none">
+export const Content = ({
+  isFilled = false,
+  children,
+}: {
+  /** 넓은 화면에서도 남는 높이를 채울지. 휴대폰에서는 늘 채운다 */
+  isFilled?: boolean;
+  children: ReactNode;
+}) => (
+  <div
+    className={`flex flex-1 animate-step-in flex-col gap-8 px-gutter pt-6 pb-10 ${isFilled ? "" : "lg:flex-none"}`}
+  >
     {children}
   </div>
 );

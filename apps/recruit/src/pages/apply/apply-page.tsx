@@ -148,6 +148,7 @@ export const ApplyPage = ({
         ) : step === "review" ? (
           <ReviewStep
             groups={groups}
+            retentionMonths={form.retentionMonths}
             hasFailed={hasFailed}
             onBack={() => history.back()}
             onEdit={(group) => history.push(group.id, { fromReview: true })}
