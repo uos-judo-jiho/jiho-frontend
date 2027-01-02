@@ -1,4 +1,4 @@
-import type { v2ApiModel } from "@packages/api/model";
+import type { v2AdminModel } from "@packages/api/model";
 import { Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 
@@ -9,7 +9,7 @@ export const BoardList = ({
   boards,
   toHref,
 }: {
-  boards: v2ApiModel.BoardSummary[];
+  boards: v2AdminModel.BoardSummary[];
   toHref: (id: number) => string;
 }) => (
   <ul className="divide-y divide-gray-200 border-y border-gray-200">

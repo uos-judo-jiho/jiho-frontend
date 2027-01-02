@@ -1,4 +1,4 @@
-import type { v2ApiModel } from "@packages/api/model";
+import type { v2AdminModel } from "@packages/api/model";
 import { useState } from "react";
 
 import { useBoardPage } from "../api";
@@ -6,7 +6,7 @@ import { BoardList } from "./board-list";
 import { BoardPagination } from "./board-pagination";
 
 type BoardListSectionProps = {
-  type: v2ApiModel.ListBoardsType;
+  type: v2AdminModel.ListAdminBoardsType;
   year?: number;
   toHref: (id: number) => string;
   /** 글이 하나도 없을 때 */

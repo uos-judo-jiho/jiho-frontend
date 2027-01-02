@@ -1,4 +1,4 @@
-import { v2Admin, v2Api } from "@packages/api";
+import { v2Admin } from "@packages/api";
 import type { v2AdminModel } from "@packages/api/model";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -26,7 +26,7 @@ export const useRestoreRevision = (boardId: number) => {
         await Promise.all([
           invalidateBoards(),
           queryClient.invalidateQueries({
-            queryKey: v2Api.getGetBoardQueryKey(boardId),
+            queryKey: v2Admin.getGetAdminBoardQueryKey(boardId),
           }),
           queryClient.invalidateQueries({
             queryKey: v2Admin.getListBoardRevisionsQueryKey(boardId),

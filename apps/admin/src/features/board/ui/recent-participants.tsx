@@ -1,5 +1,5 @@
-import { v2Api } from "@packages/api";
-import type { v2ApiModel } from "@packages/api/model";
+import { v2Admin } from "@packages/api";
+import type { v2AdminModel } from "@packages/api/model";
 
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +12,7 @@ type RecentParticipantsProps = {
 const RECENT_COUNT = 3;
 
 /** 예전 훈련일지는 참여 인원이 tags 에만 있다 */
-const namesOf = ({ participants, tags }: v2ApiModel.BoardSummary) => [
+const namesOf = ({ participants, tags }: v2AdminModel.BoardSummary) => [
   ...new Set(
     participants.length > 0 ? participants.map(({ name }) => name) : tags,
   ),
@@ -26,7 +26,7 @@ const formatDay = (dateTime: string) => {
 
 /** 최근 훈련마다의 참여 인원. 인원을 적지 않은 훈련은 뺀다 */
 export const useRecentParticipants = (limit: number) => {
-  const { data, isPending } = v2Api.useListBoards(
+  const { data, isPending } = v2Admin.useListAdminBoards(
     { type: "training", limit },
     {
       axios: { withCredentials: true },
