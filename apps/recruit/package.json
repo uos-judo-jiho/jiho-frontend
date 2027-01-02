@@ -1,0 +1,31 @@
+{
+  "name": "@apps/recruit",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "https://recruit.uosjudo.com",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm run build:deps && pnpm run type-check && vite build",
+    "build:deps": "pnpm --filter \"@apps/recruit^...\" --no-fail-if-no-match run --if-present build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "type-check": "tsc -p tsconfig.app.json --noEmit",
+    "lint": "oxlint src -c ../../.oxlintrc.json --max-warnings=0",
+    "format": "oxfmt . -c ../../.oxfmtrc.json",
+    "format:check": "oxfmt . -c ../../.oxfmtrc.json --check"
+  },
+  "dependencies": {
+    "@packages/jds": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "vite": "catalog:"
+  }
+}

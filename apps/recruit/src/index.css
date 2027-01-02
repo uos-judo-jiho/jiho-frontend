@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@packages/jds/tokens.css";
+
+/* 토큰을 Tailwind 이름에 잇는다. 이름은 apps/web 과 같게 둔다 */
+@theme inline {
+  --color-paper: var(--jd-paper);
+  --color-ink: var(--jd-ink);
+  --color-ink-strong: var(--jd-ink-strong);
+  --color-ink-muted: var(--jd-ink-muted);
+  --color-line: var(--jd-line);
+  --color-inverse: var(--jd-inverse);
+  --color-on-inverse: var(--jd-on-inverse);
+  --color-focus: var(--jd-focus);
+
+  --font-sans: var(--jd-font-sans);
+  --text-title: var(--jd-text-title);
+  --text-title--line-height: var(--jd-leading-title);
+  --text-title--letter-spacing: var(--jd-tracking-title);
+  --text-body: var(--jd-text-body);
+  --text-body--line-height: var(--jd-leading-body);
+  --text-caption: var(--jd-text-caption);
+
+  --spacing-gutter: var(--jd-gutter);
+  --radius-md: var(--jd-radius-md);
+}
+
+@layer base {
+  body {
+    background-color: var(--jd-paper);
+    color: var(--jd-ink);
+    font-family: var(--jd-font-sans);
+    letter-spacing: var(--jd-tracking-body);
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--jd-focus);
+    outline-offset: 3px;
+  }
+}
