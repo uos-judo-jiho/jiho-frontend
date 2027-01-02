@@ -19,6 +19,8 @@ export type ParticipantSelectProps = {
   value: string[];
   onChange: (next: string[]) => void;
   disabled?: boolean;
+  /** 고른 사람을 부르는 쪽에서 이미 보여 줄 때 아래 목록을 숨긴다 */
+  hideSelected?: boolean;
   /** label 의 htmlFor 와 연결할 검색 입력 id. */
   id?: string;
 };
@@ -36,6 +38,7 @@ export const ParticipantSelect = ({
   value,
   onChange,
   disabled = false,
+  hideSelected = false,
   id = "participant-search",
 }: ParticipantSelectProps) => {
   const [keyword, setKeyword] = useState("");
@@ -295,7 +298,7 @@ export const ParticipantSelect = ({
         )}
       </div>
 
-      {value.length > 0 && (
+      {!hideSelected && value.length > 0 && (
         <ul className="flex flex-wrap gap-2">
           {value.map((participant, index) => (
             <li

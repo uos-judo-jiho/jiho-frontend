@@ -6,6 +6,8 @@ import { FieldErrorMessage } from "./field-error";
 type ImageFieldProps = {
   imageLimit?: number;
   disabled?: boolean;
+  /** 올리는 동안 저장을 막을 수 있게 알린다 */
+  onUploadingChange: (uploading: boolean) => void;
 };
 
 /**
@@ -17,6 +19,7 @@ type ImageFieldProps = {
 export const ImageField = ({
   imageLimit = 10,
   disabled = false,
+  onUploadingChange,
 }: ImageFieldProps) => {
   const { field, fieldState } = useController<ArticleFormValues, "images">({
     name: "images",
@@ -33,6 +36,7 @@ export const ImageField = ({
         }
         imageLimit={imageLimit}
         disabled={disabled}
+        onUploadingChange={onUploadingChange}
       />
       <FieldErrorMessage error={fieldState.error} />
     </>
