@@ -4,7 +4,7 @@
  *   type(scope[,scope...])[!]: subject
  *
  * 스코프 값은 저장소 구조에서 그대로 끌어온다.
- *   - apps/*     디렉토리명  →  web, admin, internal, shorts   (풀 경로 apps/web 도 허용)
+ *   - apps/*     디렉토리명  →  web, admin, internal, recruit, shorts   (풀 경로 apps/web 도 허용)
  *   - packages/* 디렉토리명  →  api, auth, jds                 (풀 경로 packages/api 도 허용)
  *   - `*`                    →  저장소 전체 공통 (CI, 루트 설정, 의존성 등)
  *   - `deps`, `deps-dev`     →  `*` 의 별칭. Dependabot 이 붙이는 기본 제목

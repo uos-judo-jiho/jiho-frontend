@@ -18,6 +18,7 @@ jiho-frontend/
 │   ├── web/        # Public site — TanStack Start SSR (this doc focuses here)
 │   ├── admin/      # Admin SPA
 │   ├── internal/   # Internal tools
+│   ├── recruit/    # 신입 모집 (recruit.uosjudo.com) — 라우터 없는 정적 SPA
 │   └── shorts/     # Shorts video app
 ├── packages/       # all built with tsdown (rolldown) → dist/ (ESM + .d.ts)
 │   ├── api/        # orval-generated API clients (@packages/api)

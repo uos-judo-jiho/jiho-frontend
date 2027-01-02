@@ -11,6 +11,7 @@ on:
       - "Build and Deploy (apps/Web)"
       - "Build and Deploy (apps/Admin)"
       - "Build and Deploy (apps/shorts)"
+      - "Build and Deploy (apps/recruit)"
     types:
       - completed
 
@@ -41,6 +42,7 @@ jobs:
             *"apps/Web"*)    APP="web" ;;
             *"apps/Admin"*)  APP="admin" ;;
             *"apps/shorts"*) APP="shorts" ;;
+            *"apps/recruit"*) APP="recruit" ;;
             *)
               echo "Unknown workflow name: $WORKFLOW_NAME" >&2
               exit 1

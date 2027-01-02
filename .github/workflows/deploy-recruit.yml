@@ -1,0 +1,52 @@
+name: Build and Deploy (apps/recruit)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "apps/recruit/**"
+      - "packages/jds/**"
+      - "package.json"
+      - ".github/workflows/deploy-recruit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build recruit
+        run: pnpm build:recruit
+
+      - name: Prepare SSH key
+        run: |
+          echo "${{ secrets.LIGHTSAIL_SSH_KEY }}" > ssh_key
+          chmod 600 ssh_key
+
+      - name: Deploy recruit via SSH
+        env:
+          SSH_HOST: ${{ secrets.LIGHTSAIL_SSH_HOST }}
+          SSH_USER: ${{ secrets.LIGHTSAIL_SSH_USER }}
+          SSH_KEY_PATH: ${{ github.workspace }}/ssh_key
+          DIST_DIR: apps/recruit/dist
+          REMOTE_DIR: /opt/uos-jiho-judo/recruit
+          REMOTE_TMP_DIR: /tmp/uos-jiho-judo-recruit
+        run: bash scripts/deploy-shorts.sh
