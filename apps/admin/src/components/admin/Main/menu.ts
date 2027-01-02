@@ -9,6 +9,7 @@ import {
   Newspaper,
   Trash2,
   Trophy,
+  UserPlus,
   Users,
   Wallet,
   type LucideIcon,
@@ -74,6 +75,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
     label: "회원",
     path: RouterUrl.회원.목록,
     allowedRoles: StaffAndAbove,
+  },
+  {
+    icon: UserPlus,
+    label: "신입 모집",
+    path: RouterUrl.신입모집,
+    allowedRoles: ManagerAndAbove,
   },
   {
     icon: BookOpen,

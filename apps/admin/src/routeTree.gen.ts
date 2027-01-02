@@ -34,6 +34,7 @@ import { Route as AuthNewsGalleryRouteImport } from './routes/_auth/news/gallery
 import { Route as AuthNoticeIndexRouteImport } from './routes/_auth/notice/index'
 import { Route as AuthNoticeIdRouteImport } from './routes/_auth/notice/$id'
 import { Route as AuthNoticeWriteRouteImport } from './routes/_auth/notice/write'
+import { Route as AuthRecruitmentIndexRouteImport } from './routes/_auth/recruitment/index'
 import { Route as AuthRevisionsIndexRouteImport } from './routes/_auth/revisions/index'
 import { Route as AuthTrainingIndexRouteImport } from './routes/_auth/training/index'
 import { Route as AuthTrainingIdRouteImport } from './routes/_auth/training/$id'
@@ -175,6 +176,11 @@ const AuthNoticeWriteRoute = AuthNoticeWriteRouteImport.update({
   path: '/notice/write',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthRecruitmentIndexRoute = AuthRecruitmentIndexRouteImport.update({
+  id: '/recruitment/',
+  path: '/recruitment/',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthRevisionsIndexRoute = AuthRevisionsIndexRouteImport.update({
   id: '/revisions/',
   path: '/revisions/',
@@ -286,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/mypage/': typeof AuthMypageIndexRoute
   '/news/': typeof AuthNewsIndexRoute
   '/notice/': typeof AuthNoticeIndexRoute
+  '/recruitment/': typeof AuthRecruitmentIndexRoute
   '/revisions/': typeof AuthRevisionsIndexRoute
   '/training/': typeof AuthTrainingIndexRoute
   '/trash/': typeof AuthTrashIndexRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/mypage': typeof AuthMypageIndexRoute
   '/news': typeof AuthNewsIndexRoute
   '/notice': typeof AuthNoticeIndexRoute
+  '/recruitment': typeof AuthRecruitmentIndexRoute
   '/revisions': typeof AuthRevisionsIndexRoute
   '/training': typeof AuthTrainingIndexRoute
   '/trash': typeof AuthTrashIndexRoute
@@ -371,6 +379,7 @@ export interface FileRoutesById {
   '/_auth/mypage/': typeof AuthMypageIndexRoute
   '/_auth/news/': typeof AuthNewsIndexRoute
   '/_auth/notice/': typeof AuthNoticeIndexRoute
+  '/_auth/recruitment/': typeof AuthRecruitmentIndexRoute
   '/_auth/revisions/': typeof AuthRevisionsIndexRoute
   '/_auth/training/': typeof AuthTrainingIndexRoute
   '/_auth/trash/': typeof AuthTrashIndexRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/mypage/'
     | '/news/'
     | '/notice/'
+    | '/recruitment/'
     | '/revisions/'
     | '/training/'
     | '/trash/'
@@ -455,6 +465,7 @@ export interface FileRouteTypes {
     | '/mypage'
     | '/news'
     | '/notice'
+    | '/recruitment'
     | '/revisions'
     | '/training'
     | '/trash'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/_auth/mypage/'
     | '/_auth/news/'
     | '/_auth/notice/'
+    | '/_auth/recruitment/'
     | '/_auth/revisions/'
     | '/_auth/training/'
     | '/_auth/trash/'
@@ -694,6 +706,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthNoticeWriteRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/recruitment/': {
+      id: '/_auth/recruitment/'
+      path: '/recruitment'
+      fullPath: '/recruitment/'
+      preLoaderRoute: typeof AuthRecruitmentIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/revisions/': {
       id: '/_auth/revisions/'
       path: '/revisions'
@@ -835,6 +854,7 @@ interface AuthRouteChildren {
   AuthMypageIndexRoute: typeof AuthMypageIndexRoute
   AuthNewsIndexRoute: typeof AuthNewsIndexRoute
   AuthNoticeIndexRoute: typeof AuthNoticeIndexRoute
+  AuthRecruitmentIndexRoute: typeof AuthRecruitmentIndexRoute
   AuthRevisionsIndexRoute: typeof AuthRevisionsIndexRoute
   AuthTrainingIndexRoute: typeof AuthTrainingIndexRoute
   AuthTrashIndexRoute: typeof AuthTrashIndexRoute
@@ -875,6 +895,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthMypageIndexRoute: AuthMypageIndexRoute,
   AuthNewsIndexRoute: AuthNewsIndexRoute,
   AuthNoticeIndexRoute: AuthNoticeIndexRoute,
+  AuthRecruitmentIndexRoute: AuthRecruitmentIndexRoute,
   AuthRevisionsIndexRoute: AuthRevisionsIndexRoute,
   AuthTrainingIndexRoute: AuthTrainingIndexRoute,
   AuthTrashIndexRoute: AuthTrashIndexRoute,
