@@ -7,6 +7,7 @@ import { Link } from "@tanstack/react-router";
 import { RouterUrl } from "@/app/routers/router-url";
 import { AdditionalMyInfo } from "./additional-my-info";
 import { CommonMyInfo } from "./common-my-info";
+import { PublicationConsent } from "./publication-consent";
 
 export const MyInfo = () => {
   return (
@@ -47,6 +48,14 @@ export const MyInfo = () => {
           }
         >
           <AdditionalMyInfo />
+        </Suspense>
+      </CardContent>
+      <CardHeader>
+        <CardTitle className="text-lg">홈페이지에 이름 게시</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Suspense fallback={<SkeletonItem className="h-4 w-[50%]" />}>
+          <PublicationConsent />
         </Suspense>
       </CardContent>
     </Card>

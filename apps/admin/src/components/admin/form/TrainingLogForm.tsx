@@ -1,5 +1,5 @@
 import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
-import { v2ApiModel } from "@packages/api/model";
+import { v2AdminModel } from "@packages/api/model";
 import { useState } from "react";
 
 import { isNarrowScreen } from "@/shared/lib/is-narrow-screen";
@@ -19,7 +19,7 @@ import {
 import { useArticleForm } from "./shared/use-article-form";
 
 type TrainingLogFormProps = {
-  data?: v2ApiModel.BoardDetail;
+  data?: v2AdminModel.BoardDetail;
 };
 
 /**

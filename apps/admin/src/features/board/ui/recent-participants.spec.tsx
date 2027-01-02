@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 
-const useListBoards = vi.fn();
-vi.mock("@packages/api", () => ({ v2Api: { useListBoards } }));
+const useListAdminBoards = vi.fn();
+vi.mock("@packages/api", () => ({ v2Admin: { useListAdminBoards } }));
 
 const { RecentParticipants } = await import("./recent-participants");
 
@@ -15,7 +15,7 @@ const training = (id: number, names: string[], tags: string[] = []) => ({
 });
 
 beforeEach(() => {
-  useListBoards.mockReturnValue({
+  useListAdminBoards.mockReturnValue({
     data: [
       training(4, ["김영민", "이지호"]),
       training(2, [], ["박신입"]),
@@ -52,7 +52,7 @@ it("더할 사람이 없으면 누를 수 없다", () => {
 });
 
 it("불러오지 못하면 아무것도 보이지 않는다", () => {
-  useListBoards.mockReturnValue({ data: undefined });
+  useListAdminBoards.mockReturnValue({ data: undefined });
   const { container } = render(
     <RecentParticipants value={[]} onChange={vi.fn()} />,
   );
