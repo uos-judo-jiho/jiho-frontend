@@ -46,6 +46,13 @@ const focusFirstInvalid = (errors: FieldErrors<ArticleFormValues>) => {
   if (field) focusField(field);
 };
 
+type SubmitOptions = {
+  /** 저장하기 전에 한 번 더 묻는다 */
+  confirm?: boolean;
+  /** 잘못된 항목으로 옮기기 전에 부른다 */
+  onInvalid?: (errors: FieldErrors<ArticleFormValues>) => void;
+};
+
 /**
  * 지호지·훈련일지·공지사항 폼이 공유하는 값·권한·저장 로직.
  *
@@ -83,6 +90,7 @@ export const useArticleForm = ({
   const storageKey =
     data || gallery ? undefined : draftKey(meData.user.id, type);
   const draft = useStoredDraft(storageKey);
+  const [isUploading, setIsUploading] = useState(false);
   const [isDraftShown, setIsDraftShown] = useState(draft !== undefined);
   const blankValues = newArticleValues(type, myAuthorString);
 
@@ -194,11 +202,13 @@ export const useArticleForm = ({
 
   // 검증을 통과했을 때만 확인 모달이 뜬다. 성공·실패 처리는 각 뮤테이션의
   // onSuccess/onError 에 있으므로 여기서는 어느 요청을 보낼지만 정한다.
-  const submit = methods.handleSubmit(async (values) => {
-    const confirmed = await openConfirmDialog({
-      title: isNew ? "작성한 글 저장" : "변경사항 저장",
-      description: `${isNew ? "작성한 글" : "변경사항"}을 저장하시겠습니까?`,
-    });
+  const save = async (values: ArticleFormValues, confirm: boolean) => {
+    const confirmed =
+      !confirm ||
+      (await openConfirmDialog({
+        title: isNew ? "작성한 글 저장" : "변경사항 저장",
+        description: `${isNew ? "작성한 글" : "변경사항"}을 저장하시겠습니까?`,
+      }));
 
     if (!confirmed) {
       return;
@@ -234,7 +244,16 @@ export const useArticleForm = ({
     }
 
     updateBoardMutation.mutate({ boardId, data: toBoardPayload(values) });
-  }, focusFirstInvalid);
+  };
+
+  const submit = ({ confirm = true, onInvalid }: SubmitOptions = {}) =>
+    methods.handleSubmit(
+      (values) => save(values, confirm),
+      (errors) => {
+        onInvalid?.(errors);
+        focusFirstInvalid(errors);
+      },
+    )();
 
   const remove = async () => {
     const confirmed = await openConfirmDialog({
@@ -289,6 +308,9 @@ export const useArticleForm = ({
     readOnly,
     isAuthorFixed,
     isSubmitting,
+    /** 사진이 올라가는 중. 이때 저장하면 그 사진이 빠진다 */
+    isUploading,
+    setIsUploading,
     /** 이 화면을 열 때 되살린 글을 마지막으로 저장한 시각 */
     restoredAt: isDraftShown ? draft?.savedAt : undefined,
     discardDraft,

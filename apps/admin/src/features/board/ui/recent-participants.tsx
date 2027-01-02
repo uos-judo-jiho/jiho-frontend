@@ -24,18 +24,10 @@ const formatDay = (dateTime: string) => {
   return `${month}월 ${day}일`;
 };
 
-/**
- * 지난 훈련의 참여 인원을 한 번에 더하는 버튼.
- *
- * 이미 고른 사람은 그대로 두고 없는 사람만 더한다. 불러오지 못하면 아무것도
- * 보이지 않는다 — 직접 고르는 길이 그대로 있어서 글쓰기를 막지 않는다.
- */
-export const RecentParticipants = ({
-  value,
-  onChange,
-}: RecentParticipantsProps) => {
-  const { data } = v2Api.useListBoards(
-    { type: "training", limit: RECENT_COUNT },
+/** 최근 훈련마다의 참여 인원. 인원을 적지 않은 훈련은 뺀다 */
+export const useRecentParticipants = (limit: number) => {
+  const { data, isPending } = v2Api.useListBoards(
+    { type: "training", limit },
     {
       axios: { withCredentials: true },
       query: { select: (response) => response.data.items },
@@ -49,6 +41,21 @@ export const RecentParticipants = ({
       names: namesOf(board),
     }))
     .filter(({ names }) => names.length > 0);
+
+  return { trainings, isPending };
+};
+
+/**
+ * 지난 훈련의 참여 인원을 한 번에 더하는 버튼.
+ *
+ * 이미 고른 사람은 그대로 두고 없는 사람만 더한다. 불러오지 못하면 아무것도
+ * 보이지 않는다 — 직접 고르는 길이 그대로 있어서 글쓰기를 막지 않는다.
+ */
+export const RecentParticipants = ({
+  value,
+  onChange,
+}: RecentParticipantsProps) => {
+  const { trainings } = useRecentParticipants(RECENT_COUNT);
 
   if (trainings.length === 0) return null;
 

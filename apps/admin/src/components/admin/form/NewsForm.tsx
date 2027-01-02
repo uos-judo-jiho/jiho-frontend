@@ -32,7 +32,10 @@ function NewsForm({ data }: NewsFormProps) {
           <TitleField disabled={form.readOnly} />
           <TagField disabled={form.readOnly} />
           <DateField label="작성일" disabled={form.readOnly} />
-          <ImageField disabled={form.readOnly} />
+          <ImageField
+            disabled={form.readOnly}
+            onUploadingChange={form.setIsUploading}
+          />
         </div>
       </FormContainer>
 
