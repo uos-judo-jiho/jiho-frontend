@@ -73,6 +73,7 @@ export const RouteLabels: Record<string, string> = {
   import: "가져오기",
   ads: "제휴 광고",
   recruitment: "신입 모집",
+  applications: "지원서",
   "audit-logs": "변경 이력",
   trash: "휴지통",
   revisions: "수정 이력",
