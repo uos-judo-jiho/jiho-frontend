@@ -92,7 +92,8 @@ export const ResetPasswordButton = ({
               복사
             </Button>
             <p className="text-sm break-keep text-neutral-500">
-              로그인한 뒤 마이페이지에서 새 비밀번호로 바꾸도록 알려 주세요.
+              이 비밀번호로 로그인하면 새 비밀번호를 정하는 화면이 먼저
+              열립니다.
             </p>
           </DialogContent>
         </Dialog>
