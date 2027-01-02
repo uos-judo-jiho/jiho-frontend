@@ -8,6 +8,8 @@ import { ChevronDown, ChevronLeft, LogOut, Menu } from "lucide-react";
 import { Suspense, useCallback, useState } from "react";
 import { match, P } from "ts-pattern";
 
+import { useIsMobile } from "@/shared/hooks/use-is-mobile";
+
 import {
   canSee,
   containsPath,
@@ -17,15 +19,19 @@ import {
   menuItems,
   visibleChildren,
 } from "./menu";
+import { MobileNav } from "./mobile-nav";
 
-export const LNB = () => {
-  const [isCollapsed, setIsCollapsed] = useState(() => {
-    // 모바일에서는 기본적으로 접힌 상태로 시작한다.
-    if (typeof window !== "undefined") {
-      return window.innerWidth < 768;
-    }
-    return false;
-  });
+/** 넓은 화면에서는 왼쪽 사이드바, 휴대폰에서는 위쪽 막대와 여는 메뉴 */
+export const LNB = ({
+  hiddenOnMobile = false,
+}: {
+  /** 휴대폰에서 메뉴 없이 화면을 다 쓴다 */
+  hiddenOnMobile?: boolean;
+}) => {
+  const isMobile = useIsMobile();
+  const [isSidebarCollapsed, setIsCollapsed] = useState(false);
+  // 휴대폰에서 여는 메뉴에는 접기가 없다
+  const isCollapsed = !isMobile && isSidebarCollapsed;
   const location = useLocation();
 
   const { data: meData } = v2Admin.useGetMyProfileSuspense({
@@ -39,44 +45,15 @@ export const LNB = () => {
   const items = menuItems.filter((item) => canSee(item, userRole));
   const activePath = findActivePath(location.pathname, items);
 
-  return (
-    <aside
-      className={cn(
-        "bg-white border-r border-gray-200 h-screen sticky top-0 flex flex-col transition-all duration-300 ease-in-out shrink-0",
-        isCollapsed ? "w-20" : "w-64",
-      )}
-    >
-      <div
-        className={cn(
-          "p-6 border-b border-gray-100 flex items-center",
-          isCollapsed ? "justify-center" : "justify-between",
-        )}
-      >
-        <h1
-          className={cn(
-            "text-xl font-bold text-neutral-800 truncate",
-            isCollapsed ? "w-0" : "w-auto",
-          )}
-        >
-          지호 관리자
-        </h1>
-
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="p-2 hover:bg-neutral-100 rounded-lg text-neutral-500 transition-colors"
-          title={isCollapsed ? "펼치기" : "접기"}
-        >
-          {isCollapsed ? (
-            <Menu className="w-5 h-5" />
-          ) : (
-            <ChevronLeft className="w-5 h-5" />
-          )}
-        </button>
-      </div>
-
+  const menu = (
+    <>
       <nav className="flex-1 p-4 space-y-2 overflow-y-auto overflow-x-hidden">
-        <AdminCommandPalette role={userRole} collapsed={isCollapsed} />
-        <Border className="my-2" />
+        {!isMobile && (
+          <>
+            <AdminCommandPalette role={userRole} collapsed={isCollapsed} />
+            <Border className="my-2" />
+          </>
+        )}
         {items.map((item) => (
           <MenuGroup
             key={item.path}
@@ -93,6 +70,53 @@ export const LNB = () => {
           <UserInfoButton isCollapsed={isCollapsed} />
         </Suspense>
       </div>
+    </>
+  );
+
+  if (isMobile) {
+    return hiddenOnMobile ? null : (
+      <MobileNav search={<AdminCommandPalette role={userRole} collapsed />}>
+        {menu}
+      </MobileNav>
+    );
+  }
+
+  return (
+    <aside
+      className={cn(
+        "bg-white border-r border-gray-200 h-screen sticky top-0 flex flex-col transition-all duration-300 ease-in-out shrink-0",
+        isCollapsed ? "w-20" : "w-64",
+      )}
+    >
+      <div
+        className={cn(
+          "p-6 border-b border-gray-100 flex items-center",
+          isCollapsed ? "justify-center" : "justify-between",
+        )}
+      >
+        <span
+          className={cn(
+            "text-xl font-bold text-neutral-800 truncate",
+            isCollapsed ? "w-0" : "w-auto",
+          )}
+        >
+          지호 관리자
+        </span>
+
+        <button
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="p-2 hover:bg-neutral-100 rounded-lg text-neutral-500 transition-colors"
+          title={isCollapsed ? "펼치기" : "접기"}
+        >
+          {isCollapsed ? (
+            <Menu className="w-5 h-5" />
+          ) : (
+            <ChevronLeft className="w-5 h-5" />
+          )}
+        </button>
+      </div>
+
+      {menu}
     </aside>
   );
 };
