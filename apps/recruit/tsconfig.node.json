@@ -14,7 +14,8 @@
     "noUnusedParameters": true,
     "noUncheckedSideEffectImports": true,
     "skipLibCheck": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "customConditions": ["development"]
   },
   "include": ["vite.config.ts", "dev"]
 }

@@ -9,6 +9,7 @@ const text: Question["input"] = {
   pattern: null,
   patternMessage: null,
   placeholder: "답변을 입력해 주세요",
+  hint: null,
   autoComplete: null,
 };
 const longText = { ...text, multiline: true, maxLength: 2000 };
