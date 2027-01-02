@@ -16,6 +16,7 @@ export const TARGET_LABELS: Record<AuditTargetType, string> = {
   AD_PRODUCT: "광고 상품",
   HIGHLIGHT: "하이라이트",
   VIDEO: "영상",
+  ROSTER: "부원 명부",
 };
 
 export const ACTION_LABELS: Record<AuditAction, string> = {
@@ -36,6 +37,10 @@ export const ACTION_LABELS: Record<AuditAction, string> = {
   AD_PRODUCT_DELETE: "광고 상품 삭제",
   HIGHLIGHT_DELETE: "하이라이트 삭제",
   VIDEO_DELETE: "영상 삭제",
+  ROSTER_UPDATE: "명부 수정",
+  ROSTER_LINK: "명부와 회원 연결",
+  ROSTER_UNLINK: "명부와 회원 연결 풀기",
+  ROSTER_MERGE: "명부 합치기",
 };
 
 /** 입력 화면의 칸 이름과 맞춘다 */
@@ -58,6 +63,8 @@ const FIELD_LABELS: Record<string, string> = {
   requestedRole: "요청한 권한",
   name: "이름",
   generation: "기수",
+  entryYear: "입학연도",
+  userId: "회원 번호",
   graduationYear: "졸업년도",
   positions: "직책",
   privateFields: "바뀐 개인정보",

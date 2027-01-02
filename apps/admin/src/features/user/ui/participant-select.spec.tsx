@@ -131,3 +131,28 @@ describe("ParticipantSelect", () => {
     expect(onChange).toHaveBeenCalledWith(["이지호"]);
   });
 });
+
+describe("ParticipantSelect 의 미가입자", () => {
+  it("이름을 적으면 가입하지 않은 사람도 나오고, 회원과 같은 이름은 한 번만 나온다", async () => {
+    mockUsers(USERS);
+    const person = (id: number, name: string) => ({
+      id,
+      name,
+      generation: null,
+      major: null,
+      graduated: false,
+    });
+    const onChange = vi.fn();
+    render(
+      <ParticipantSelect
+        value={[]}
+        onChange={onChange}
+        unregistered={[person(-1, "김하나"), person(-2, "김영민")]}
+      />,
+    );
+    await userEvent.type(screen.getByRole("combobox"), "김");
+    expect(screen.getAllByText(/김영민/)).toHaveLength(1);
+    await userEvent.click(screen.getByRole("button", { name: /김하나/ }));
+    expect(onChange).toHaveBeenCalledWith(["김하나"]);
+  });
+});

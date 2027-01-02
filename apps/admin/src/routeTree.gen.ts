@@ -13,6 +13,7 @@ import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthIndexRouteImport } from './routes/_auth/index'
 import { Route as AuthAwardsRouteImport } from './routes/_auth/awards'
+import { Route as AuthRosterRouteImport } from './routes/_auth/roster'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicRegisterRouteImport } from './routes/_public/register'
 import { Route as AuthAccountingIndexRouteImport } from './routes/_auth/accounting/index'
@@ -70,6 +71,11 @@ const AuthIndexRoute = AuthIndexRouteImport.update({
 const AuthAwardsRoute = AuthAwardsRouteImport.update({
   id: '/awards',
   path: '/awards',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthRosterRoute = AuthRosterRouteImport.update({
+  id: '/roster',
+  path: '/roster',
   getParentRoute: () => AuthRoute,
 } as any)
 const PublicLoginRoute = PublicLoginRouteImport.update({
@@ -281,6 +287,7 @@ const AuthNewsYearGalleryWriteRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
   '/awards': typeof AuthAwardsRoute
+  '/roster': typeof AuthRosterRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
   '/accounting/$recordId': typeof AuthAccountingRecordIdRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute
   '/awards': typeof AuthAwardsRoute
+  '/roster': typeof AuthRosterRoute
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
   '/accounting/$recordId': typeof AuthAccountingRecordIdRoute
@@ -371,6 +379,7 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
   '/_auth/awards': typeof AuthAwardsRoute
+  '/_auth/roster': typeof AuthRosterRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
   '/_auth/': typeof AuthIndexRoute
@@ -418,6 +427,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/awards'
+    | '/roster'
     | '/login'
     | '/register'
     | '/accounting/$recordId'
@@ -462,6 +472,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/awards'
+    | '/roster'
     | '/login'
     | '/register'
     | '/accounting/$recordId'
@@ -507,6 +518,7 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/_public'
     | '/_auth/awards'
+    | '/_auth/roster'
     | '/_public/login'
     | '/_public/register'
     | '/_auth/'
@@ -583,6 +595,13 @@ declare module '@tanstack/react-router' {
       path: '/awards'
       fullPath: '/awards'
       preLoaderRoute: typeof AuthAwardsRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/roster': {
+      id: '/_auth/roster'
+      path: '/roster'
+      fullPath: '/roster'
+      preLoaderRoute: typeof AuthRosterRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_public/login': {
@@ -870,6 +889,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthRouteChildren {
   AuthAwardsRoute: typeof AuthAwardsRoute
+  AuthRosterRoute: typeof AuthRosterRoute
   AuthIndexRoute: typeof AuthIndexRoute
   AuthAccountingRecordIdRoute: typeof AuthAccountingRecordIdRoute
   AuthAccountingImportRoute: typeof AuthAccountingImportRoute
@@ -913,6 +933,7 @@ interface AuthRouteChildren {
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthAwardsRoute: AuthAwardsRoute,
+  AuthRosterRoute: AuthRosterRoute,
   AuthIndexRoute: AuthIndexRoute,
   AuthAccountingRecordIdRoute: AuthAccountingRecordIdRoute,
   AuthAccountingImportRoute: AuthAccountingImportRoute,

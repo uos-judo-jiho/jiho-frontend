@@ -6,9 +6,11 @@ import { Card } from "@/components/ui/card";
 import { v2Admin } from "@packages/api";
 import { v2AdminModel } from "@packages/api/model";
 import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { format } from "date-fns";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { LinkOnApproval, matchesFor, useRoster } from "@/features/roster";
 import { getApprovalStatus } from "../utils/get-approval-status";
 
 type WaitedApprovalProps = {
@@ -58,6 +60,22 @@ const ApprovalItem = ({
   admin: v2AdminModel.ListPendingAdmins200AdminsItem;
 }) => {
   const queryClient = useQueryClient();
+  const { data: roster } = useRoster();
+  const matches = matchesFor(roster, admin.id);
+  const [rosterId, setRosterId] = useState<number | null>(null);
+
+  const linkMutation = v2Admin.useLinkRosterMember({
+    axios: { withCredentials: true },
+    mutation: {
+      onSuccess: () => toast.success("지난 출석을 연결했습니다."),
+      onError: (error) => {
+        toast.error(
+          `${extractMessage(error, "지난 출석을 연결하지 못했습니다.")} 부원 명부에서 다시 연결해 주세요.`,
+        );
+      },
+      onSettled: () => queryClient.invalidateQueries(),
+    },
+  });
 
   const approvMutation = v2Admin.useApproveAdmin({
     axios: { withCredentials: true },
@@ -90,7 +108,7 @@ const ApprovalItem = ({
   });
 
   return (
-    <div className="flex flex-row justify-between items-center">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-col p-2 gap-2 justify-between">
         <div className="flex-1 flex gap-1 items-center">
           <Badge theme="blue">{getApprovalStatus(admin.status)}</Badge>
@@ -98,14 +116,26 @@ const ApprovalItem = ({
         </div>
         <p className="font-semibold">{admin.email}</p>
         <ApprovalProfile admin={admin} />
+        <LinkOnApproval
+          matches={matches}
+          selectedId={rosterId}
+          onSelect={setRosterId}
+        />
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex shrink-0 gap-2 px-2 pb-2 sm:pb-0">
         <Button
-          onClick={() => {
-            approvMutation.mutate({
-              id: admin.id,
-            });
+          disabled={approvMutation.isPending}
+          onClick={async () => {
+            // 승인되면 이 칸이 사라지므로 mutate 의 콜백이 아니라 기다렸다가 잇는다
+            try {
+              await approvMutation.mutateAsync({ id: admin.id });
+            } catch {
+              return;
+            }
+            if (rosterId !== null) {
+              linkMutation.mutate({ rosterId, data: { userId: admin.id } });
+            }
           }}
         >
           승인

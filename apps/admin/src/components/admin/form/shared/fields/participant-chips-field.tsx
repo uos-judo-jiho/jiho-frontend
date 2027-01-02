@@ -4,6 +4,7 @@ import { useController } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { useRecentParticipants } from "@/features/board";
 import { MAX_PUBLIC_USER_PAGE_SIZE, usePublicUsers } from "@/features/user/api";
+import { useRosterParticipants } from "@/features/roster";
 import { ParticipantSelect } from "@/features/user/ui/participant-select";
 
 import type { ArticleFormValues } from "../../lib/article-schema";
@@ -30,6 +31,7 @@ export const ParticipantChipsField = () => {
   const [isSearching, setIsSearching] = useState(false);
 
   const recent = useRecentParticipants(RECENT_COUNT);
+  const unregistered = useRosterParticipants();
   const users = usePublicUsers({ limit: MAX_PUBLIC_USER_PAGE_SIZE });
 
   const candidates = participantCandidates(
@@ -94,6 +96,7 @@ export const ParticipantChipsField = () => {
           value={field.value}
           onChange={field.onChange}
           hideSelected
+          unregistered={unregistered}
         />
       ) : (
         <Button
