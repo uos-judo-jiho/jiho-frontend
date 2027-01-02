@@ -3,14 +3,7 @@ import type { Plugin } from "vite";
 
 import type { Application } from "../src/model/contract";
 import { CHANGED_FORM, MOCK_FORM } from "./mock-form";
-import { type Scenario, SCENARIOS } from "./scenarios";
-
-const readScenario = (request: IncomingMessage): Scenario => {
-  const value = /(?:^|;\s*)mock=([\w-]+)/.exec(
-    request.headers.cookie ?? "",
-  )?.[1];
-  return value && value in SCENARIOS ? (value as Scenario) : "open";
-};
+import { readScenario } from "./scenarios";
 
 const send = (response: ServerResponse, status: number, body: unknown) => {
   response.statusCode = status;
@@ -42,7 +35,7 @@ export const mockApi = (): Plugin => {
       server.middlewares.use(
         "/api/v2/recruitment",
         async (request, response) => {
-          const scenario = readScenario(request);
+          const scenario = readScenario(request.headers.cookie);
           if (scenario !== "submit-changed") isChanged = false;
           if (scenario !== "submit-closed") isClosed = false;
           if (scenario === "slow") {

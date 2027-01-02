@@ -8,9 +8,7 @@ import "@/index.css";
 window.history.replaceState(null, "", window.location.pathname);
 
 if (import.meta.env.DEV && import.meta.env.VITE_MOCK === "1") {
-  void import("../dev/mock-panel").then(({ mountMockPanel }) =>
-    mountMockPanel(),
-  );
+  void import("../dev/devtools").then(({ mountDevtools }) => mountDevtools());
 }
 
 const root = document.getElementById("root");
