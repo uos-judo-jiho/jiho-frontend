@@ -61,8 +61,17 @@ export const useApplications = (formId: number) =>
     query: { select: ({ data }) => data, staleTime: 0, gcTime: 0 },
   });
 
-export const useDeleteApplication = (formId: number) => {
+/** 지원서를 바꾸는 요청은 끝나면 지원서를 다시 읽는다 */
+const useRefreshApplications = (formId: number) => {
   const queryClient = useQueryClient();
+  return () =>
+    queryClient.invalidateQueries({
+      queryKey: v2Admin.getListRecruitmentApplicationsQueryKey(formId),
+    });
+};
+
+export const useDeleteApplication = (formId: number) => {
+  const refresh = useRefreshApplications(formId);
 
   return v2Admin.useDeleteRecruitmentApplication({
     axios,
@@ -73,10 +82,38 @@ export const useDeleteApplication = (formId: number) => {
       onError: (error) => {
         toast.error(extractMessage(error, "지원서를 삭제하지 못했습니다."));
       },
-      onSettled: () =>
-        queryClient.invalidateQueries({
-          queryKey: v2Admin.getListRecruitmentApplicationsQueryKey(formId),
-        }),
+      onSettled: refresh,
+    },
+  });
+};
+
+export const useCreateJoinLink = (formId: number) => {
+  const refresh = useRefreshApplications(formId);
+
+  return v2Admin.useCreateJoinLink({
+    axios,
+    mutation: {
+      onError: (error) => {
+        toast.error(extractMessage(error, "가입 링크를 만들지 못했습니다."));
+      },
+      onSettled: refresh,
+    },
+  });
+};
+
+export const useCancelMembership = (formId: number) => {
+  const refresh = useRefreshApplications(formId);
+
+  return v2Admin.useUpdateApplicationMembership({
+    axios,
+    mutation: {
+      onSuccess: () => {
+        toast.success("입부 확정을 취소했습니다.");
+      },
+      onError: (error) => {
+        toast.error(extractMessage(error, "입부 확정을 취소하지 못했습니다."));
+      },
+      onSettled: refresh,
     },
   });
 };

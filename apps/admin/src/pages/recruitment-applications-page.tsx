@@ -40,7 +40,7 @@ export const RecruitmentApplicationsPage = ({ formId }: { formId: number }) => {
           <p className="text-sm text-neutral-500">
             {data.applications.length}명이 지원했습니다.
             {data.deleteAt &&
-              ` 지원서는 ${format(new Date(data.deleteAt), "yyyy.MM.dd")} 이후 자동으로 삭제됩니다.`}
+              ` 부원이 되지 않은 사람의 지원서는 ${format(new Date(data.deleteAt), "yyyy.MM.dd")} 이후 자동으로 삭제됩니다.`}
           </p>
         )}
       </div>
@@ -48,6 +48,7 @@ export const RecruitmentApplicationsPage = ({ formId }: { formId: number }) => {
       {data && form.data ? (
         data.applications.length > 0 && (
           <ApplicationList
+            formId={formId}
             applications={data.applications}
             fieldTypes={form.data.fieldTypes}
             disabled={remove.isPending}
