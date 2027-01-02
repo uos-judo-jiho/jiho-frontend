@@ -2,6 +2,8 @@ import { ArticleInfoType } from "@/shared/lib/types/ArticleInfoType";
 import { v2ApiModel } from "@packages/api/model";
 import { useState } from "react";
 
+import { isNarrowScreen } from "@/shared/lib/is-narrow-screen";
+
 import { QuickTrainingLogForm } from "./QuickTrainingLogForm";
 import { FormContainer } from "./StyledComponent/FormContainer";
 import { ArticleFormLayout } from "./shared/article-form-layout";
@@ -34,10 +36,7 @@ function TrainingLogForm({ data }: TrainingLogFormProps) {
   // 휴대폰에서 새로 쓸 때만 간편 화면으로 연다. 쓰는 도중에 화면을 돌려도
   // 바뀌지 않게 처음 한 번만 본다
   const [isQuick, setIsQuick] = useState(
-    () =>
-      form.isNew &&
-      form.canEdit &&
-      window.matchMedia("(max-width: 767px)").matches,
+    () => form.isNew && form.canEdit && isNarrowScreen(),
   );
 
   if (isQuick) {

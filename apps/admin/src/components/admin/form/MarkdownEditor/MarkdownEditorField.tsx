@@ -1,4 +1,9 @@
+import { useState } from "react";
+
+import { isNarrowScreen } from "@/shared/lib/is-narrow-screen";
+
 import MarkdownEditor from "./MarkdownEditor";
+import { MobileBodyInput } from "./mobile-body-input";
 import { InputContainer, StyledLabel } from "../StyledComponent/FormContainer";
 
 type MarkdownEditorFieldProps = {
@@ -16,6 +21,9 @@ function MarkdownEditorField({
   disabled = false,
   invalid,
 }: MarkdownEditorFieldProps) {
+  // 쓰는 도중에 화면을 돌려도 바뀌지 않게 처음 한 번만 본다
+  const [isMobile] = useState(isNarrowScreen);
+
   const getPlaceholder = () => {
     const contentType =
       type === "training"
@@ -52,6 +60,23 @@ function MarkdownEditorField({
 - 이미지 파일을 에디터로 드래그 앤 드롭하세요
 - 자동으로 마크다운 이미지 문법이 삽입됩니다!`;
   };
+
+  if (isMobile && !disabled) {
+    return (
+      <InputContainer data-field="description">
+        <StyledLabel htmlFor="description" aria-required="true">
+          본문
+        </StyledLabel>
+        <MobileBodyInput
+          id="description"
+          invalid={invalid}
+          value={value}
+          onChange={onChange}
+          placeholder="내용을 적어 주세요."
+        />
+      </InputContainer>
+    );
+  }
 
   return (
     <InputContainer data-field="description">
