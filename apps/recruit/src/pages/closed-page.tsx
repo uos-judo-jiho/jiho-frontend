@@ -1,6 +1,7 @@
 import type { ClosedForm } from "@/model/contract";
 import { formatDay } from "@/model/date";
-import { ButtonLink } from "@/ui/button";
+import { ButtonLink, IconLink } from "@/ui/button";
+import { InstagramIcon } from "@/ui/instagram-icon";
 import { Actions, ClubMark, Content, Layout } from "@/ui/layout";
 import { Title } from "@/ui/title";
 
@@ -45,10 +46,12 @@ export const ClosedPage = ({ next }: Pick<ClosedForm, "next">) => (
         </Content>
       </div>
       <Actions>
-        <ButtonLink href={SITE_URL}>지호 홈페이지 둘러보기</ButtonLink>
-        <ButtonLink href={INSTAGRAM_URL} tone="secondary">
-          인스타그램 보기
-        </ButtonLink>
+        <div className="flex gap-2.5">
+          <ButtonLink href={SITE_URL}>지호 홈페이지 둘러보기</ButtonLink>
+          <IconLink href={INSTAGRAM_URL} label="인스타그램 보기">
+            <InstagramIcon />
+          </IconLink>
+        </div>
       </Actions>
     </main>
   </Layout>

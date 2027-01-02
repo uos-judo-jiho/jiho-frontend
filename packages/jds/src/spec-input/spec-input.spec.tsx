@@ -128,7 +128,7 @@ describe("validateSpec", () => {
   it("필수가 아니면 비워도 되고, 쓴 값은 형식을 확인한다", () => {
     expect(validateSpec(phone, "")).toBeNull();
     expect(validateSpec(phone, "", { required: true })).toBe(
-      "필수 항목입니다.",
+      "필수 항목이에요.",
     );
     expect(validateSpec(phone, "0101234")).toBe("전화번호를 확인해 주세요.");
     expect(validateSpec(phone, "01012345678", { required: true })).toBeNull();

@@ -1,7 +1,9 @@
 import type { ComponentProps } from "react";
 
-const BASE =
-  "flex min-h-14 w-full items-center justify-center rounded-lg px-5 text-button font-semibold transition-[transform,background-color,opacity] duration-150 ease-brand active:scale-[0.98] motion-reduce:active:scale-100";
+const PRESSABLE =
+  "flex min-h-14 items-center justify-center rounded-lg transition-[transform,background-color,opacity] duration-150 ease-brand active:scale-[0.98] motion-reduce:active:scale-100";
+
+const BASE = `${PRESSABLE} w-full px-5 text-button font-semibold`;
 
 const TONE = {
   primary: "bg-inverse text-on-inverse hover:bg-ink",
@@ -29,6 +31,22 @@ export const ButtonLink = ({
   ...props
 }: ComponentProps<"a"> & { tone?: Tone }) => (
   <a {...props} className={`${BASE} ${TONE[tone]} ${className}`}>
+    {children}
+  </a>
+);
+
+/** 글자 대신 아이콘만 있는 링크. `label` 은 화면 읽기 프로그램이 읽는다 */
+export const IconLink = ({
+  label,
+  children,
+  ...props
+}: ComponentProps<"a"> & { label: string }) => (
+  <a
+    {...props}
+    aria-label={label}
+    title={label}
+    className={`${PRESSABLE} w-14 shrink-0 ${TONE.secondary}`}
+  >
     {children}
   </a>
 );

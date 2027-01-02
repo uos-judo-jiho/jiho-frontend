@@ -59,9 +59,9 @@ export const validateSpec = (
   value: string,
   { required = false }: { required?: boolean } = {},
 ): string | null => {
-  if (!value.trim()) return required ? "필수 항목입니다." : null;
+  if (!value.trim()) return required ? "필수 항목이에요." : null;
   if (value.length > spec.maxLength)
-    return `${spec.maxLength.toLocaleString("ko-KR")}자까지 쓸 수 있습니다.`;
+    return `${spec.maxLength.toLocaleString("ko-KR")}자까지 쓸 수 있어요.`;
   if (spec.pattern && !new RegExp(spec.pattern).test(value))
     return spec.patternMessage ?? "형식에 맞게 입력해 주세요.";
   return null;
