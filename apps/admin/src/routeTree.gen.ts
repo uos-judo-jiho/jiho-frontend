@@ -47,6 +47,8 @@ import { Route as AuthVideosIdRouteImport } from './routes/_auth/videos/$id'
 import { Route as AuthNewsYearIndexRouteImport } from './routes/_auth/news/$year/index'
 import { Route as AuthNewsYearIdRouteImport } from './routes/_auth/news/$year/$id'
 import { Route as AuthNewsYearWriteRouteImport } from './routes/_auth/news/$year/write'
+import { Route as AuthRecruitmentFormIdIndexRouteImport } from './routes/_auth/recruitment/$formId/index'
+import { Route as AuthRecruitmentFormIdApplicationsRouteImport } from './routes/_auth/recruitment/$formId/applications'
 import { Route as AuthVideosFullpageIndexRouteImport } from './routes/_auth/videos/fullpage/index'
 import { Route as AuthVideosFullpageJobIdRouteImport } from './routes/_auth/videos/fullpage/$jobId'
 import { Route as AuthNewsYearGalleryIndexRouteImport } from './routes/_auth/news/$year/gallery/index'
@@ -241,6 +243,18 @@ const AuthNewsYearWriteRoute = AuthNewsYearWriteRouteImport.update({
   path: '/news/$year/write',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthRecruitmentFormIdIndexRoute =
+  AuthRecruitmentFormIdIndexRouteImport.update({
+    id: '/recruitment/$formId/',
+    path: '/recruitment/$formId/',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthRecruitmentFormIdApplicationsRoute =
+  AuthRecruitmentFormIdApplicationsRouteImport.update({
+    id: '/recruitment/$formId/applications',
+    path: '/recruitment/$formId/applications',
+    getParentRoute: () => AuthRoute,
+  } as any)
 const AuthVideosFullpageIndexRoute = AuthVideosFullpageIndexRouteImport.update({
   id: '/videos/fullpage/',
   path: '/videos/fullpage/',
@@ -300,8 +314,10 @@ export interface FileRoutesByFullPath {
   '/videos/': typeof AuthVideosIndexRoute
   '/news/$year/$id': typeof AuthNewsYearIdRoute
   '/news/$year/write': typeof AuthNewsYearWriteRoute
+  '/recruitment/$formId/applications': typeof AuthRecruitmentFormIdApplicationsRoute
   '/videos/fullpage/$jobId': typeof AuthVideosFullpageJobIdRoute
   '/news/$year/': typeof AuthNewsYearIndexRoute
+  '/recruitment/$formId/': typeof AuthRecruitmentFormIdIndexRoute
   '/videos/fullpage/': typeof AuthVideosFullpageIndexRoute
   '/news/$year/gallery/write': typeof AuthNewsYearGalleryWriteRoute
   '/news/$year/gallery/': typeof AuthNewsYearGalleryIndexRoute
@@ -342,8 +358,10 @@ export interface FileRoutesByTo {
   '/videos': typeof AuthVideosIndexRoute
   '/news/$year/$id': typeof AuthNewsYearIdRoute
   '/news/$year/write': typeof AuthNewsYearWriteRoute
+  '/recruitment/$formId/applications': typeof AuthRecruitmentFormIdApplicationsRoute
   '/videos/fullpage/$jobId': typeof AuthVideosFullpageJobIdRoute
   '/news/$year': typeof AuthNewsYearIndexRoute
+  '/recruitment/$formId': typeof AuthRecruitmentFormIdIndexRoute
   '/videos/fullpage': typeof AuthVideosFullpageIndexRoute
   '/news/$year/gallery/write': typeof AuthNewsYearGalleryWriteRoute
   '/news/$year/gallery': typeof AuthNewsYearGalleryIndexRoute
@@ -387,8 +405,10 @@ export interface FileRoutesById {
   '/_auth/videos/': typeof AuthVideosIndexRoute
   '/_auth/news/$year/$id': typeof AuthNewsYearIdRoute
   '/_auth/news/$year/write': typeof AuthNewsYearWriteRoute
+  '/_auth/recruitment/$formId/applications': typeof AuthRecruitmentFormIdApplicationsRoute
   '/_auth/videos/fullpage/$jobId': typeof AuthVideosFullpageJobIdRoute
   '/_auth/news/$year/': typeof AuthNewsYearIndexRoute
+  '/_auth/recruitment/$formId/': typeof AuthRecruitmentFormIdIndexRoute
   '/_auth/videos/fullpage/': typeof AuthVideosFullpageIndexRoute
   '/_auth/news/$year/gallery/write': typeof AuthNewsYearGalleryWriteRoute
   '/_auth/news/$year/gallery/': typeof AuthNewsYearGalleryIndexRoute
@@ -431,8 +451,10 @@ export interface FileRouteTypes {
     | '/videos/'
     | '/news/$year/$id'
     | '/news/$year/write'
+    | '/recruitment/$formId/applications'
     | '/videos/fullpage/$jobId'
     | '/news/$year/'
+    | '/recruitment/$formId/'
     | '/videos/fullpage/'
     | '/news/$year/gallery/write'
     | '/news/$year/gallery/'
@@ -473,8 +495,10 @@ export interface FileRouteTypes {
     | '/videos'
     | '/news/$year/$id'
     | '/news/$year/write'
+    | '/recruitment/$formId/applications'
     | '/videos/fullpage/$jobId'
     | '/news/$year'
+    | '/recruitment/$formId'
     | '/videos/fullpage'
     | '/news/$year/gallery/write'
     | '/news/$year/gallery'
@@ -517,8 +541,10 @@ export interface FileRouteTypes {
     | '/_auth/videos/'
     | '/_auth/news/$year/$id'
     | '/_auth/news/$year/write'
+    | '/_auth/recruitment/$formId/applications'
     | '/_auth/videos/fullpage/$jobId'
     | '/_auth/news/$year/'
+    | '/_auth/recruitment/$formId/'
     | '/_auth/videos/fullpage/'
     | '/_auth/news/$year/gallery/write'
     | '/_auth/news/$year/gallery/'
@@ -797,6 +823,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthNewsYearWriteRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/recruitment/$formId/': {
+      id: '/_auth/recruitment/$formId/'
+      path: '/recruitment/$formId'
+      fullPath: '/recruitment/$formId/'
+      preLoaderRoute: typeof AuthRecruitmentFormIdIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/recruitment/$formId/applications': {
+      id: '/_auth/recruitment/$formId/applications'
+      path: '/recruitment/$formId/applications'
+      fullPath: '/recruitment/$formId/applications'
+      preLoaderRoute: typeof AuthRecruitmentFormIdApplicationsRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/videos/fullpage/': {
       id: '/_auth/videos/fullpage/'
       path: '/videos/fullpage'
@@ -862,8 +902,10 @@ interface AuthRouteChildren {
   AuthVideosIndexRoute: typeof AuthVideosIndexRoute
   AuthNewsYearIdRoute: typeof AuthNewsYearIdRoute
   AuthNewsYearWriteRoute: typeof AuthNewsYearWriteRoute
+  AuthRecruitmentFormIdApplicationsRoute: typeof AuthRecruitmentFormIdApplicationsRoute
   AuthVideosFullpageJobIdRoute: typeof AuthVideosFullpageJobIdRoute
   AuthNewsYearIndexRoute: typeof AuthNewsYearIndexRoute
+  AuthRecruitmentFormIdIndexRoute: typeof AuthRecruitmentFormIdIndexRoute
   AuthVideosFullpageIndexRoute: typeof AuthVideosFullpageIndexRoute
   AuthNewsYearGalleryWriteRoute: typeof AuthNewsYearGalleryWriteRoute
   AuthNewsYearGalleryIndexRoute: typeof AuthNewsYearGalleryIndexRoute
@@ -903,8 +945,11 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthVideosIndexRoute: AuthVideosIndexRoute,
   AuthNewsYearIdRoute: AuthNewsYearIdRoute,
   AuthNewsYearWriteRoute: AuthNewsYearWriteRoute,
+  AuthRecruitmentFormIdApplicationsRoute:
+    AuthRecruitmentFormIdApplicationsRoute,
   AuthVideosFullpageJobIdRoute: AuthVideosFullpageJobIdRoute,
   AuthNewsYearIndexRoute: AuthNewsYearIndexRoute,
+  AuthRecruitmentFormIdIndexRoute: AuthRecruitmentFormIdIndexRoute,
   AuthVideosFullpageIndexRoute: AuthVideosFullpageIndexRoute,
   AuthNewsYearGalleryWriteRoute: AuthNewsYearGalleryWriteRoute,
   AuthNewsYearGalleryIndexRoute: AuthNewsYearGalleryIndexRoute,
