@@ -5,6 +5,9 @@ import { openConfirmDialog } from "@/components/common/Modals";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ResetPasswordButton } from "@/features/user/ui/reset-password-button";
+import { getUserLabel } from "@/features/user/utils/get-user-label";
+import { ManagerAndAbove } from "@/shared/auth/roles";
 import { getUserRole } from "@/features/user/utils/get-user-role";
 import { v2Admin } from "@packages/api";
 import { v2AdminModel } from "@packages/api/model";
@@ -142,6 +145,12 @@ const UserDetailContent = ({ id }: { id: number }) => {
 
   // 자기를 포함하여 자기보다 높은 권한의 유저는 수정 불가 (동일 권한도 수정 불가하게 설정)
   const canManageRole = isStaffOrAbove && myPriority < userPriority;
+
+  // 서버와 같은 규칙: 운영진 이상이 자기보다 낮은 등급만. 이메일이 없으면 로그인할 수 없다
+  const canResetPassword =
+    ManagerAndAbove.includes(me.role) &&
+    myPriority < userPriority &&
+    Boolean(user.email);
 
   const handleRoleChange = (
     newRole: v2AdminModel.ListAdminUsers200UsersItemRole,
@@ -318,6 +327,11 @@ const UserDetailContent = ({ id }: { id: number }) => {
           </div>
         </CardContent>
       </Card>
+      {canResetPassword && (
+        <div>
+          <ResetPasswordButton userId={id} label={getUserLabel(user)} />
+        </div>
+      )}
     </div>
   );
 };
