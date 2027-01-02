@@ -1,7 +1,11 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Plugin } from "vite";
 
-import type { Application } from "../src/model/contract";
+import type {
+  Application,
+  JoinPreview,
+  JoinRequest,
+} from "../src/model/contract";
 import { CHANGED_FORM, MOCK_FORM } from "./mock-form";
 import { readScenario } from "./scenarios";
 
@@ -11,10 +15,33 @@ const send = (response: ServerResponse, status: number, body: unknown) => {
   response.end(JSON.stringify(body));
 };
 
-const readBody = async (request: IncomingMessage): Promise<Application> => {
+const readBody = async <T>(request: IncomingMessage): Promise<T> => {
   const chunks: Buffer[] = [];
   for await (const chunk of request) chunks.push(chunk as Buffer);
   return JSON.parse(Buffer.concat(chunks).toString());
+};
+
+const JOIN_PREVIEW: JoinPreview = {
+  expiresAt: "2027-03-20T12:00:00+09:00",
+  generation: 43,
+  name: "김지호",
+  major: null,
+  studentId: null,
+  maskedPhoneNumber: "010-****-0000",
+};
+
+/** `/join#empty` 는 지원서에서 가져온 것이 없고, `/join#used` 는 쓸 수 없는 링크다 */
+const answerJoin = (
+  path: string,
+  { token, email }: JoinRequest,
+): [status: number, body: unknown] => {
+  if (token === "used") return [404, {}];
+  if (path === "/join/preview") {
+    const nothing = { name: null, generation: null, maskedPhoneNumber: null };
+    return [200, { ...JOIN_PREVIEW, ...(token === "empty" && nothing) }];
+  }
+  if (email.startsWith("used@")) return [409, {}];
+  return [201, { joined: true }];
 };
 
 /**
@@ -59,7 +86,12 @@ export const mockApi = (): Plugin => {
             return send(response, 200, isChanged ? CHANGED_FORM : MOCK_FORM);
           }
 
-          const { answers, formVersion } = await readBody(request);
+          if (request.url?.startsWith("/join")) {
+            const body = await readBody<JoinRequest>(request);
+            return send(response, ...answerJoin(request.url, body));
+          }
+
+          const { answers, formVersion } = await readBody<Application>(request);
           if (scenario === "submit-failed") return send(response, 500, {});
           if (scenario === "submit-closed") {
             isClosed = true;

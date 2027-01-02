@@ -17,7 +17,7 @@ export const FailedPage = ({ onRetry }: { onRetry: () => void }) => (
     <main className="contents">
       <div className="flex flex-1 flex-col justify-center lg:flex-none">
         <Content>
-          <Title>불러오지 못했습니다</Title>
+          <Title>불러오지 못했어요</Title>
           <p className="text-ink-muted">
             인터넷 연결을 확인하고 다시 시도해 주세요.
           </p>

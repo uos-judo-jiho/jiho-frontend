@@ -1,6 +1,7 @@
 import type { ClosedForm } from "@/model/contract";
 import { formatDay } from "@/model/date";
-import { ButtonLink } from "@/ui/button";
+import { ButtonLink, IconLink } from "@/ui/button";
+import { InstagramIcon } from "@/ui/instagram-icon";
 import { Actions, ClubMark, Content, Layout } from "@/ui/layout";
 import { Title } from "@/ui/title";
 
@@ -22,11 +23,7 @@ export const ClosedPage = ({ next }: Pick<ClosedForm, "next">) => (
     <main className="contents">
       <div className="flex flex-1 flex-col justify-center lg:flex-none">
         <Content>
-          <Title autoFocus={false}>
-            지금은 지원 기간이
-            <br />
-            아닙니다
-          </Title>
+          <Title autoFocus={false}>지금은 지원 기간이 아니에요</Title>
           {next ? (
             <p className="rounded-lg bg-surface-subtle px-5 py-4">
               <span className="block text-caption text-ink-muted">
@@ -37,21 +34,24 @@ export const ClosedPage = ({ next }: Pick<ClosedForm, "next">) => (
               </strong>
             </p>
           ) : (
-            <p className="text-ink-muted">
-              신입부원은 학기마다 기간을 정해 모집합니다. 모집이 시작되면 이
-              페이지에서 지원할 수 있습니다.
+            <p className="text-ink-muted whitespace-pre-line">
+              {
+                "신입부원은 학기마다 기간을 정해 모집해요.\n모집이 시작되면 지원할 수 있어요."
+              }
             </p>
           )}
-          <p className="text-ink-muted">
+          <p className="text-ink-muted whitespace-pre-line">
             그동안 홈페이지에서 훈련 모습과 부원들의 이야기를 만나 보세요.
           </p>
         </Content>
       </div>
       <Actions>
-        <ButtonLink href={SITE_URL}>지호 홈페이지 둘러보기</ButtonLink>
-        <ButtonLink href={INSTAGRAM_URL} tone="secondary">
-          인스타그램 보기
-        </ButtonLink>
+        <div className="flex gap-2.5">
+          <ButtonLink href={SITE_URL}>지호 홈페이지 둘러보기</ButtonLink>
+          <IconLink href={INSTAGRAM_URL} label="인스타그램 보기">
+            <InstagramIcon />
+          </IconLink>
+        </div>
       </Actions>
     </main>
   </Layout>

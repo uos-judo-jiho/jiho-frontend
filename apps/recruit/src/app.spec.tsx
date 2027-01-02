@@ -55,7 +55,7 @@ const goToReview = async () => {
 };
 
 const consentAndSubmit = async () => {
-  await userEvent.click(screen.getByLabelText("동의합니다"));
+  await userEvent.click(screen.getByLabelText("동의해요"));
   await press("제출하기");
 };
 
@@ -72,7 +72,7 @@ describe("지원 기간", () => {
   it("받는 폼이 없으면 알리고 홈페이지로 안내한다", async () => {
     serve([{ status: "closed", next: null }]);
     render(<App />);
-    await heading(/지원 기간이\s*아닙니다/);
+    await heading(/지원 기간이 아니에요/);
     expect(
       screen.getByRole("link", { name: "지호 홈페이지 둘러보기" }),
     ).toHaveProperty("href", "https://uosjudo.com/");
@@ -99,7 +99,7 @@ describe("지원서", () => {
     expect(screen.getAllByText("답하지 않음")).toHaveLength(2);
 
     await consentAndSubmit();
-    await heading(/받았습니다/);
+    await heading(/받았어요/);
 
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ formId: 3, formVersion: 7, consent: true });
@@ -116,7 +116,7 @@ describe("지원서", () => {
     await userEvent.type(screen.getByLabelText("이름"), "김지호");
     await press("다음");
 
-    expect(screen.getAllByText("필수 항목입니다.")).toHaveLength(2);
+    expect(screen.getAllByText("필수 항목이에요.")).toHaveLength(2);
     expect(document.activeElement).toBe(screen.getByLabelText("학번"));
   });
 
@@ -196,7 +196,7 @@ describe("제출하지 못했을 때", () => {
     render(<App />);
     await goToReview();
     await consentAndSubmit();
-    expect(await screen.findByText(/질문을 바꿨습니다/)).toBeTruthy();
+    expect(await screen.findByText(/질문을 바꿨어요/)).toBeTruthy();
     await press("지원서 쓰기");
     await heading("기본 정보");
     expect(screen.getByLabelText("이름")).toHaveProperty("value", "김지호");
@@ -213,9 +213,9 @@ describe("제출하지 못했을 때", () => {
     render(<App />);
     await goToReview();
     await consentAndSubmit();
-    expect(await screen.findByText(/제출하지 못했습니다/)).toBeTruthy();
+    expect(await screen.findByText(/제출하지 못했어요/)).toBeTruthy();
     await press("제출하기");
-    await heading(/받았습니다/);
+    await heading(/받았어요/);
     await waitFor(() => expect(sent).toHaveLength(2));
     expect(sent[0].applicationId).toBe(sent[1].applicationId);
   });
@@ -225,6 +225,6 @@ describe("제출하지 못했을 때", () => {
     render(<App />);
     await goToReview();
     await consentAndSubmit();
-    await heading(/지원 기간이\s*아닙니다/);
+    await heading(/지원 기간이 아니에요/);
   });
 });

@@ -26,11 +26,11 @@ export const DoneStep = ({ name }: { name: string }) => (
           <Title>
             지원서를
             <br />
-            받았습니다
+            받았어요
           </Title>
           <p className="text-ink-muted">
-            {name} 신입부원 모집에 지원해 주셔서 고맙습니다. 운영진이 지원서를
-            읽고 적어 주신 연락처로 직접 알려 드립니다.
+            {name} 신입부원 모집에 지원해 주셔서 고마워요. 운영진이 지원서를
+            읽고 적어 주신 연락처로 직접 알려 드려요.
           </p>
         </Content>
       </div>

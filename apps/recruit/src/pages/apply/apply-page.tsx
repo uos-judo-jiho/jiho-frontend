@@ -120,7 +120,7 @@ export const ApplyPage = ({
         {previousAnswers && step === "intro" && !isSubmitted && (
           <div className="px-gutter pt-6">
             <Notice>
-              쓰는 동안 운영진이 질문을 바꿨습니다. 쓴 답은 남겨 두었으니 다시
+              쓰는 동안 운영진이 질문을 바꿨어요. 쓴 답은 남겨 두었으니 다시
               확인해 주세요.
             </Notice>
           </div>
