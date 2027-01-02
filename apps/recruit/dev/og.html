@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- 공유 이미지(public/og-recruit.png)의 원본. 고치는 방법은 README 에 있다 -->
+<html lang="ko">
+  <meta charset="utf-8" />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: oklch(0.16 0.008 54);
+      color: oklch(0.992 0.0025 80);
+      font-family: "Pretendard Variable", sans-serif;
+      text-align: center;
+      word-break: keep-all;
+    }
+    /* 메신저가 가운데만 정사각형으로 자르기도 해서 글은 가운데 600px 안에 둔다 */
+    .club {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding-top: 64px;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .club img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 104px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    p {
+      margin-top: 18px;
+      font-size: 38px;
+      font-weight: 500;
+      color: oklch(0.805 0.15 74);
+    }
+    svg {
+      position: absolute;
+      inset: auto 0 0;
+    }
+  </style>
+  <div class="club">
+    <img src="../src/assets/logo-white.webp" alt="" />
+    서울시립대학교 유도부 지호
+  </div>
+  <h1>신입부원 모집</h1>
+  <p>유도가 처음이어도 괜찮아요</p>
+  <!-- 처음 매는 흰 띠 -->
+  <svg width="1200" height="220" viewBox="0 0 1200 220">
+    <g fill="#f8f6f2" stroke="#cfcac3" stroke-width="2">
+      <path d="M-4 78H1204V134H-4Z" />
+      <path d="M566 112 470 226H538L624 132Z" />
+      <path d="M634 112 730 226H662L576 132Z" />
+      <path
+        d="M552 70Q600 56 648 70L660 104 648 140Q600 154 552 140L540 104Z"
+      />
+    </g>
+    <g fill="none" stroke="#d9d4cc" stroke-width="2">
+      <path
+        d="M-4 92H546M-4 106H540M-4 120H546M654 92H1204M660 106H1204M654 120H1204"
+      />
+      <path
+        d="M560 84Q600 72 640 84M552 104Q600 94 648 104M560 126Q600 138 640 126"
+      />
+    </g>
+  </svg>
+</html>

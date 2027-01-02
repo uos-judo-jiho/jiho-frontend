@@ -25,6 +25,12 @@ pnpm dev:recruit --host   # 같은 와이파이의 휴대폰에서도 열기
 VITE_API_PROXY_TARGET=http://localhost:4000 pnpm dev:recruit
 ```
 
+## 공유 이미지
+
+메신저 미리보기에 보이는 `public/og-recruit.png` 는 `dev/og.html` 을 1200×630 으로 찍은
+것이다. 고치려면 그 파일을 고치고 다시 찍는다. 메신저가 옛 그림을 기억하므로 파일
+이름도 바꾸고 `index.html` 의 주소를 맞춘다.
+
 ## 지킬 것
 
 - **답은 React Hook Form 에만 둔다.** use-funnel 의 context 에 넣으면 브라우저 방문
