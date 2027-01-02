@@ -409,7 +409,7 @@
 }
 
 textarea.jds-spec-input {
-  resize: vertical;
+  resize: none;
 }
 
 .jds-spec-input::placeholder {

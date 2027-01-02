@@ -1,31 +1,58 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 
-import { RouterUrl } from "@/app/routers/router-url";
+import { openConfirmDialog } from "@/components/common/Modals";
+import { Button } from "@/components/ui/button";
 import {
   RecruitmentFormEditor,
+  useDeleteRecruitmentForm,
   useRecruitmentForm,
 } from "@/features/recruitment";
 
-/** 신입 모집 때 지원자에게 물어볼 질문을 정하는 화면 */
-export const RecruitmentFormPage = () => {
-  const { data: form, isError } = useRecruitmentForm();
+/** 한 학기의 모집 이름, 기간, 질문을 정하는 화면 */
+export const RecruitmentFormPage = ({ formId }: { formId: number }) => {
+  const navigate = useNavigate();
+  const { data: form, isError } = useRecruitmentForm(formId);
+  const remove = useDeleteRecruitmentForm();
+
+  const confirmRemove = async (name: string) => {
+    const confirmed = await openConfirmDialog({
+      title: "모집 폼 삭제",
+      description: `"${name}" 폼과 질문을 삭제할까요? 되살릴 수 없습니다.`,
+      confirmText: "삭제",
+      destructive: true,
+    });
+    if (!confirmed) return;
+    remove.mutate(
+      { formId },
+      {
+        // 지운 폼의 고친 내용을 저장할지 묻지 않는다
+        onSuccess: () => navigate({ to: "/recruitment", ignoreBlocker: true }),
+      },
+    );
+  };
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      {/* 휴대폰에서는 사이드바와 경로 표시가 없어 나갈 곳을 둔다 */}
       <Link
-        to={RouterUrl.홈}
+        to="/recruitment"
         className="text-sm text-neutral-500 hover:text-neutral-800 md:hidden"
       >
-        ← 홈
+        ← 신입 모집
       </Link>
 
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-bold">신입 모집 폼</h1>
-        <p className="text-sm text-neutral-500">
-          지원자에게 물어볼 질문을 그룹으로 묶어 정합니다. 아직 공개 사이트에는
-          보이지 않습니다.
-        </p>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-xl font-bold">모집 폼</h1>
+        {form && form.applicationCount === 0 && (
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-red-600 hover:text-red-700"
+            disabled={remove.isPending}
+            onClick={() => confirmRemove(form.name)}
+          >
+            폼 삭제
+          </Button>
+        )}
       </div>
 
       {form ? (

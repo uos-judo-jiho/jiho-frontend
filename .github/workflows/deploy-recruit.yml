@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "apps/recruit/**"
+      - "packages/api/**"
       - "packages/jds/**"
       - "package.json"
       - ".github/workflows/deploy-recruit.yml"
@@ -32,6 +33,11 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Generate API client
+        env:
+          NODE_ENV: production
+        run: pnpm orval
 
       - name: Build recruit
         run: pnpm build:recruit
