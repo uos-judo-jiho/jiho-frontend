@@ -105,9 +105,7 @@ export const ReviewStep = ({
                 보관: 모집이 끝나고 {retentionMonths}개월 뒤 삭제. 부원이 되면
                 탈퇴할 때까지 보관
               </li>
-              <li>
-                동의하지 않을 수 있습니다. 다만 동의해야 지원할 수 있습니다.
-              </li>
+              <li>동의하지 않을 수 있어요. 다만 동의해야 지원할 수 있어요.</li>
             </ul>
             <a
               href={PRIVACY_URL}
@@ -132,7 +130,7 @@ export const ReviewStep = ({
                 }}
                 className="size-5 accent-ink-strong"
               />
-              동의합니다
+              동의해요
             </label>
             {isConsentMissing && (
               <p id="consent-error" className="text-caption text-danger">
@@ -143,7 +141,7 @@ export const ReviewStep = ({
 
           {hasFailed && (
             <Notice>
-              제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.
+              제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.
             </Notice>
           )}
         </Content>
