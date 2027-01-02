@@ -1,3 +1,6 @@
+import { Link } from "@tanstack/react-router";
+
+import { RouterUrl } from "@/app/routers/router-url";
 import { PeriodPicker } from "@/components/common/PeriodPicker";
 import { AttendanceTable, useAttendance } from "@/features/attendance";
 import { type Period, validatePeriod } from "@/shared/lib/period";
@@ -54,7 +57,10 @@ export const AttendancePage = ({
               {data.unlinkedCount > 0 && (
                 <li>
                   회원 계정과 연결되지 않은 참여 {data.unlinkedCount}건은 아래에
-                  없습니다.
+                  없습니다.{" "}
+                  <Link to={RouterUrl.부원명부} className="underline">
+                    부원 명부에서 연결하기
+                  </Link>
                 </li>
               )}
             </ul>

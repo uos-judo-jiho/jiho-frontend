@@ -21,6 +21,7 @@ export const RouterUrl = {
     현황: "/attendance",
     회원: "/attendance/$userId",
   },
+  부원명부: "/roster",
   회계: {
     결산: "/accounting",
     작성: "/accounting/write",
@@ -70,6 +71,7 @@ export const RouteLabels: Record<string, string> = {
   gallery: "갤러리",
   awards: "수상내역",
   attendance: "출석",
+  roster: "부원 명부",
   accounting: "회계",
   import: "가져오기",
   ads: "제휴 광고",

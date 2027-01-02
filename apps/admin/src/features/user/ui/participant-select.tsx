@@ -21,6 +21,8 @@ export type ParticipantSelectProps = {
   disabled?: boolean;
   /** 고른 사람을 부르는 쪽에서 이미 보여 줄 때 아래 목록을 숨긴다 */
   hideSelected?: boolean;
+  /** 회원이 아니지만 훈련에 나온 적 있는 사람. 검색 결과 뒤에 보여 준다 */
+  unregistered?: PublicUser[];
   /** label 의 htmlFor 와 연결할 검색 입력 id. */
   id?: string;
 };
@@ -39,6 +41,7 @@ export const ParticipantSelect = ({
   onChange,
   disabled = false,
   hideSelected = false,
+  unregistered = [],
   id = "participant-search",
 }: ParticipantSelectProps) => {
   const [keyword, setKeyword] = useState("");
@@ -60,7 +63,17 @@ export const ParticipantSelect = ({
   const trimmedKeyword = keyword.trim();
   const selected = useMemo(() => new Set(value), [value]);
 
-  const users: PublicUser[] = data?.items ?? [];
+  const members: PublicUser[] = data?.items ?? [];
+  const users: PublicUser[] = [
+    ...members,
+    ...(trimmedKeyword
+      ? unregistered.filter(
+          ({ name }) =>
+            name?.includes(trimmedKeyword) &&
+            !members.some((member) => member.name === name),
+        )
+      : []),
+  ];
 
   /** 검색 결과에 같은 이름이 이미 있으면 "직접 추가"는 굳이 권하지 않는다. */
   const canAddManually =
@@ -240,6 +253,9 @@ export const ParticipantSelect = ({
                       <span className="text-gray-500">{user.major}</span>
                     )}
                     {user.graduated && <Badge theme="gray">졸업</Badge>}
+                    {unregistered.includes(user) && (
+                      <span className="text-xs text-gray-400">미가입자</span>
+                    )}
                     {isSelected && (
                       <span className="ml-auto text-xs text-gray-400">
                         추가됨
@@ -288,9 +304,9 @@ export const ParticipantSelect = ({
               </li>
             )}
 
-            {data != null && data.total > users.length && (
+            {data != null && data.total > members.length && (
               <li className="border-t px-3 py-2 text-xs text-gray-500">
-                {data.total}명 중 {users.length}명 표시 중 — 이름을 더 입력해
+                {data.total}명 중 {members.length}명 표시 중 — 이름을 더 입력해
                 좁혀보세요.
               </li>
             )}

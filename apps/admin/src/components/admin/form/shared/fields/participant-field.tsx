@@ -1,4 +1,5 @@
 import { RecentParticipants } from "@/features/board";
+import { useRosterParticipants } from "@/features/roster";
 import { ParticipantSelect } from "@/features/user/ui/participant-select";
 import { useController } from "react-hook-form";
 import type { ArticleFormValues } from "../../lib/article-schema";
@@ -24,6 +25,7 @@ export const ParticipantField = ({
   const { field, fieldState } = useController<ArticleFormValues, "tags">({
     name: "tags",
   });
+  const unregistered = useRosterParticipants();
 
   return (
     <InputContainer data-field="tags">
@@ -42,6 +44,7 @@ export const ParticipantField = ({
         value={field.value}
         onChange={field.onChange}
         disabled={disabled}
+        unregistered={unregistered}
       />
       <FieldErrorMessage error={fieldState.error} />
     </InputContainer>

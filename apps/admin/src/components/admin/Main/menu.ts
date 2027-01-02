@@ -2,6 +2,7 @@ import {
   Bell,
   BookOpen,
   CalendarCheck,
+  ClipboardList,
   Film,
   History,
   Home,
@@ -92,6 +93,12 @@ export const buildMenuItems = (now: Date = new Date()): MenuItem[] => [
     icon: CalendarCheck,
     label: "출석",
     path: RouterUrl.출석.현황,
+    allowedRoles: StaffAndAbove,
+  },
+  {
+    icon: ClipboardList,
+    label: "부원 명부",
+    path: RouterUrl.부원명부,
     allowedRoles: StaffAndAbove,
   },
   {
